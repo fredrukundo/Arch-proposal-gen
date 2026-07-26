@@ -1,0 +1,11 @@
+plot_id,lat,lng,area_sqm,width_m,depth_m,shape,neighbourhood,city,current_floors,current_gfa_sqm,zone_code
+SALE-BAB-001,34.0325,-6.8204,204,12,17,rectangular,Bab Lamrissa,Salé,1,100,Sale-BabLamrissa-mixed
+SALE-BAB-002,34.0338,-6.8195,468,18,26,rectangular,Bab Lamrissa,Salé,2,300,Sale-BabLamrissa-mixed
+SALE-TAB-001,34.044889,-6.814017,509,20,25.4,rectangular,Tabriquet,Salé,,,Sale-Tabriquet-TOD
+SALE-TAB-002,34.0435,-6.8125,850,25,34,rectangular,Tabriquet,Salé,2,500,Sale-Tabriquet-TOD
+SALE-BET-001,34.0315,-6.8025,308,14,22,rectangular,Bettana,Salé,1,150,Sale-Bettana-residential
+SALE-BET-002,34.0322,-6.8010,600,20,30,rectangular,Bettana,Salé,2,350,Sale-Bettana-residential
+SALE-HSS-001,34.0150,-6.7600,260,13,20,rectangular,Hssaine,Salé,1,130,Sale-Hssaine-residential
+SALE-LAA-001,34.0600,-6.7800,280,14,20,rectangular,Laayayda,Salé,1,140,Sale-Laayayda-residential
+SALE-MED-001,34.0360,-6.8185,112,8,14,rectangular,Médina de Salé,Salé,1,90,Sale-MedinaSale-heritage
+SALE-MED-002,34.0365,-6.8178,160,10,16,rectangular,Médina de Salé,Salé,2,140,Sale-MedinaSale-heritage
