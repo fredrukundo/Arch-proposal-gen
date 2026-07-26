@@ -34,6 +34,27 @@ from dar_ai import (
     compute_buildable_envelope,
 )
 
+# -- Colored output helpers -----------------------------------------------
+# Falls back to plain text automatically if the terminal doesn't support
+# ANSI colors (e.g. output piped to a file) -- sys.stdout.isatty() covers this.
+_USE_COLOR = sys.stdout.isatty()
+_GREEN = "\033[92m" if _USE_COLOR else ""
+_RED = "\033[91m" if _USE_COLOR else ""
+_YELLOW = "\033[93m" if _USE_COLOR else ""
+_BOLD = "\033[1m" if _USE_COLOR else ""
+_RESET = "\033[0m" if _USE_COLOR else ""
+
+
+def _pass(name: str, detail=None) -> None:
+    line = f"{_GREEN}{_BOLD}PASS{_RESET}  {name}"
+    if detail is not None:
+        line += f"\n      -> {detail}"
+    print(line)
+
+
+def _fail(name: str, error: Exception) -> None:
+    print(f"{_RED}{_BOLD}FAIL{_RESET}  {name}\n      -> {error}")
+
 # Maarif setbacks: front "0 (align.)", side "Party wall" -> both 0;
 # rear "3-4m" range -> using the max (4m), the conservative/verified choice.
 MAARIF_ZONE = ZoningConfig(
@@ -66,7 +87,7 @@ def test_casa_maa_001_188sqm_now_matches():
     assert approx(env.max_gfa_m2, 564.0), env.max_gfa_m2
     assert env.max_levels == 4, env.max_levels  # <- was 3, now matches confirmed R+4
     assert env.binding_constraint == "gfa"
-    print("PASS: test_casa_maa_001_188sqm_now_matches ->", env)
+    _pass("test_casa_maa_001_188sqm_now_matches", env)
 
 
 def test_casa_maa_002_423sqm():
@@ -77,7 +98,7 @@ def test_casa_maa_002_423sqm():
     assert env.footprint_source == "setback", env.footprint_source
     assert approx(env.max_gfa_m2, 1269.0), env.max_gfa_m2
     assert env.max_levels == 3, env.max_levels
-    print("PASS: test_casa_maa_002_423sqm ->", env)
+    _pass("test_casa_maa_002_423sqm", env)
 
 
 def test_casa_maa_003_1200sqm_confirms_no_large_plot_exception():
@@ -95,7 +116,7 @@ def test_casa_maa_003_1200sqm_confirms_no_large_plot_exception():
     assert approx(env.max_gfa_m2, 3600.0), env.max_gfa_m2
     assert env.max_levels == 3, env.max_levels
     assert env.binding_constraint == "gfa"
-    print("PASS: test_casa_maa_003_1200sqm_confirms_no_large_plot_exception ->", env)
+    _pass("test_casa_maa_003_1200sqm_confirms_no_large_plot_exception", env)
 
 
 def test_derived_floor_to_floor_height():
@@ -106,7 +127,7 @@ def test_derived_floor_to_floor_height():
     env = compute_buildable_envelope(parcel, MAARIF_ZONE)
     assert approx(env.effective_floor_to_floor_m, 3.6), env.effective_floor_to_floor_m
     assert approx(env.realized_height_m, 14.4), env.realized_height_m
-    print("PASS: test_derived_floor_to_floor_height ->", env)
+    _pass("test_derived_floor_to_floor_height", env)
 
 
 def test_infeasible_zoning_raises():
@@ -128,13 +149,34 @@ def test_infeasible_zoning_raises():
         compute_buildable_envelope(tiny_parcel, tiny_zone)
         raise AssertionError("Expected InfeasibleZoningError, none was raised")
     except InfeasibleZoningError:
-        print("PASS: test_infeasible_zoning_raises")
+        _pass("test_infeasible_zoning_raises")
 
 
 if __name__ == "__main__":
-    test_casa_maa_001_188sqm_now_matches()
-    test_casa_maa_002_423sqm()
-    test_casa_maa_003_1200sqm_confirms_no_large_plot_exception()
-    test_derived_floor_to_floor_height()
-    test_infeasible_zoning_raises()
-    print("\nAll Phase A.1 tests passed -- CASA-MAA-001 discrepancy is now RESOLVED.")
+    tests = [
+        test_casa_maa_001_188sqm_now_matches,
+        test_casa_maa_002_423sqm,
+        test_casa_maa_003_1200sqm_confirms_no_large_plot_exception,
+        test_derived_floor_to_floor_height,
+        test_infeasible_zoning_raises,
+    ]
+
+    failures = []
+    for test_fn in tests:
+        try:
+            test_fn()
+        except AssertionError as e:
+            _fail(test_fn.__name__, e)
+            failures.append(test_fn.__name__)
+        except Exception as e:  # noqa: BLE001 -- surface any unexpected error too, don't hide it
+            _fail(test_fn.__name__, e)
+            failures.append(test_fn.__name__)
+
+    print()
+    if failures:
+        print(f"{_RED}{_BOLD}{len(failures)} of {len(tests)} tests FAILED{_RESET}: "
+              f"{', '.join(failures)}")
+        sys.exit(1)
+    else:
+        print(f"{_GREEN}{_BOLD}All {len(tests)} tests passed{_RESET} "
+              f"-- CASA-MAA-001 discrepancy is now RESOLVED.")
