@@ -1,0 +1,11 @@
+plot_id,lat,lng,area_sqm,width_m,depth_m,shape,neighbourhood,city,current_floors,current_gfa_sqm,zone_code
+CASA-MAA-001,33.5700,-7.6358,188,12,16,rectangular,Maârif (core),Casablanca,2,150,Maârif-core-mixed
+CASA-MAA-002,33.5685,-7.6380,423,18,24,rectangular,Maârif (core),Casablanca,1,200,Maârif-core-mixed
+CASA-MAA-003,33.5333,-7.5833,1200,30,40,rectangular,Maârif (core),Casablanca,3,900,Maârif-core-mixed
+CASA-MAA-004,33.5710,-7.6360,645,20,32,rectangular,Maârif (core),Casablanca,2,300,Maârif-core-mixed
+CASA-MAA-005,33.5690,-7.6370,374,15,25,rectangular,Maârif (core),Casablanca,1,150,Maârif-core-mixed
+CASA-MAA-006,33.5705,-7.6355,520,20,26,rectangular,Maârif (core),Casablanca,2,280,Maârif-core-mixed
+CASA-MAA-007,33.5680,-7.6385,280,14,20,rectangular,Maârif (core),Casablanca,1,180,Maârif-core-mixed
+CASA-MAA-008,33.5715,-7.6345,850,25,34,rectangular,Maârif (core),Casablanca,3,450,Maârif-core-mixed
+CASA-MAA-009,33.5695,-7.6365,410,16,26,rectangular,Maârif (core),Casablanca,2,220,Maârif-core-mixed
+CASA-MAA-010,33.5708,-7.6352,195,13,15,rectangular,Maârif (core),Casablanca,1,140,Maârif-core-mixed
