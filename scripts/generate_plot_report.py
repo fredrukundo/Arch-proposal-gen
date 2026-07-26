@@ -1,6 +1,6 @@
 """
 Dar.AI — Architectural Proposal Agent
-Boss-facing report generator: takes one plot_id, finds it across
+Clean & Readable report generator: takes one plot_id, finds it across
 data/plots/morocco/<city>/*.csv, loads the matching zoning row from
 data/zones/morocco/<city>.csv, runs the envelope calculator, and writes
 a clean, readable JSON to output/<plot_id>.json.
