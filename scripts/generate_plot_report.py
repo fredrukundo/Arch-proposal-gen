@@ -2,11 +2,20 @@
 Dar.AI — Architectural Proposal Agent
 Clean & Readable report generator: takes one plot_id, finds it across
 data/plots/morocco/<city>/*.csv, loads the matching zoning row from
-data/zones/morocco/<city>.csv, runs the envelope calculator, and writes
-a clean, readable JSON to output/<plot_id>.json.
+data/zones/morocco/<city>.csv, runs the envelope calculator (Step 2),
+then loads that city's unit-mix convention table and runs the massing
+engine (Step 3), writing a clean, readable JSON to output/<plot_id>.json.
 
 Usage:
     python3 scripts/generate_plot_report.py CASA-MAA-001
+
+Step 3 note: the project_intention used is whichever one the city's own
+unit-mix convention table defines a ratio target for (each city currently
+defines exactly one — "residential_mid_market" for Sale, seeded from the
+real Dar Sala project; "residential_affordable" for the other 8, Daba.Dar's
+company estimate). This is never hardcoded here — it's read from the data,
+so a city's report always reflects whatever project_intention that city's
+own convention table actually supports.
 """
 
 import csv
@@ -14,17 +23,24 @@ import json
 import re
 import sys
 import unicodedata
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from dar_ai import RectangularParcel, compute_buildable_envelope
+from dar_ai import (
+    RectangularParcel,
+    compute_buildable_envelope,
+    compute_massing_program,
+    load_unit_mix_convention,
+)
 from dar_ai.config_loader import load_zoning_config_from_city_csv
 
 PLOTS_DIR = ROOT / "data" / "plots" / "morocco"
 ZONES_DIR = ROOT / "data" / "zones" / "morocco"
+UNIT_MIX_DIR = ROOT / "data" / "unit_mix" / "morocco"
 OUTPUT_DIR = ROOT / "output"
 
 
@@ -62,6 +78,37 @@ def describe_binding_constraint(env, cos_calc: float, ces_calc: float) -> str:
     )
 
 
+def _m2_keys_to_sqm(obj):
+    """Recursively renames any dict key ending in '_m2' to end in '_sqm',
+    matching this report's existing convention (env.footprint_area_m2 ->
+    "footprint_sqm", etc.) — applied to the massing program's dataclasses so
+    the added section reads consistently with the rest of the report."""
+    if isinstance(obj, dict):
+        return {
+            (k[:-3] + "_sqm" if k.endswith("_m2") else k): _m2_keys_to_sqm(v)
+            for k, v in obj.items()
+        }
+    if isinstance(obj, list):
+        return [_m2_keys_to_sqm(v) for v in obj]
+    return obj
+
+
+def describe_massing_program(massing) -> str:
+    parts = [
+        f"{massing.total_units} units across {len(massing.levels)} levels "
+        f"({massing.total_gfa_m2:g}m² total GFA)."
+    ]
+    if massing.penthouse_strategy != "none":
+        parts.append("Top floor uses a penthouse / green-roof strategy.")
+    if massing.overall_readiness != "available_structured":
+        parts.append(
+            f"Some inputs behind this unit mix are '{massing.overall_readiness}' "
+            f"rather than fully validated market data — treat unit counts as indicative."
+        )
+    parts.extend(massing.limitations)
+    return " ".join(parts)
+
+
 def build_report(plot_id: str) -> dict:
     plot = find_plot(plot_id)
     city = plot["city"]
@@ -76,6 +123,14 @@ def build_report(plot_id: str) -> dict:
         area_sqm=float(plot["area_sqm"]),
     )
     env = compute_buildable_envelope(parcel, zoning)
+
+    unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, city)
+    project_intention = (
+        unit_mix.unit_mix_ratio_targets[0].project_intention
+        if unit_mix.unit_mix_ratio_targets
+        else "residential"
+    )
+    massing = compute_massing_program(env, unit_mix, project_intention)
 
     current_floors = plot.get("current_floors") or None
     current_gfa = plot.get("current_gfa_sqm") or None
@@ -128,6 +183,14 @@ def build_report(plot_id: str) -> dict:
             "current_utilization_pct": current_utilization_pct,
         },
         "confidence": env.confidence,
+        "massing_program": {
+            "unit_mix_convention_used": {
+                "city": unit_mix.city,
+                "project_intention": project_intention,
+            },
+            **_m2_keys_to_sqm(asdict(massing)),
+            "explanation": describe_massing_program(massing),
+        },
     }
 
 
