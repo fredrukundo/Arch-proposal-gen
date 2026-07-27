@@ -1,6 +1,6 @@
 {
   "project": "Dar.AI — Feasibility Engine",
-  "generated_at": "2026-07-26T16:40:39.207453+00:00",
+  "generated_at": "2026-07-27T15:56:47.449382+00:00",
   "plot": {
     "plot_id": "SALE-TAB-001",
     "city": "Salé",
@@ -45,5 +45,100 @@
     "current_gfa_sqm": null,
     "current_utilization_pct": null
   },
-  "confidence": "high"
+  "confidence": "high",
+  "massing_program": {
+    "unit_mix_convention_used": {
+      "city": "Salé",
+      "project_intention": "residential_mid_market"
+    },
+    "levels": [
+      {
+        "level": -1,
+        "use": "parking",
+        "gfa_sqm": 121.75,
+        "units": null,
+        "level_role": "underground",
+        "net_sellable_area_sqm": null,
+        "unallocated_area_sqm": null
+      },
+      {
+        "level": 0,
+        "use": "residential",
+        "gfa_sqm": 116.95,
+        "units": [
+          {
+            "typology": "apartment_A",
+            "count": 1,
+            "avg_area_sqm": 72.8
+          },
+          {
+            "typology": "studio",
+            "count": 1,
+            "avg_area_sqm": 44.15
+          }
+        ],
+        "level_role": "ground_floor",
+        "net_sellable_area_sqm": 145.01,
+        "unallocated_area_sqm": 28.06
+      },
+      {
+        "level": 1,
+        "use": "residential",
+        "gfa_sqm": 116.95,
+        "units": [
+          {
+            "typology": "apartment_A",
+            "count": 1,
+            "avg_area_sqm": 72.8
+          },
+          {
+            "typology": "studio",
+            "count": 1,
+            "avg_area_sqm": 44.15
+          }
+        ],
+        "level_role": "typical_floor",
+        "net_sellable_area_sqm": 145.01,
+        "unallocated_area_sqm": 28.06
+      },
+      {
+        "level": 2,
+        "use": "residential",
+        "gfa_sqm": 116.95,
+        "units": [
+          {
+            "typology": "apartment_A",
+            "count": 1,
+            "avg_area_sqm": 72.8
+          },
+          {
+            "typology": "studio",
+            "count": 1,
+            "avg_area_sqm": 44.15
+          }
+        ],
+        "level_role": "typical_floor",
+        "net_sellable_area_sqm": 145.01,
+        "unallocated_area_sqm": 28.06
+      },
+      {
+        "level": 3,
+        "use": "residential_penthouse_green_roof_pv",
+        "gfa_sqm": 0.0,
+        "units": null,
+        "level_role": "top_floor",
+        "net_sellable_area_sqm": 145.01,
+        "unallocated_area_sqm": 145.01
+      }
+    ],
+    "total_units": 6,
+    "total_gfa_sqm": 472.6,
+    "typology_mix_source": "city_unit_mix_conventions",
+    "penthouse_strategy": "roof_terrace_green_pv",
+    "overall_readiness": "estimated",
+    "limitations": [
+      "No circulation_allowance band covers footprint_area_m2=235.4 for city='Salé'"
+    ],
+    "explanation": "6 units across 5 levels (472.6m² total GFA). Top floor uses a penthouse / green-roof strategy. Some inputs behind this unit mix are 'estimated' rather than fully validated market data — treat unit counts as indicative. No circulation_allowance band covers footprint_area_m2=235.4 for city='Salé'"
+  }
 }
