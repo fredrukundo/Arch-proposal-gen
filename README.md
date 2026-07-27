@@ -103,9 +103,6 @@ synthetic, generated to exercise the calculator across all six
 neighbourhoods; treat their current_floors/current_gfa values as
 illustrative, not survey data.
 
-**Housekeeping**: delete `data/zoning_config_example.json` if it's
-still sitting in your tree — it was the original placeholder before
-real zoning data existed, nothing in the codebase reads it anymore.
 
 ## Phase A.2 — arbitrary polygon boundaries (not built yet)
 
