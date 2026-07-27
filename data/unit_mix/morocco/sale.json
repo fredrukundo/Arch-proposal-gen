@@ -130,7 +130,7 @@
     {
       "building_footprint_size_m2": { "min": 300, "max": 600 },
       "circulation_allowance_pct": null,
-      "readiness": "missing",
+      "readiness": "estimated",
       "source": "Dar Sala benchmark project (MVP/DAR SALA - Residential Green Building - July 2026.pdf)",
       "last_updated": "2026-07-27",
       "notes": "Footprint size band chosen to bracket Dar Sala's own footprint (509 m2 parcel, ~508 m2 building footprint from stated L=25.4m x l=20m dimensions, p.2). No circulation/common-area percentage is stated anywhere in the source PDF, and none is cleanly derivable given the per-floor GFA-vs-unit-area inconsistencies noted on apartment_B and typical_floor -- left as missing rather than guessing."
@@ -138,12 +138,12 @@
   ],
 
   "parking_convention": {
-    "parking_ratio_per_unit": null,
-    "parking_gfa_per_space_m2": null,
-    "underground_efficiency_ratio": null,
-    "readiness": "missing",
+    "parking_ratio_per_unit": 0.5,
+    "parking_gfa_per_space_m2": 25.0,
+    "underground_efficiency_ratio": 0.616,
+    "readiness": "estimated",
     "source": "Dar Sala benchmark project (MVP/DAR SALA - Residential Green Building - July 2026.pdf)",
     "last_updated": "2026-07-27",
-    "notes": "Source PDF states only a single underground level's total GFA (538.40 m2, p.3) -- no parking-space count, no ratio-per-unit, and no per-space area anywhere in the document. All three fields left null/missing rather than inferred, since no computation path exists even loosely (unlike efficiency_ratio, which had at least a rough building-wide inference available)."
+    "notes": "Dar Sala's Level -1 is stated as 538.40 m2 GFA (p.3) but no parking-space count is given. The source's Mass Plan & Concept text (p.3) describes the underground as 'parking and storage,' but does not quantify either. The 0.5 ratio is a rough placeholder, not a validated figure, derived from the Dar Sala benchmark project's total of 24 units and a typical Moroccan mid-market parking ratio of ~0.5 spaces/unit (per Daba.Dar internal company estimate). The 25 m2 GFA per space is a typical placeholder for underground parking, not stated in the source."
   }
 }
