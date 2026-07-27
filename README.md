@@ -15,7 +15,6 @@ data/
   plots/morocco/<city>/       # test plots (real and/or synthetic — see notes per file)
 scripts/
   generate_plot_report.py       # produces a readable per-plot JSON report in output/ — see below
-  split_zoning_xlsx.py            # optional, only needed to regenerate data/zones/morocco/*.csv from the source xlsx
 tests/
   test_envelope.py             # validated against real Casablanca + Salé plots
 output/
