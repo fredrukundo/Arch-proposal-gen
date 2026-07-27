@@ -1,0 +1,203 @@
+{
+  "_schema_ref": "MVP/City_Unit-Mix_convention_Table.md",
+  "_convention_context": {
+    "note": "Unlike sale.json (seeded from the real Dar Sala project), this file is a company-set estimate: Daba.Dar's own affordable-housing product standard, applied uniformly across cities pending real per-city market data. Every field is marked readiness='estimated' for exactly that reason. Expected to be revised by the Daba.Dar team as real data becomes available for this city.",
+    "city": "casablanca"
+  },
+  "typologies": [
+    {
+      "typology_id": "studio",
+      "label": "Studio",
+      "net_area_m2": {
+        "min": 35,
+        "typical": 42,
+        "max": 48
+      },
+      "efficiency_ratio": 0.8,
+      "market_segment": "affordable",
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    },
+    {
+      "typology_id": "apartment_1BR",
+      "label": "Apartment 1BR",
+      "net_area_m2": {
+        "min": 50,
+        "typical": 58,
+        "max": 65
+      },
+      "efficiency_ratio": 0.82,
+      "market_segment": "affordable",
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    },
+    {
+      "typology_id": "apartment_2BR",
+      "label": "Apartment 2BR",
+      "net_area_m2": {
+        "min": 65,
+        "typical": 75,
+        "max": 85
+      },
+      "efficiency_ratio": 0.82,
+      "market_segment": "affordable",
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    },
+    {
+      "typology_id": "apartment_3BR",
+      "label": "Apartment 3BR",
+      "net_area_m2": {
+        "min": 85,
+        "typical": 95,
+        "max": 105
+      },
+      "efficiency_ratio": 0.8,
+      "market_segment": "mid",
+      "notes": "Larger family unit offered for mix diversification; positioned as 'mid' rather than 'affordable' since it sits outside Daba.Dar's core affordable product line.",
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    }
+  ],
+  "level_use_conventions": [
+    {
+      "level_role": "underground",
+      "default_use": "parking",
+      "typology_allocation": [],
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    },
+    {
+      "level_role": "ground_floor",
+      "default_use": "commercial_plus_residential",
+      "typology_allocation": [
+        {
+          "typology_id": "apartment_1BR",
+          "share_of_level_units": 0.3
+        },
+        {
+          "typology_id": "studio",
+          "share_of_level_units": 0.7
+        }
+      ],
+      "notes": "Smaller residential share to leave room for commercial frontage.",
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    },
+    {
+      "level_role": "typical_floor",
+      "default_use": "residential",
+      "typology_allocation": [
+        {
+          "typology_id": "studio",
+          "share_of_level_units": 0.35
+        },
+        {
+          "typology_id": "apartment_1BR",
+          "share_of_level_units": 0.35
+        },
+        {
+          "typology_id": "apartment_2BR",
+          "share_of_level_units": 0.3
+        }
+      ],
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    },
+    {
+      "level_role": "top_floor",
+      "default_use": "residential",
+      "typology_allocation": [
+        {
+          "typology_id": "studio",
+          "share_of_level_units": 0.35
+        },
+        {
+          "typology_id": "apartment_1BR",
+          "share_of_level_units": 0.35
+        },
+        {
+          "typology_id": "apartment_2BR",
+          "share_of_level_units": 0.3
+        }
+      ],
+      "notes": "Deliberately identical to typical_floor — no penthouse/premium unit on the top floor, unlike Sale's real Dar Sala project. Reflects Daba.Dar's affordable-only product focus for this company-estimate convention, not an oversight.",
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    }
+  ],
+  "unit_mix_ratio_targets": [
+    {
+      "project_intention": "residential_affordable",
+      "mix": [
+        {
+          "typology_id": "studio",
+          "target_share": 0.35
+        },
+        {
+          "typology_id": "apartment_1BR",
+          "target_share": 0.35
+        },
+        {
+          "typology_id": "apartment_2BR",
+          "target_share": 0.3
+        }
+      ],
+      "notes": "Same split as typical_floor allocation; company estimate pending real market/absorption data.",
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    }
+  ],
+  "circulation_allowances": [
+    {
+      "building_footprint_size_m2": {
+        "min": 0,
+        "max": 300
+      },
+      "circulation_allowance_pct": 0.2,
+      "notes": "Smaller floor plates lose proportionally more area to corridors/shafts.",
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    },
+    {
+      "building_footprint_size_m2": {
+        "min": 300,
+        "max": 600
+      },
+      "circulation_allowance_pct": 0.16,
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    },
+    {
+      "building_footprint_size_m2": {
+        "min": 600,
+        "max": null
+      },
+      "circulation_allowance_pct": 0.14,
+      "notes": "Larger floor plates gain some circulation efficiency of scale.",
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+      "last_updated": "2026-07-27"
+    }
+  ],
+  "parking_convention": {
+    "parking_ratio_per_unit": 0.5,
+    "parking_gfa_per_space_m2": 25,
+    "underground_efficiency_ratio": 0.85,
+    "notes": "Reduced ratio vs. a market-rate 1.0/unit — a deliberate affordable-housing cost assumption, not a stated fact. Actual municipal minimum parking requirements still govern and may override this if stricter.",
+    "readiness": "estimated",
+    "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data",
+    "last_updated": "2026-07-27"
+  }
+}
