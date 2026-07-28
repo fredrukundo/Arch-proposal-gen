@@ -1,6 +1,16 @@
 # Dar.AI — City Unit-Mix Convention Table
 ## Data structure specification (companion to the Architectural Proposal Agent spec)
 
+> **Status (2026-07-27): populated.** `data/unit_mix/morocco/<city>.json`
+> now has one file per city (9 total), following the schema below.
+> `sale.json` is real data extracted from the Dar Sala benchmark project
+> per this doc's own governance section (§5); every other city is an
+> explicitly-labeled Daba.Dar company estimate (`readiness: "estimated"`
+> throughout), not real market data. This document remains the
+> schema/spec — see the JSON files for actual values, and
+> `dar_ai/massing_schemas.py` / `dar_ai/unit_mix_loader.py` for the
+> Python types that load them.
+
 ## 1. Purpose
 
 This table is city-level internal data (same tier as `ZoningConfig`) that captures how a market conventionally divides buildable floor area into real, sellable units. It is the input that lets the deterministic massing engine (step 3 of the Architectural Proposal pipeline) turn a `BuildableEnvelope` into a concrete `MassingProgram` — without it, there is no principled way to decide unit sizes, unit counts, or level programming for a given city.
