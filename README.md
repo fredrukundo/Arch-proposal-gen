@@ -1,22 +1,27 @@
-# Dar.AI — Phase A: Zoning Envelope Calculator
+# Dar.AI — Phase A & B: Zoning Envelope + Massing/Unit-Mix Engine
 
-Step 2 of the Architectural Proposal agent pipeline. Deterministic, no LLM,
-no CAD engine — pure Python, zero external dependencies.
+Steps 2 and 3 of the Architectural Proposal agent pipeline. Deterministic,
+no LLM, no CAD engine — pure Python, zero external dependencies.
 
 ## What's here (verified working)
 
 ```
 dar_ai/
-  schemas.py          # ZoningConfig (COS/CES-based), BuildableEnvelope dataclasses
-  envelope.py          # compute_buildable_envelope() — the core logic
+  schemas.py          # ZoningConfig (COS/CES-based), BuildableEnvelope dataclasses -- Phase A
+  envelope.py          # compute_buildable_envelope() — the core Phase A logic
   config_loader.py      # loads a neighbourhood's zoning row from data/zones/morocco/<city>.csv
+  massing_schemas.py     # UnitMixConvention, MassingProgram, and related dataclasses -- Phase B
+  unit_mix_loader.py      # loads a city's unit-mix convention from data/unit_mix/morocco/<city>.json
+  massing.py               # compute_massing_program() — the core Phase B logic
 data/
   zones/morocco/            # real digitized zoning, one CSV per city (9 cities)
   plots/morocco/<city>/       # test plots (real and/or synthetic — see notes per file)
+  unit_mix/morocco/             # unit-mix convention, one JSON per city (9 cities) -- see Phase B below
 scripts/
   generate_plot_report.py       # produces a readable per-plot JSON report in output/ — see below
 tests/
-  test_envelope.py             # validated against real Casablanca + Salé plots
+  test_envelope.py             # Phase A: validated against real Casablanca + Salé plots
+  test_massing.py               # Phase B: validated against real Dar Sala per-floor unit counts
 output/
   <plot_id>.json                # generated reports — not committed source, produced by the script below
 ```
@@ -24,6 +29,7 @@ output/
 Run the tests:
 ```bash
 python3 tests/test_envelope.py
+python3 tests/test_massing.py
 ```
 No pip install required — this deliberately runs anywhere.
 
@@ -32,12 +38,14 @@ Generate a readable, boss-facing report for one plot:
 python3 scripts/generate_plot_report.py CASA-MAA-001
 ```
 Finds the plot by scanning every `data/plots/morocco/*/*.csv`, loads its
-neighbourhood's zoning, runs the calculator, prints the result, and
-writes it to `output/<plot_id>.json` — a readable JSON with a
-plain-English `explanation` sentence, not a raw dataclass dump.
-**Confirmed correct** against expectations (matches, matching the
-independent implementation's `current_utilization_pct` and footprint
-numbers exactly for CASA-MAA-001).
+neighbourhood's zoning, runs the envelope calculator, loads that city's
+unit-mix convention, runs the massing engine, and writes the combined
+result to `output/<plot_id>.json` — a readable JSON with plain-English
+`explanation` sentences at both stages, not a raw dataclass dump.
+**Confirmed correct** against expectations (matches the independent
+implementation's `current_utilization_pct` and footprint numbers exactly
+for CASA-MAA-001; matches Dar Sala's real per-floor unit counts exactly
+for the massing section — see Phase B checklist below).
 
 ## The model, in one paragraph
 
@@ -87,12 +95,58 @@ remaining known discrepancy).
 
       real irregular boundary polygons, not just a surface area number
 
+## The massing engine (Phase B), in one paragraph
+
+`compute_massing_program(envelope, unit_mix, project_intention)` takes
+Phase A's `BuildableEnvelope` and a city's `UnitMixConvention` (loaded
+from `data/unit_mix/morocco/<city>.json`) and assigns each level a role
+(`ground_floor`/`typical_floor`/`top_floor`, plus an optional
+`underground` parking level) based on `max_levels`. Each level's gross
+GFA (Phase A's single `footprint_area_m2`, reused per level) is
+converted to net sellable area via `net = gross × efficiency_ratio`
+(deliberately `efficiency_ratio` only, not `circulation_allowance_pct`
+— see `massing.py`'s module docstring for why), then divided across
+typologies using a largest-remainder apportionment so unit counts always
+sum exactly. Underground parking is sized from the unit-mix table's
+parking convention when present, and simply omitted (never invented)
+when it's marked `missing`.
+
+## Phase B checklist
+
+- [x] `UnitMixConvention`, `MassingProgram`, `LevelProgram`, and related
+      dataclasses (`dar_ai/massing_schemas.py`)
+- [x] `load_unit_mix_convention()` — loads a city's JSON convention file,
+      validates every referenced `typology_id` exists, fails fast on a
+      dangling reference (`dar_ai/unit_mix_loader.py`)
+- [x] `compute_massing_program()` — level-role assignment, per-level unit
+      computation (largest-remainder apportionment), underground/parking
+      handling, penthouse-strategy detection, worst-tier readiness rollup
+      (`dar_ai/massing.py`)
+- [x] Validated **exactly** against the real Dar Sala per-floor unit
+      counts (every typical floor: 1× apartment_A + 1× apartment_B + 2×
+      studio; top floor: 1× penthouse) using a hand-built
+      `BuildableEnvelope` fixture — deliberately NOT
+      `compute_buildable_envelope()`'s actual output for that plot, to
+      stay decoupled from Discrepancy #2 (see `tests/test_massing.py`
+      and `envelope.py`'s docstring)
+- [x] Wired into `scripts/generate_plot_report.py` — any plot ID now
+      produces a full envelope + massing report
+- [ ] No true optimizer yet — the tech spec calls the current heuristic
+      (ground floor / typical floors / top floor) sufficient for MVP and
+      names a constraint-solver/GA optimizer a "natural post-MVP
+      upgrade," not a blocker now
+- [ ] No `PropertyInput` dataclass — `project_intention` is currently
+      just a bare string parameter
+- [ ] Rectangular footprints only, same limitation as Phase A — see
+      Phase A.2 below
+
 ## Data layout in this repo
 
 ```
 data/
   zones/morocco/<city>.csv                  # zoning per neighbourhood (COS/CES/height/setbacks)
   plots/morocco/<city>/<name>.csv             # test plots (real and/or synthetic, clearly labeled)
+  unit_mix/morocco/<city>.json                # unit-mix convention per city (typologies, level-use, ratio targets, circulation, parking)
 ```
 `data/zones/morocco/casablanca.csv`'s Maarif rows and `sale.csv`'s six
 neighbourhoods are the ones currently backed by test plots:
@@ -102,6 +156,14 @@ plot file are real (the Tabriquet/Dar Sala row) — the rest are
 synthetic, generated to exercise the calculator across all six
 neighbourhoods; treat their current_floors/current_gfa values as
 illustrative, not survey data.
+
+`data/unit_mix/morocco/sale.json` is real data seeded from the Dar Sala
+project (schema: `MVP/City_Unit-Mix_convention_Table.md`); every other
+city's file is an explicitly-labeled Daba.Dar company estimate
+(`readiness: "estimated"` throughout) — an affordable-housing product
+standard applied uniformly pending real per-city market data, not a
+guess dressed up as fact. See each file's `_project_context` /
+`_convention_context` field for which kind it is.
 
 
 ## Phase A.2 — arbitrary polygon boundaries (not built yet)
