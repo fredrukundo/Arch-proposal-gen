@@ -1,0 +1,13 @@
+# Dar.AI -- Architectural Proposal Agent
+#
+# Currently EMPTY on purpose: dar_ai/, tests/, and scripts/ are pure
+# Python stdlib (see CLAUDE.md / README.md) -- no third-party packages
+# are needed to run anything in this repo today.
+#
+# Anticipated additions, not yet installed -- add here when the
+# corresponding work actually starts, not before:
+#   shapely, pyproj   -- Phase A.2: arbitrary polygon parcel boundaries
+#                        (needs GEOS/PROJ system libraries underneath;
+#                        see README.md's Phase A.2 section)
+#   requests          -- Stage 4: the Python-side REST client that calls
+#                        a running Rhino.Compute instance
