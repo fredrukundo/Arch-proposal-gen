@@ -3,6 +3,25 @@
 Steps 2 and 3 of the Architectural Proposal agent pipeline. Deterministic,
 no LLM, no CAD engine — pure Python, zero external dependencies.
 
+## Setup
+
+Requires Python 3.11+ (stdlib only — nothing in `dar_ai/`, `tests/`, or
+`scripts/` needs a third-party package today). Use a virtual environment
+so nothing installs globally on your machine:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt   # currently empty; see the file for what's coming
+```
+
+`requirements.txt` is intentionally empty right now — it's there so
+future dependencies (`shapely`/`pyproj` for Phase A.2, `requests` for
+Stage 4's Rhino.Compute client) have one place to land instead of
+getting installed ad hoc. `.gitignore` already excludes `.venv/` and
+`__pycache__/`, so a clone + the three commands above is the full setup
+for a new teammate.
+
 ## What's here (verified working)
 
 ```
