@@ -91,6 +91,13 @@ def test_dar_sala_regression_typical_and_top_floors_match_real():
     building exactly -- sale.json's own notes already document a source
     conflict there (itemized table vs. financial page's "commercial
     ground floor" description) that this schema has no field to resolve.
+
+    sale.json's parking_convention now carries a company-estimate
+    placeholder (0.5 spaces/unit, 25 m2/space, readiness="estimated") --
+    no longer null/"missing" as when this test was first written -- so an
+    underground level IS expected here now. circulation_allowance_pct is
+    still null (readiness="estimated" but no number given), so it's still
+    not applied to the math (see massing.py's module docstring).
     """
     unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "sale")
     program = compute_massing_program(
@@ -112,35 +119,45 @@ def test_dar_sala_regression_typical_and_top_floors_match_real():
     assert program.penthouse_strategy == "roof_terrace_green_pv", program.penthouse_strategy
     assert program.typology_mix_source == "city_unit_mix_conventions", program.typology_mix_source
 
-    underground_levels = [l for l in program.levels if l.level_role == "underground"]
-    assert underground_levels == [], underground_levels
-    assert any("parking" in note for note in program.limitations), program.limitations
-
-    assert program.overall_readiness == "missing", program.overall_readiness
-
-    # Hand-verified total: ground(5) + typical(4 x 4 levels = 16) + top(1) = 22.
-    # The source PDF's own headline figure is 24 and its itemized table sums
-    # to 20 -- these don't need to (and don't) agree; the tech spec itself
-    # flags the itemized table as "OCR-extracted... some internal
-    # inconsistency". The engine reproduces the fully-specified floors
-    # (typical + top, asserted exactly above) -- that's the real anchor.
+    # Hand-verified total: ground(5) + typical(4 x 4 levels = 16) + top(1) = 22
+    # above-ground units. Parking spaces are never counted as units.
     assert program.total_units == 22, program.total_units
+
+    # Underground: spaces = ceil(22 * 0.5) = 11; gross = 11 * 25 = 275;
+    # / underground_efficiency_ratio (0.616) = 446.43.
+    underground_levels = [l for l in program.levels if l.level_role == "underground"]
+    assert len(underground_levels) == 1, underground_levels
+    assert approx(underground_levels[0].gfa_m2, 446.43), underground_levels[0].gfa_m2
+
+    assert any("circulation_allowance_pct" in note for note in program.limitations), (
+        program.limitations
+    )
+    assert program.overall_readiness == "estimated", program.overall_readiness
+
+    # The source PDF's own headline figure is 24 total units and its
+    # itemized table sums to 20 -- these don't need to (and don't) agree
+    # with this engine's 22; the tech spec itself flags the itemized
+    # table as "OCR-extracted... some internal inconsistency". The engine
+    # reproduces the fully-specified floors (typical + top, asserted
+    # exactly above) -- that's the real anchor.
     assert approx(program.total_gfa_m2, sum(l.gfa_m2 for l in program.levels))
     _pass("test_dar_sala_regression_typical_and_top_floors_match_real", program)
 
 
-def test_sale_missing_circulation_and_parking_do_not_crash():
+def test_sale_missing_circulation_pct_does_not_crash():
+    """circulation_allowance_pct is null for sale.json's one footprint band
+    (readiness="estimated" but no number was ever given in the source) --
+    confirms this doesn't crash the loader or the engine, and that no
+    circulation deduction is silently invented in its place."""
     unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "sale")
-    assert unit_mix.parking_convention.parking_ratio_per_unit is None
-    assert unit_mix.parking_convention.parking_gfa_per_space_m2 is None
     band = unit_mix.circulation_allowances[0]
     assert band.circulation_allowance_pct is None
 
     program = compute_massing_program(
         DAR_SALA_FIXTURE_ENVELOPE, unit_mix, "residential_mid_market"
     )
-    assert not any(l.level_role == "underground" for l in program.levels)
-    _pass("test_sale_missing_circulation_and_parking_do_not_crash")
+    assert program.total_units > 0
+    _pass("test_sale_missing_circulation_pct_does_not_crash")
 
 
 def test_rabat_affordable_loader_and_massing_no_crash():
@@ -240,7 +257,7 @@ def test_massing_infeasible_error_on_tiny_footprint():
 if __name__ == "__main__":
     tests = [
         test_dar_sala_regression_typical_and_top_floors_match_real,
-        test_sale_missing_circulation_and_parking_do_not_crash,
+        test_sale_missing_circulation_pct_does_not_crash,
         test_rabat_affordable_loader_and_massing_no_crash,
         test_max_levels_1_edge_case,
         test_max_levels_2_edge_case,
