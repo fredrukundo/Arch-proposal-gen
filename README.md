@@ -1,7 +1,12 @@
-# Dar.AI — Phase A & B: Zoning Envelope + Massing/Unit-Mix Engine
+# Dar.AI — Development Engine (Phase A & B) + Design Brief (Phase C1)
 
-Steps 2 and 3 of the Architectural Proposal agent pipeline. Deterministic,
-no LLM, no CAD engine — pure Python, zero external dependencies.
+The Python side of the Architectural Proposal pipeline, per
+`MVP/Architectural_Proposal_MVP_Updated.md` (the current master spec):
+Phase A (zoning envelope) and Phase B (massing/unit program) form the
+**Development Engine**; Phase C1 packages its output as a **Development
+Program** and turns it into an **Architectural Design Brief** for
+Grasshopper. Deterministic, no LLM, no CAD engine — pure Python, zero
+external dependencies. (Older docs call Phase A/B "Steps/Stages 2 and 3".)
 
 ## Setup
 
@@ -16,8 +21,9 @@ pip install -r requirements.txt   # currently empty; see the file for what's com
 ```
 
 `requirements.txt` is intentionally empty right now — it's there so
-future dependencies (`shapely`/`pyproj` for Phase A.2, `requests` for
-Stage 4's Rhino.Compute client) have one place to land instead of
+future dependencies (`shapely`/`pyproj` for Phase A.2, an HTTP client
+if/when a Rhino.Compute client is needed — deferred by the updated MVP
+until the local Grasshopper definition is stable) have one place to land instead of
 getting installed ad hoc. `.gitignore` already excludes `.venv/` and
 `__pycache__/`, so a clone + the three commands above is the full setup
 for a new teammate.
@@ -32,23 +38,31 @@ dar_ai/
   massing_schemas.py     # UnitMixConvention, MassingProgram, and related dataclasses -- Phase B
   unit_mix_loader.py      # loads a city's unit-mix convention from data/unit_mix/morocco/<city>.json
   massing.py               # compute_massing_program() — the core Phase B logic
+  development_program.py    # DevelopmentProgram: Phase A/B output packaged as a stable contract
+  design_brief_schemas.py    # ArchRuleLibrary, RuleValue, DesignBrief dataclasses -- Phase C1
+  design_brief.py             # load_arch_rules(), build_design_brief(), validate_design_brief() (QC Layer 1)
 data/
   zones/morocco/            # real digitized zoning, one CSV per city (9 cities)
   plots/morocco/<city>/       # test plots (real and/or synthetic — see notes per file)
   unit_mix/morocco/             # unit-mix convention, one JSON per city (9 cities) -- see Phase B below
+  arch_rules/affordable_midrise.json  # architectural rule library for the Design Brief -- see Phase C1 below
 scripts/
   generate_plot_report.py       # produces a readable per-plot JSON report in output/ — see below
 tests/
   test_envelope.py             # Phase A: validated against real Casablanca + Salé plots
   test_massing.py               # Phase B: validated against real Dar Sala per-floor unit counts
+  test_design_brief.py           # Phase C1: program packaging + Design Brief QC Layer 1
 output/
-  <plot_id>.json                # generated reports — not committed source, produced by the script below
+  <plot_id>.json                # readable report — not committed source, produced by the script below
+  <plot_id>.program.json         # Development Program (machine-readable contract)
+  <plot_id>.brief.json           # Architectural Design Brief (what Grasshopper reads)
 ```
 
 Run the tests:
 ```bash
 python3 tests/test_envelope.py
 python3 tests/test_massing.py
+python3 tests/test_design_brief.py
 ```
 No pip install required — this deliberately runs anywhere.
 
@@ -64,7 +78,9 @@ result to `output/<plot_id>.json` — a readable JSON with plain-English
 **Confirmed correct** against expectations (matches the independent
 implementation's `current_utilization_pct` and footprint numbers exactly
 for CASA-MAA-001; matches Dar Sala's real per-floor unit counts exactly
-for the massing section — see Phase B checklist below).
+for the massing section — see Phase B checklist below). The same run
+also writes `output/<plot_id>.program.json` and `output/<plot_id>.brief.json`
+(see Phase C1 below) and exits non-zero if the brief fails QC Layer 1.
 
 ## The model, in one paragraph
 
@@ -158,6 +174,43 @@ when it's marked `missing`.
       just a bare string parameter
 - [ ] Rectangular footprints only, same limitation as Phase A — see
       Phase A.2 below
+
+## Phase C1 — Development Program + Architectural Design Brief
+
+`build_development_program(...)` (`dar_ai/development_program.py`)
+packages one Phase A + B run as a `DevelopmentProgram` — the "source of
+truth for what is to be designed". Nothing is recomputed; it only labels
+fields explicitly. Note `LevelProgram.gfa_m2` is the *allocated unit
+area* for above-ground levels, so the program exposes
+`gross_floor_area_m2` (= the envelope footprint Phase B used),
+`net_sellable_area_m2`, `allocated_unit_area_m2` and
+`unallocated_net_area_m2` separately. Provenance includes
+`phase_a_validation` (`validated_benchmark` for CASA-MAA-001/002/003,
+`known_open_discrepancy` for Tabriquet, else `not_benchmarked`) and all
+Phase A/B warnings.
+
+`build_design_brief(program, load_arch_rules(path))`
+(`dar_ai/design_brief.py`) adds the architectural rule library
+(`data/arch_rules/affordable_midrise.json`: core, circulation, entrances,
+unit placement, room rules, wet areas, daylight/openings, accessibility,
+walls). Each rule is a `RuleValue` with `status` ∈ `verified | configured
+| estimated | requires_review` and a `source`; the loader rejects any
+non-`requires_review` rule without a value and source. The brief sets
+`review.requires_architect_review` (with reasons) when rules are
+unreviewed, the program has warnings, the rule set doesn't cover the
+program's `project_intention`, or the footprint is CES-governed (Phase A
+fixes its area, not its shape). `validate_design_brief(brief, program)`
+is QC Layer 1: versioned schema, and level count / roles / unit counts
+identical to the program.
+
+- [x] `DevelopmentProgram` contract + `output/<plot_id>.program.json`
+- [x] `DesignBrief` schema v1.0 + `output/<plot_id>.brief.json`
+- [x] Rule library structure with provenance per value
+- [x] QC Layer 1 (`tests/test_design_brief.py`)
+- [ ] **Rule values**: all 28 are `requires_review` / `null` — to be
+      supplied by architects or cited regulations, never guessed
+- [ ] Phase C2: Grasshopper definition reading the brief (built in local
+      Rhino, outside this repo's Python code)
 
 ## Data layout in this repo
 
