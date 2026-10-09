@@ -1,0 +1,412 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "CASA-MAA-001",
+  "site": {
+    "plot_id": "CASA-MAA-001",
+    "width_m": 12.0,
+    "depth_m": 16.0,
+    "area_m2": 188.0,
+    "front_setback_m": 0.0,
+    "rear_setback_m": 4.0,
+    "side_setback_m": 0.0,
+    "buildable_width_m": 8.0,
+    "buildable_depth_m": 16.0,
+    "footprint_area_m2": 128.0,
+    "footprint_source": "setback"
+  },
+  "building": {
+    "above_ground_levels": 4,
+    "floor_to_floor_m": 3.6,
+    "realized_height_m": 14.4,
+    "has_underground": true,
+    "typical_levels": [
+      1,
+      2
+    ],
+    "typical_floor_repeat_count": 2,
+    "top_floor_condition": "none"
+  },
+  "levels": [
+    {
+      "level": -1,
+      "level_role": "underground",
+      "use": "parking",
+      "gross_floor_area_m2": 88.24,
+      "repeats_typical_floor": false,
+      "units": []
+    },
+    {
+      "level": 0,
+      "level_role": "ground_floor",
+      "use": "commercial_plus_residential",
+      "gross_floor_area_m2": 128.0,
+      "repeats_typical_floor": false,
+      "units": [
+        {
+          "typology_id": "apartment_1BR",
+          "count": 1,
+          "target_net_area_m2": 58,
+          "net_area_range_m2": {
+            "min": 50,
+            "typical": 58,
+            "max": 65
+          }
+        },
+        {
+          "typology_id": "studio",
+          "count": 1,
+          "target_net_area_m2": 42,
+          "net_area_range_m2": {
+            "min": 35,
+            "typical": 42,
+            "max": 48
+          }
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "level_role": "typical_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 128.0,
+      "repeats_typical_floor": true,
+      "units": [
+        {
+          "typology_id": "apartment_1BR",
+          "count": 1,
+          "target_net_area_m2": 58,
+          "net_area_range_m2": {
+            "min": 50,
+            "typical": 58,
+            "max": 65
+          }
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "level_role": "typical_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 128.0,
+      "repeats_typical_floor": true,
+      "units": [
+        {
+          "typology_id": "apartment_1BR",
+          "count": 1,
+          "target_net_area_m2": 58,
+          "net_area_range_m2": {
+            "min": 50,
+            "typical": 58,
+            "max": 65
+          }
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "level_role": "top_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 128.0,
+      "repeats_typical_floor": false,
+      "units": [
+        {
+          "typology_id": "apartment_1BR",
+          "count": 1,
+          "target_net_area_m2": 58,
+          "net_area_range_m2": {
+            "min": 50,
+            "typical": 58,
+            "max": 65
+          }
+        }
+      ]
+    }
+  ],
+  "unit_modules": [
+    {
+      "typology_id": "studio",
+      "label": "Studio",
+      "net_area_range_m2": {
+        "min": 35,
+        "typical": 42,
+        "max": 48
+      },
+      "readiness": "estimated"
+    },
+    {
+      "typology_id": "apartment_1BR",
+      "label": "Apartment 1BR",
+      "net_area_range_m2": {
+        "min": 50,
+        "typical": 58,
+        "max": 65
+      },
+      "readiness": "estimated"
+    }
+  ],
+  "total_units": 5,
+  "rules": {
+    "core": {
+      "stair_count": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "count",
+        "notes": "Number of stairs per building (fire-egress requirement may depend on height/occupancy)."
+      },
+      "stair_type": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": null,
+        "notes": "e.g. 'dog_leg', 'straight', 'scissor'."
+      },
+      "elevator_required": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "boolean",
+        "notes": "Whether a lift is required; may depend on level count."
+      },
+      "core_width_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Target core dimension (stairs + lift + shafts)."
+      },
+      "core_depth_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Target core dimension (stairs + lift + shafts)."
+      }
+    },
+    "circulation": {
+      "corridor_typology": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": null,
+        "notes": "One of 'point_access' (units off the stair landing), 'single_loaded', 'double_loaded'."
+      },
+      "corridor_min_clear_width_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Minimum clear corridor width."
+      },
+      "max_travel_distance_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Maximum travel distance from unit door to stair, where configured."
+      }
+    },
+    "entrances": {
+      "primary_entrance_side": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": null,
+        "notes": "Which plot edge carries the building entrance: 'front', 'side', 'rear'."
+      },
+      "unit_access": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": null,
+        "notes": "How unit doors are reached: 'from_corridor' or 'from_landing'."
+      }
+    },
+    "unit_placement": {
+      "frontage_preference": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": null,
+        "notes": "Which typologies get street/front facade priority, as an ordered list of typology_ids."
+      },
+      "permissible_rotations_deg": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "deg",
+        "notes": "Allowed unit module rotations, e.g. [0, 90, 180, 270]."
+      },
+      "unit_min_depth_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Minimum unit depth from facade."
+      },
+      "unit_max_depth_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Maximum unit depth from facade (daylight reach)."
+      }
+    },
+    "room_rules": {
+      "bedroom_min_area_m2": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m2",
+        "notes": "Minimum bedroom area."
+      },
+      "bedroom_min_width_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Minimum bedroom clear dimension."
+      },
+      "living_min_area_m2": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m2",
+        "notes": "Minimum living room area."
+      },
+      "living_min_width_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Minimum living room clear dimension."
+      },
+      "kitchen_min_area_m2": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m2",
+        "notes": "Minimum kitchen area."
+      },
+      "bathroom_min_area_m2": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m2",
+        "notes": "Minimum bathroom area."
+      }
+    },
+    "wet_areas": {
+      "stack_wet_areas_vertically": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "boolean",
+        "notes": "Whether kitchens/bathrooms must stack floor-to-floor."
+      },
+      "kitchen_bathroom_adjacent": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "boolean",
+        "notes": "Whether kitchen and bathroom should share a wet wall."
+      }
+    },
+    "daylight_openings": {
+      "rooms_requiring_facade_opening": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": null,
+        "notes": "List of room types needing a facade window, e.g. ['bedroom', 'living']."
+      },
+      "min_window_to_floor_area_ratio": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "ratio",
+        "notes": "Minimum glazed area / room floor area."
+      }
+    },
+    "accessibility": {
+      "accessible_common_areas": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "boolean",
+        "notes": "Whether entrance, lobby and corridors must be accessible."
+      },
+      "accessible_unit_share": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "ratio",
+        "notes": "Share of units that must be accessible (0-1)."
+      }
+    },
+    "walls": {
+      "exterior_wall_thickness_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Exterior wall thickness for plan generation."
+      },
+      "interior_wall_thickness_m": {
+        "value": null,
+        "status": "requires_review",
+        "source": "",
+        "unit": "m",
+        "notes": "Interior partition thickness for plan generation."
+      }
+    }
+  },
+  "provenance": {
+    "development_program_schema_version": "1.0",
+    "rule_set_id": "affordable_midrise_residential",
+    "rule_set_version": "0.1",
+    "rule_set_source": "affordable_midrise.json",
+    "phase_a_validation": "validated_benchmark",
+    "unit_mix_readiness": "estimated",
+    "program_warnings": [
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
+    ],
+    "rules_requiring_review": [
+      "core.stair_count",
+      "core.stair_type",
+      "core.elevator_required",
+      "core.core_width_m",
+      "core.core_depth_m",
+      "circulation.corridor_typology",
+      "circulation.corridor_min_clear_width_m",
+      "circulation.max_travel_distance_m",
+      "entrances.primary_entrance_side",
+      "entrances.unit_access",
+      "unit_placement.frontage_preference",
+      "unit_placement.permissible_rotations_deg",
+      "unit_placement.unit_min_depth_m",
+      "unit_placement.unit_max_depth_m",
+      "room_rules.bedroom_min_area_m2",
+      "room_rules.bedroom_min_width_m",
+      "room_rules.living_min_area_m2",
+      "room_rules.living_min_width_m",
+      "room_rules.kitchen_min_area_m2",
+      "room_rules.bathroom_min_area_m2",
+      "wet_areas.stack_wet_areas_vertically",
+      "wet_areas.kitchen_bathroom_adjacent",
+      "daylight_openings.rooms_requiring_facade_opening",
+      "daylight_openings.min_window_to_floor_area_ratio",
+      "accessibility.accessible_common_areas",
+      "accessibility.accessible_unit_share",
+      "walls.exterior_wall_thickness_m",
+      "walls.interior_wall_thickness_m"
+    ]
+  },
+  "review": {
+    "requires_architect_review": true,
+    "reasons": [
+      "28 architectural rule value(s) in 'affordable_midrise_residential' are 'requires_review' (see provenance.rules_requiring_review).",
+      "Development Program carries 1 warning(s) (see provenance.program_warnings)."
+    ]
+  }
+}
