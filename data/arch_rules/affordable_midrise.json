@@ -1,0 +1,56 @@
+{
+  "_schema_ref": "dar_ai/design_brief_schemas.py (REQUIRED_RULES, RuleValue)",
+  "_how_to_fill": "Each rule: set 'value', change 'status' to verified (cited regulation), configured (a Daba.Dar/architect design choice) or estimated (labelled assumption), and fill 'source' (e.g. regulation + article, architect name + date). A rule left as requires_review keeps value null and is routed to architect review in every Design Brief. The loader rejects any non-requires_review rule with a null value or empty source.",
+  "rule_set_id": "affordable_midrise_residential",
+  "version": "0.1",
+  "typology": "Affordable mid-rise residential (MVP single typology)",
+  "applies_to_project_intentions": ["residential_affordable"],
+  "rules": {
+    "core": {
+      "stair_count": {"value": null, "unit": "count", "status": "requires_review", "source": "", "notes": "Number of stairs per building (fire-egress requirement may depend on height/occupancy)."},
+      "stair_type": {"value": null, "unit": null, "status": "requires_review", "source": "", "notes": "e.g. 'dog_leg', 'straight', 'scissor'."},
+      "elevator_required": {"value": null, "unit": "boolean", "status": "requires_review", "source": "", "notes": "Whether a lift is required; may depend on level count."},
+      "core_width_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Target core dimension (stairs + lift + shafts)."},
+      "core_depth_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Target core dimension (stairs + lift + shafts)."}
+    },
+    "circulation": {
+      "corridor_typology": {"value": null, "unit": null, "status": "requires_review", "source": "", "notes": "One of 'point_access' (units off the stair landing), 'single_loaded', 'double_loaded'."},
+      "corridor_min_clear_width_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Minimum clear corridor width."},
+      "max_travel_distance_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Maximum travel distance from unit door to stair, where configured."}
+    },
+    "entrances": {
+      "primary_entrance_side": {"value": null, "unit": null, "status": "requires_review", "source": "", "notes": "Which plot edge carries the building entrance: 'front', 'side', 'rear'."},
+      "unit_access": {"value": null, "unit": null, "status": "requires_review", "source": "", "notes": "How unit doors are reached: 'from_corridor' or 'from_landing'."}
+    },
+    "unit_placement": {
+      "frontage_preference": {"value": null, "unit": null, "status": "requires_review", "source": "", "notes": "Which typologies get street/front facade priority, as an ordered list of typology_ids."},
+      "permissible_rotations_deg": {"value": null, "unit": "deg", "status": "requires_review", "source": "", "notes": "Allowed unit module rotations, e.g. [0, 90, 180, 270]."},
+      "unit_min_depth_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Minimum unit depth from facade."},
+      "unit_max_depth_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Maximum unit depth from facade (daylight reach)."}
+    },
+    "room_rules": {
+      "bedroom_min_area_m2": {"value": null, "unit": "m2", "status": "requires_review", "source": "", "notes": "Minimum bedroom area."},
+      "bedroom_min_width_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Minimum bedroom clear dimension."},
+      "living_min_area_m2": {"value": null, "unit": "m2", "status": "requires_review", "source": "", "notes": "Minimum living room area."},
+      "living_min_width_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Minimum living room clear dimension."},
+      "kitchen_min_area_m2": {"value": null, "unit": "m2", "status": "requires_review", "source": "", "notes": "Minimum kitchen area."},
+      "bathroom_min_area_m2": {"value": null, "unit": "m2", "status": "requires_review", "source": "", "notes": "Minimum bathroom area."}
+    },
+    "wet_areas": {
+      "stack_wet_areas_vertically": {"value": null, "unit": "boolean", "status": "requires_review", "source": "", "notes": "Whether kitchens/bathrooms must stack floor-to-floor."},
+      "kitchen_bathroom_adjacent": {"value": null, "unit": "boolean", "status": "requires_review", "source": "", "notes": "Whether kitchen and bathroom should share a wet wall."}
+    },
+    "daylight_openings": {
+      "rooms_requiring_facade_opening": {"value": null, "unit": null, "status": "requires_review", "source": "", "notes": "List of room types needing a facade window, e.g. ['bedroom', 'living']."},
+      "min_window_to_floor_area_ratio": {"value": null, "unit": "ratio", "status": "requires_review", "source": "", "notes": "Minimum glazed area / room floor area."}
+    },
+    "accessibility": {
+      "accessible_common_areas": {"value": null, "unit": "boolean", "status": "requires_review", "source": "", "notes": "Whether entrance, lobby and corridors must be accessible."},
+      "accessible_unit_share": {"value": null, "unit": "ratio", "status": "requires_review", "source": "", "notes": "Share of units that must be accessible (0-1)."}
+    },
+    "walls": {
+      "exterior_wall_thickness_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Exterior wall thickness for plan generation."},
+      "interior_wall_thickness_m": {"value": null, "unit": "m", "status": "requires_review", "source": "", "notes": "Interior partition thickness for plan generation."}
+    }
+  }
+}
