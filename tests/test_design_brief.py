@@ -1,0 +1,234 @@
+"""
+Dar.AI — Architectural Proposal Agent
+Phase C1 tests: Development Program packaging + Architectural Design Brief
+QC Layer 1 (MVP/Architectural_Proposal_MVP_Updated.md §10):
+  - required fields present and versioned
+  - floor count, level roles and unit counts match the Development Program
+  - architectural rule values explicitly statused; unknowns routed to review
+
+Runs the real Phase A + B pipeline through scripts/generate_plot_report.py's
+build_report() so the program/brief are tested on the same path that writes
+output/<plot_id>.program.json and .brief.json. Phase A/B numbers themselves
+are validated in tests/test_envelope.py and tests/test_massing.py, not here.
+"""
+
+import dataclasses
+import importlib.util
+import json
+import math
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from dar_ai import (
+    ArchRulesError,
+    build_design_brief,
+    design_brief_to_dict,
+    development_program_to_dict,
+    load_arch_rules,
+    validate_design_brief,
+)
+from dar_ai.design_brief_schemas import DESIGN_BRIEF_SCHEMA_VERSION, REQUIRED_RULES
+
+ARCH_RULES_PATH = ROOT / "data" / "arch_rules" / "affordable_midrise.json"
+
+_spec = importlib.util.spec_from_file_location(
+    "generate_plot_report", ROOT / "scripts" / "generate_plot_report.py"
+)
+_report_mod = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_report_mod)
+
+# -- Colored output helpers (same style as tests/test_envelope.py) -----------
+_USE_COLOR = sys.stdout.isatty()
+_GREEN = "\033[92m" if _USE_COLOR else ""
+_RED = "\033[91m" if _USE_COLOR else ""
+_BOLD = "\033[1m" if _USE_COLOR else ""
+_RESET = "\033[0m" if _USE_COLOR else ""
+
+
+def _pass(name: str, detail=None) -> None:
+    line = f"{_GREEN}{_BOLD}PASS{_RESET}  {name}"
+    if detail is not None:
+        line += f"\n      -> {detail}"
+    print(line)
+
+
+def _fail(name: str, error: Exception) -> None:
+    print(f"{_RED}{_BOLD}FAIL{_RESET}  {name}\n      -> {error}")
+
+
+def approx(a: float, b: float, rel: float = 0.01) -> bool:
+    return math.isclose(a, b, rel_tol=rel)
+
+
+def _program_and_brief(plot_id: str):
+    _, program = _report_mod.build_report(plot_id)
+    brief = build_design_brief(program, load_arch_rules(ARCH_RULES_PATH))
+    return program, brief
+
+
+def test_program_packages_phase_ab_without_recompute():
+    """CASA-MAA-001 (validated benchmark): numbers copied from Phase A/B,
+    with LevelProgram.gfa_m2 relabeled as allocated unit area."""
+    report, program = _report_mod.build_report("CASA-MAA-001")
+    massing = report["massing_program"]
+    assert program.provenance.phase_a_validation == "validated_benchmark"
+    assert program.building.above_ground_levels == 4
+    assert approx(program.envelope.footprint_area_m2, 128.0)
+    assert program.total_units == massing["total_units"]
+    for lvl, rep_lvl in zip(program.levels, massing["levels"]):
+        assert lvl.level == rep_lvl["level"]
+        if lvl.level_role == "underground":
+            assert approx(lvl.gross_floor_area_m2, rep_lvl["gfa_sqm"])
+            assert lvl.allocated_unit_area_m2 is None
+        else:
+            assert approx(lvl.gross_floor_area_m2, 128.0), lvl
+            assert approx(lvl.allocated_unit_area_m2, rep_lvl["gfa_sqm"]), lvl
+    assert sum(program.units_by_typology.values()) == program.total_units
+    json.dumps(development_program_to_dict(program))  # must be JSON-serializable
+    _pass("test_program_packages_phase_ab_without_recompute", program.units_by_typology)
+
+
+def test_brief_passes_qc_layer1_and_matches_program():
+    program, brief = _program_and_brief("CASA-MAA-001")
+    errors = validate_design_brief(brief, program)
+    assert errors == [], errors
+    assert brief.schema_version == DESIGN_BRIEF_SCHEMA_VERSION
+    assert brief.total_units == program.total_units
+    assert brief.building.typical_floor_repeat_count == len(program.building.typical_levels)
+    json.dumps(design_brief_to_dict(brief))
+    _pass("test_brief_passes_qc_layer1_and_matches_program",
+          f"{len(brief.levels)} levels, {brief.total_units} units")
+
+
+def test_qc_catches_tampered_unit_count():
+    """A brief whose unit count drifts from the program must fail QC --
+    Grasshopper must never receive a silently changed Phase B program."""
+    program, brief = _program_and_brief("CASA-MAA-001")
+    idx = next(i for i, l in enumerate(brief.levels) if l.units)
+    lvl = brief.levels[idx]
+    bumped = dataclasses.replace(lvl.units[0], count=lvl.units[0].count + 1)
+    tampered_levels = list(brief.levels)
+    tampered_levels[idx] = dataclasses.replace(lvl, units=[bumped, *lvl.units[1:]])
+    tampered = dataclasses.replace(brief, levels=tampered_levels)
+    errors = validate_design_brief(tampered, program)
+    assert any(f"level {lvl.level} units" in e for e in errors), errors
+    _pass("test_qc_catches_tampered_unit_count", errors)
+
+
+def test_unreviewed_rules_route_to_architect_review():
+    program, brief = _program_and_brief("CASA-MAA-001")
+    expected = sum(len(names) for names in REQUIRED_RULES.values())
+    unreviewed = [
+        f"{fam}.{name}"
+        for fam, rules in brief.rules.items()
+        for name, r in rules.items()
+        if r.status == "requires_review"
+    ]
+    assert brief.provenance.rules_requiring_review == unreviewed
+    if unreviewed:
+        assert brief.review.requires_architect_review
+    assert len([n for rules in brief.rules.values() for n in rules]) == expected
+    _pass("test_unreviewed_rules_route_to_architect_review",
+          f"{len(unreviewed)}/{expected} rules require review")
+
+
+def test_tabriquet_open_discrepancy_propagates_to_brief():
+    """Discrepancy #2 must stay visible all the way into the brief."""
+    program, brief = _program_and_brief("SALE-TAB-001")
+    assert program.provenance.phase_a_validation == "known_open_discrepancy"
+    assert brief.provenance.phase_a_validation == "known_open_discrepancy"
+    assert any("Discrepancy #2" in w for w in brief.provenance.program_warnings)
+    assert brief.review.requires_architect_review
+    _pass("test_tabriquet_open_discrepancy_propagates_to_brief")
+
+
+def test_project_intention_outside_rule_set_is_flagged():
+    """Salé's convention table defines residential_mid_market, but the MVP
+    rule set covers residential_affordable only."""
+    program, brief = _program_and_brief("SALE-TAB-001")
+    assert program.provenance.project_intention == "residential_mid_market"
+    assert any("project intention" in r for r in brief.review.reasons), brief.review.reasons
+    _pass("test_project_intention_outside_rule_set_is_flagged")
+
+
+def test_ces_governed_footprint_shape_is_flagged():
+    """CASA-MAA-003: CES footprint 960 m2 < 1040 m2 setback rectangle -- Phase A
+    fixes the area, not the shape, so the brief must say so."""
+    program, brief = _program_and_brief("CASA-MAA-003")
+    assert brief.site.footprint_source == "ces"
+    assert any("CES-governed" in r for r in brief.review.reasons), brief.review.reasons
+    assert validate_design_brief(brief, program) == []
+    _pass("test_ces_governed_footprint_shape_is_flagged")
+
+
+def _write_rules(mutate) -> Path:
+    raw = json.loads(ARCH_RULES_PATH.read_text(encoding="utf-8"))
+    mutate(raw)
+    tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+    json.dump(raw, tmp)
+    tmp.close()
+    return Path(tmp.name)
+
+
+def test_loader_rejects_statused_rule_without_source():
+    def mutate(raw):
+        raw["rules"]["core"]["stair_count"].update(value=1, status="configured", source="")
+    path = _write_rules(mutate)
+    try:
+        load_arch_rules(path)
+        raise AssertionError("Expected ArchRulesError, none was raised")
+    except ArchRulesError as e:
+        _pass("test_loader_rejects_statused_rule_without_source", e)
+    finally:
+        path.unlink()
+
+
+def test_loader_rejects_missing_rule():
+    def mutate(raw):
+        del raw["rules"]["walls"]["interior_wall_thickness_m"]
+    path = _write_rules(mutate)
+    try:
+        load_arch_rules(path)
+        raise AssertionError("Expected ArchRulesError, none was raised")
+    except ArchRulesError as e:
+        _pass("test_loader_rejects_missing_rule", e)
+    finally:
+        path.unlink()
+
+
+if __name__ == "__main__":
+    tests = [
+        test_program_packages_phase_ab_without_recompute,
+        test_brief_passes_qc_layer1_and_matches_program,
+        test_qc_catches_tampered_unit_count,
+        test_unreviewed_rules_route_to_architect_review,
+        test_tabriquet_open_discrepancy_propagates_to_brief,
+        test_project_intention_outside_rule_set_is_flagged,
+        test_ces_governed_footprint_shape_is_flagged,
+        test_loader_rejects_statused_rule_without_source,
+        test_loader_rejects_missing_rule,
+    ]
+
+    failures = []
+    for test_fn in tests:
+        try:
+            test_fn()
+        except AssertionError as e:
+            _fail(test_fn.__name__, e)
+            failures.append(test_fn.__name__)
+        except Exception as e:  # noqa: BLE001 -- surface any unexpected error too, don't hide it
+            _fail(test_fn.__name__, e)
+            failures.append(test_fn.__name__)
+
+    print()
+    if failures:
+        print(f"{_RED}{_BOLD}{len(failures)} of {len(tests)} tests FAILED{_RESET}: "
+              f"{', '.join(failures)}")
+        sys.exit(1)
+    else:
+        print(f"{_GREEN}{_BOLD}All {len(tests)} tests passed{_RESET} "
+              f"-- Phase C1 Design Brief passes QC Layer 1 against the Development Program.")
