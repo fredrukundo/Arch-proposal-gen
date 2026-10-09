@@ -6,6 +6,13 @@ data/zones/morocco/<city>.csv, runs the envelope calculator (Step 2),
 then loads that city's unit-mix convention table and runs the massing
 engine (Step 3), writing a clean, readable JSON to output/<plot_id>.json.
 
+Also writes the two machine-readable contracts built from the same run:
+  output/<plot_id>.program.json -- Development Program (Phase A/B packaged,
+                                   nothing recomputed; dar_ai/development_program.py)
+  output/<plot_id>.brief.json   -- Architectural Design Brief (Phase C1: program +
+                                   data/arch_rules/affordable_midrise.json rules;
+                                   dar_ai/design_brief.py), QC Layer 1 checked
+
 Usage:
     python3 scripts/generate_plot_report.py CASA-MAA-001
 
@@ -37,10 +44,22 @@ from dar_ai import (
     load_unit_mix_convention,
 )
 from dar_ai.config_loader import load_zoning_config_from_city_csv
+from dar_ai.design_brief import (
+    build_design_brief,
+    design_brief_to_dict,
+    load_arch_rules,
+    validate_design_brief,
+)
+from dar_ai.development_program import (
+    PlotInfo,
+    build_development_program,
+    development_program_to_dict,
+)
 
 PLOTS_DIR = ROOT / "data" / "plots" / "morocco"
 ZONES_DIR = ROOT / "data" / "zones" / "morocco"
 UNIT_MIX_DIR = ROOT / "data" / "unit_mix" / "morocco"
+ARCH_RULES_PATH = ROOT / "data" / "arch_rules" / "affordable_midrise.json"
 OUTPUT_DIR = ROOT / "output"
 
 
@@ -109,7 +128,8 @@ def describe_massing_program(massing) -> str:
     return " ".join(parts)
 
 
-def build_report(plot_id: str) -> dict:
+def build_report(plot_id: str):
+    """Returns (readable report dict, DevelopmentProgram) from one Phase A + B run."""
     plot = find_plot(plot_id)
     city = plot["city"]
     neighbourhood = plot["neighbourhood"]
@@ -138,7 +158,30 @@ def build_report(plot_id: str) -> dict:
     if current_gfa:
         current_utilization_pct = round(100 * float(current_gfa) / env.max_gfa_m2, 1)
 
-    return {
+    program = build_development_program(
+        plot=PlotInfo(
+            plot_id=plot_id,
+            city=city,
+            neighbourhood=neighbourhood,
+            zone_code=plot.get("zone_code", ""),
+            area_m2=parcel.area_sqm,
+            width_m=parcel.width_m,
+            depth_m=parcel.depth_m,
+            lat=float(plot["lat"]),
+            lng=float(plot["lng"]),
+            geometry_source=parcel.geometry_source,
+        ),
+        parcel=parcel,
+        zoning=zoning,
+        zoning_source=str(zone_csv.relative_to(ROOT)),
+        envelope=env,
+        unit_mix=unit_mix,
+        unit_mix_source=f"{UNIT_MIX_DIR.relative_to(ROOT)}/{slugify(city)}.json",
+        project_intention=project_intention,
+        massing=massing,
+    )
+
+    report = {
         "project": "Dar.AI — Feasibility Engine",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "plot": {
@@ -192,6 +235,12 @@ def build_report(plot_id: str) -> dict:
             "explanation": describe_massing_program(massing),
         },
     }
+    return report, program
+
+
+def write_json(path: Path, data: dict) -> None:
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
 
 
 def main():
@@ -200,15 +249,26 @@ def main():
         sys.exit(1)
 
     plot_id = sys.argv[1]
-    report = build_report(plot_id)
+    report, program = build_report(plot_id)
+    brief = build_design_brief(program, load_arch_rules(ARCH_RULES_PATH))
+    qc_errors = validate_design_brief(brief, program)
+    if qc_errors:
+        print("Design Brief failed QC Layer 1:\n  " + "\n  ".join(qc_errors))
+        sys.exit(1)
 
     OUTPUT_DIR.mkdir(exist_ok=True)
     out_path = OUTPUT_DIR / f"{plot_id}.json"
-    with out_path.open("w", encoding="utf-8") as f:
-        json.dump(report, f, indent=2, ensure_ascii=False)
+    write_json(out_path, report)
+    write_json(OUTPUT_DIR / f"{plot_id}.program.json", development_program_to_dict(program))
+    write_json(OUTPUT_DIR / f"{plot_id}.brief.json", design_brief_to_dict(brief))
 
-    print(f"Written: {out_path}")
     print(json.dumps(report, indent=2, ensure_ascii=False))
+    print(f"Written: {out_path}")
+    print(f"Written: {OUTPUT_DIR / f'{plot_id}.program.json'}")
+    print(f"Written: {OUTPUT_DIR / f'{plot_id}.brief.json'}")
+    if brief.review.requires_architect_review:
+        print("Design Brief flagged for architect review:\n  - "
+              + "\n  - ".join(brief.review.reasons))
 
 
 if __name__ == "__main__":
