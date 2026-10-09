@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "plot": {
+    "plot_id": "SALE-TAB-001",
+    "city": "Salé",
+    "neighbourhood": "Tabriquet",
+    "zone_code": "Sale-Tabriquet-TOD",
+    "area_m2": 509.0,
+    "width_m": 20.0,
+    "depth_m": 25.4,
+    "lat": 34.044889,
+    "lng": -6.814017,
+    "geometry_source": "user_provided"
+  },
+  "zoning": {
+    "zone_category": "Densifying TOD near Salé-Ville stn",
+    "cos_calc": 2.0,
+    "ces_calc": 0.65,
+    "max_height_m": 18.0,
+    "zone_max_levels": 5,
+    "front_setback_m": 5.0,
+    "rear_setback_m": 4.0,
+    "side_setback_m": 2.0,
+    "data_readiness": "available_structured"
+  },
+  "envelope": {
+    "footprint_area_m2": 235.4,
+    "ces_footprint_m2": 330.85,
+    "setback_footprint_m2": 235.4,
+    "footprint_source": "setback",
+    "buildable_width_m": 11.0,
+    "buildable_depth_m": 21.4,
+    "max_gfa_m2": 1018.0,
+    "max_levels": 4,
+    "max_floors_by_gfa": 4,
+    "max_floors_by_height": 5,
+    "max_height_m": 18.0,
+    "realized_height_m": 14.4,
+    "effective_floor_to_floor_m": 3.6,
+    "constraints_applied": [
+      "cos_calc_2.0",
+      "ces_calc_0.65",
+      "front_setback_5.0m",
+      "rear_setback_4.0m",
+      "side_setback_2.0m",
+      "height_18.0m",
+      "footprint_governed_by_setback",
+      "zone_max_levels_5"
+    ],
+    "confidence": "high",
+    "binding_constraint": "gfa"
+  },
+  "building": {
+    "above_ground_levels": 4,
+    "floor_to_floor_m": 3.6,
+    "realized_height_m": 14.4,
+    "has_underground": true,
+    "typical_levels": [
+      1,
+      2
+    ],
+    "top_floor_condition": "roof_terrace_green_pv"
+  },
+  "levels": [
+    {
+      "level": -1,
+      "level_role": "underground",
+      "use": "parking",
+      "gross_floor_area_m2": 121.75,
+      "net_sellable_area_m2": null,
+      "allocated_unit_area_m2": null,
+      "unallocated_net_area_m2": null,
+      "units": []
+    },
+    {
+      "level": 0,
+      "level_role": "ground_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 235.4,
+      "net_sellable_area_m2": 145.01,
+      "allocated_unit_area_m2": 116.95,
+      "unallocated_net_area_m2": 28.06,
+      "units": [
+        {
+          "typology": "apartment_A",
+          "count": 1,
+          "avg_area_m2": 72.8
+        },
+        {
+          "typology": "studio",
+          "count": 1,
+          "avg_area_m2": 44.15
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "level_role": "typical_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 235.4,
+      "net_sellable_area_m2": 145.01,
+      "allocated_unit_area_m2": 116.95,
+      "unallocated_net_area_m2": 28.06,
+      "units": [
+        {
+          "typology": "apartment_A",
+          "count": 1,
+          "avg_area_m2": 72.8
+        },
+        {
+          "typology": "studio",
+          "count": 1,
+          "avg_area_m2": 44.15
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "level_role": "typical_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 235.4,
+      "net_sellable_area_m2": 145.01,
+      "allocated_unit_area_m2": 116.95,
+      "unallocated_net_area_m2": 28.06,
+      "units": [
+        {
+          "typology": "apartment_A",
+          "count": 1,
+          "avg_area_m2": 72.8
+        },
+        {
+          "typology": "studio",
+          "count": 1,
+          "avg_area_m2": 44.15
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "level_role": "top_floor",
+      "use": "residential_penthouse_green_roof_pv",
+      "gross_floor_area_m2": 235.4,
+      "net_sellable_area_m2": 145.01,
+      "allocated_unit_area_m2": 0.0,
+      "unallocated_net_area_m2": 145.01,
+      "units": []
+    }
+  ],
+  "typologies": [
+    {
+      "typology_id": "studio",
+      "label": "Studio",
+      "net_area_m2": {
+        "min": 44.15,
+        "typical": 44.15,
+        "max": 44.15
+      },
+      "efficiency_ratio": 0.616,
+      "readiness": "estimated",
+      "source": "Dar Sala benchmark project (MVP/DAR SALA - Residential Green Building - July 2026.pdf)"
+    },
+    {
+      "typology_id": "apartment_A",
+      "label": "Apartment Type A",
+      "net_area_m2": {
+        "min": 72.8,
+        "typical": 72.8,
+        "max": 72.8
+      },
+      "efficiency_ratio": 0.616,
+      "readiness": "available_structured",
+      "source": "Dar Sala benchmark project (MVP/DAR SALA - Residential Green Building - July 2026.pdf)"
+    }
+  ],
+  "total_units": 6,
+  "units_by_typology": {
+    "apartment_A": 3,
+    "studio": 3
+  },
+  "provenance": {
+    "zoning_source": "data/zones/morocco/sale.csv",
+    "unit_mix_source": "data/unit_mix/morocco/sale.json",
+    "project_intention": "residential_mid_market",
+    "typology_mix_source": "city_unit_mix_conventions",
+    "unit_mix_readiness": "estimated",
+    "envelope_confidence": "high",
+    "phase_a_validation": "known_open_discrepancy",
+    "warnings": [
+      "Phase A Known Discrepancy #2 (OPEN): the real Dar Sala project in this zone reached ~R+6, above this model's baseline-zoning prediction. The zone's 'Densifying TOD near Salé-Ville stn' label suggests a possible TOD density/height bonus, but no mechanism is confirmed. Do not present this envelope as a confirmed legal result.",
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative.",
+      "Phase B: No circulation_allowance band covers footprint_area_m2=235.4 for city='Salé'"
+    ]
+  }
+}
