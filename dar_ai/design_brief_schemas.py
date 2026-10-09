@@ -1,0 +1,190 @@
+"""
+Dar.AI — Architectural Proposal Agent
+Phase C1 schemas: the architectural rule library (input) and the
+Architectural Design Brief (output) -- see
+MVP/Architectural_Proposal_MVP_Updated.md §4.
+
+Development Program = WHAT is to be built (Phase A/B, never recomputed here).
+Design Brief = the Development Program + the explicit spatial rules
+Grasshopper needs to design it (core, circulation, entrances, unit
+placement, rooms, wet areas, daylight/openings, accessibility, walls).
+
+Every rule value carries a RuleStatus so regulatory facts, configured
+design choices, estimates and still-unknown values stay distinguishable
+(the doc's data-provenance rule). A value nobody has supplied yet is
+`status: "requires_review"` with `value: null` -- never a guessed number.
+"""
+
+from dataclasses import dataclass, field
+from typing import Any, Literal
+
+from .massing_schemas import LevelRole, NetAreaRange
+from .schemas import DataReadiness
+
+DESIGN_BRIEF_SCHEMA_VERSION = "1.0"
+
+RuleStatus = Literal["verified", "configured", "estimated", "requires_review"]
+RULE_STATUSES: tuple[str, ...] = ("verified", "configured", "estimated", "requires_review")
+
+# Rule families and the rule names each must define. Families 1-8 are the
+# doc's §4 table; "walls" comes from §5 ("Create walls with thickness...").
+REQUIRED_RULES: dict[str, tuple[str, ...]] = {
+    "core": (
+        "stair_count",
+        "stair_type",
+        "elevator_required",
+        "core_width_m",
+        "core_depth_m",
+    ),
+    "circulation": (
+        "corridor_typology",
+        "corridor_min_clear_width_m",
+        "max_travel_distance_m",
+    ),
+    "entrances": (
+        "primary_entrance_side",
+        "unit_access",
+    ),
+    "unit_placement": (
+        "frontage_preference",
+        "permissible_rotations_deg",
+        "unit_min_depth_m",
+        "unit_max_depth_m",
+    ),
+    "room_rules": (
+        "bedroom_min_area_m2",
+        "bedroom_min_width_m",
+        "living_min_area_m2",
+        "living_min_width_m",
+        "kitchen_min_area_m2",
+        "bathroom_min_area_m2",
+    ),
+    "wet_areas": (
+        "stack_wet_areas_vertically",
+        "kitchen_bathroom_adjacent",
+    ),
+    "daylight_openings": (
+        "rooms_requiring_facade_opening",
+        "min_window_to_floor_area_ratio",
+    ),
+    "accessibility": (
+        "accessible_common_areas",
+        "accessible_unit_share",
+    ),
+    "walls": (
+        "exterior_wall_thickness_m",
+        "interior_wall_thickness_m",
+    ),
+}
+
+
+# --- Rule library (input side) -----------------------------------------------
+
+
+@dataclass(frozen=True)
+class RuleValue:
+    value: Any                  # JSON scalar/list; None allowed only when status == "requires_review"
+    status: RuleStatus
+    source: str                 # citation (regulation, architect, company standard); required unless requires_review
+    unit: str | None = None
+    notes: str | None = None
+
+
+@dataclass(frozen=True)
+class ArchRuleLibrary:
+    """Loaded contents of one data/arch_rules/<rule_set>.json file."""
+
+    rule_set_id: str
+    version: str
+    typology: str
+    applies_to_project_intentions: list[str]
+    rules: dict[str, dict[str, RuleValue]]
+    source_file: str
+
+
+# --- Design Brief (output side) ----------------------------------------------
+
+
+@dataclass(frozen=True)
+class BriefSite:
+    plot_id: str
+    width_m: float
+    depth_m: float
+    area_m2: float
+    front_setback_m: float
+    rear_setback_m: float
+    side_setback_m: float
+    buildable_width_m: float     # setback-eroded rectangle (Phase A)
+    buildable_depth_m: float
+    footprint_area_m2: float     # GOVERNING footprint (Phase A) -- may be smaller than the rectangle
+    footprint_source: Literal["ces", "setback"]
+
+
+@dataclass(frozen=True)
+class BriefBuilding:
+    above_ground_levels: int
+    floor_to_floor_m: float
+    realized_height_m: float
+    has_underground: bool
+    typical_levels: list[int]
+    typical_floor_repeat_count: int
+    top_floor_condition: str
+
+
+@dataclass(frozen=True)
+class BriefUnitRequirement:
+    typology_id: str
+    count: int
+    target_net_area_m2: float    # Phase B avg_area_m2 (= typology's typical net area)
+    net_area_range_m2: NetAreaRange
+
+
+@dataclass(frozen=True)
+class BriefLevel:
+    level: int
+    level_role: LevelRole
+    use: str
+    gross_floor_area_m2: float
+    repeats_typical_floor: bool
+    units: list[BriefUnitRequirement] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class BriefUnitModule:
+    """One reusable parametric unit component (doc §5: Studio, 1BR, 2BR, ...)."""
+    typology_id: str
+    label: str
+    net_area_range_m2: NetAreaRange
+    readiness: DataReadiness
+
+
+@dataclass(frozen=True)
+class BriefProvenance:
+    development_program_schema_version: str
+    rule_set_id: str
+    rule_set_version: str
+    rule_set_source: str
+    phase_a_validation: str
+    unit_mix_readiness: DataReadiness
+    program_warnings: list[str] = field(default_factory=list)
+    rules_requiring_review: list[str] = field(default_factory=list)  # "family.rule" paths
+
+
+@dataclass(frozen=True)
+class BriefReview:
+    requires_architect_review: bool
+    reasons: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class DesignBrief:
+    schema_version: str
+    brief_id: str
+    site: BriefSite
+    building: BriefBuilding
+    levels: list[BriefLevel]
+    unit_modules: list[BriefUnitModule]
+    total_units: int
+    rules: dict[str, dict[str, RuleValue]]
+    provenance: BriefProvenance
+    review: BriefReview
