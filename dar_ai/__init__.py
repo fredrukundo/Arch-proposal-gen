@@ -19,6 +19,22 @@ from .massing_schemas import (
 from .unit_mix_loader import UnitMixConventionError, load_unit_mix_convention
 from .massing import MassingInfeasibleError, compute_massing_program
 
+# --- Development Program (Phase A/B contract) + Phase C1 Design Brief ---
+from .development_program import (
+    DevelopmentProgram,
+    PlotInfo,
+    build_development_program,
+    development_program_to_dict,
+)
+from .design_brief_schemas import ArchRuleLibrary, DesignBrief, RuleValue
+from .design_brief import (
+    ArchRulesError,
+    build_design_brief,
+    design_brief_to_dict,
+    load_arch_rules,
+    validate_design_brief,
+)
+
 __all__ = [
     # Stage 2
     "BuildableEnvelope",
@@ -44,4 +60,18 @@ __all__ = [
     "load_unit_mix_convention",
     "MassingInfeasibleError",
     "compute_massing_program",
+    # Development Program
+    "DevelopmentProgram",
+    "PlotInfo",
+    "build_development_program",
+    "development_program_to_dict",
+    # Phase C1
+    "ArchRuleLibrary",
+    "DesignBrief",
+    "RuleValue",
+    "ArchRulesError",
+    "build_design_brief",
+    "design_brief_to_dict",
+    "load_arch_rules",
+    "validate_design_brief",
 ]
