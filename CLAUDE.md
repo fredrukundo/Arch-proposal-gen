@@ -5,70 +5,75 @@
 Read these, in this order, before making changes or answering questions
 about project direction:
 
-1. `SUMMARY.md` — non-technical overview of what's been built so far.
-2. `MVP/Arch_proposal_Agent_Tech_Spec.md` — the full technical
-   architecture for the Architectural Proposal agent pipeline (all 7
-   stages, data contracts, phased build plan). This is the master spec
-   — if anything here in CLAUDE.md ever conflicts with it, the tech
-   spec wins; flag the conflict rather than silently picking one.
-3. `MVP/City_Unit-Mix_convention_Table.md` — data structure spec for the
-   unit-mix convention table Step 3 (massing engine) needs. **Now
-   populated**: `data/unit_mix/morocco/<city>.json`, one file per city
-   (9 total) — `sale.json` seeded from the real Dar Sala project (every
-   number traced to the source PDF, conflicts flagged in `notes` rather
-   than silently resolved); the other 8 are explicitly-labeled Daba.Dar
-   company estimates (`readiness: "estimated"` throughout, affordable-
-   housing product standard, pending real per-city market data). This
-   doc remains the schema/spec — the JSON files are the actual data.
-4. `MVP/architectural_proposal_agent_pipeline.png` — the pipeline
-   diagram (7 stages, color-coded by type: deterministic / CAD
-   generation / LLM / QC-review / input-output). See "The full pipeline"
-   below for the text equivalent.
-5. `MVP/DAR SALA - Residential Green Building - July 2026.pdf` — the
-   reference deck. Its site analysis, architectural proposal, and
-   financial pages are the ground-truth example of what the FINAL
-   assembled output (end of the pipeline) should look like. Several
-   real numbers from this deck (parcel dimensions, unit sizes, GDV) are
-   already used as validation benchmarks elsewhere in this repo -- see
-   `dar_ai/envelope.py` and `tests/test_envelope.py`.
-6. `README.md` — technical detail for the pieces already built (Steps 2
-   and 3, this repo's code).
+1. `Summary.md` — non-technical overview of what's been built so far.
+2. `MVP/Architectural_Proposal_MVP_Updated.md` — **the master spec**
+   (markdown transcription of `Architectural_Proposal_MVP_Updated.docx`,
+   received 2026-10-09; the .docx is the original). It reframes the
+   pipeline as Development Engine (Phase A/B, built) → Design Engine
+   (Phase C/D, next), defines the Design Brief, the Grasshopper
+   definition architecture, QC layers 0-3, and the milestone order (§12).
+   If anything here in CLAUDE.md ever conflicts with it, this doc wins;
+   flag the conflict rather than silently picking one.
+3. `MVP/Arch_proposal_Agent_Tech_Spec.md` — the original 7-stage
+   technical spec. **Superseded by the updated MVP doc wherever they
+   conflict** (notably: Rhino.Compute is no longer the first Stage-4
+   step, the narrative/AI layer moved to the end, and a Design Brief
+   stage now sits between the unit program and Grasshopper). Still
+   useful for the original data contracts (e.g. §4.4 MassingProgram).
+4. `MVP/City_Unit-Mix_convention_Table.md` — data structure spec for the
+   unit-mix convention table Phase B needs. **Populated**:
+   `data/unit_mix/morocco/<city>.json`, one file per city (9 total) —
+   `sale.json` seeded from the real Dar Sala project (every number traced
+   to the source PDF, conflicts flagged in `notes` rather than silently
+   resolved); the other 8 are explicitly-labeled Daba.Dar company
+   estimates (`readiness: "estimated"` throughout, affordable-housing
+   product standard, pending real per-city market data). This doc remains
+   the schema/spec — the JSON files are the actual data.
+5. `MVP/architectural_proposal_agent_pipeline.png` — the original
+   pipeline diagram (7 stages). Pre-dates the updated MVP doc.
+6. `MVP/DAR SALA - Residential Green Building - July 2026.pdf` — the
+   reference deck. Per the updated MVP doc (§9, §13) it is the reference
+   for the output package and unit program, **not** a legal-envelope
+   benchmark until Discrepancy #2 is resolved. Several real numbers from
+   it are used as validation benchmarks — see `dar_ai/envelope.py` and
+   `tests/test_massing.py`.
+7. `README.md` — technical detail for the pieces already built.
 
-## The bigger picture: what Dar.AI's Architectural Proposal agent is
+## The bigger picture
 
 Dar.AI (a Daba.Dar product) generates a preliminary real-estate
-feasibility report for a property. This repo builds ONE section of that
-report — the Architectural Proposal — as a 7-stage agent pipeline:
+feasibility report for a property. This repo builds the Architectural
+Proposal section. Naming follows the updated MVP doc; older docs/code
+comments say "Stage 2/3" for Phase A/B.
 
-| # | Stage | Type | Status |
-|---|---|---|---|
-| 1 | Property + zoning input | input/output | n/a — upstream data |
-| 2 | **Zoning envelope calculator** | deterministic | **BUILT — this repo** |
-| 3 | **Massing & unit-mix engine** | deterministic | **BUILT (first version) — this repo** |
-| 4 | Grasshopper generation (plans, sections, isometric) | CAD generation | NOT built |
-| 5 | Narrative generation | LLM | NOT built |
-| 6 | Consistency QC validator (+ human review if flagged) | QC/review | NOT built |
-| 7 | Assembled architectural proposal | input/output | NOT built — feeds Epic 9 (report generation), which is a separate, larger piece of Dar.AI not covered by this repo at all |
+| Milestone | What | Status |
+|---|---|---|
+| A1/A2 | Zoning data + buildable envelope (`dar_ai/envelope.py`) | **BUILT + VALIDATED** |
+| B1/B2/B3 | Unit-mix conventions + massing/unit program (`dar_ai/massing.py`) + combined report | **BUILT + VALIDATED** |
+| C1 | Development Program contract + Architectural Design Brief (`dar_ai/development_program.py`, `dar_ai/design_brief.py`) | **BUILT (structure + QC Layer 1); rule values not yet supplied** |
+| C2 | Grasshopper typical floor from the brief | NOT built — local Rhino, outside this repo's Python |
+| C3 | Ground/Level 1 and top-floor variants | NOT built |
+| D1 | Stacked 3D building | NOT built |
+| D2 | Plan / section / elevation / isometric | NOT built |
+| E | Design QC (Layers 2-3) | NOT built |
+| F | Application integration (Next.js / NestJS / PostgreSQL) | NOT built |
+| G | AI layer (request interpretation + narrative) | NOT built — deliberately last |
 
-**This repo (`dar_ai/`, `tests/`, `scripts/`) implements Stage 2 and
-Stage 3 (first version).** Everything from Stage 4 onward is scoped in
-the tech spec but not written. Stage 4 in particular is not a pure-Python
-task the way Stages 2-3 were — see "What's next" below before assuming
-it can be built the same way. Do not assume any of Stage 4+ exists; do
-not start building it without being explicitly asked.
+Core principle (doc §1): calculate deterministically; generate
+parametrically; verify with QC; humans approve. Grasshopper consumes the
+Design Brief and never recomputes zoning or changes the unit program.
 
 ## We are working through this step by step. Do not skip ahead.
 
-The user is building this one stage at a time, deliberately, with each
-stage validated against real data before moving to the next (Stage 2
-took multiple rounds of finding and fixing real discrepancies before
-being trusted -- see below). If asked a question that touches Stage 3+,
-answer from the tech spec's design, but do NOT start writing Stage 3+
-code unless explicitly asked to. If asked to "continue" or "move
-forward" ambiguously, ask which stage before assuming it means "build
-the next one."
+The user is building this one milestone at a time, deliberately, with
+each validated against real data before moving on (Phase A took multiple
+rounds of finding and fixing real discrepancies before being trusted).
+If asked a question that touches later milestones, answer from the
+updated MVP doc, but do NOT start writing that code unless explicitly
+asked. If asked to "continue" or "move forward" ambiguously, ask which
+milestone before assuming it means "build the next one."
 
-## Current status: Stage 2 is DONE; Stage 3 (first version) is BUILT. Do not re-derive either.
+## Current status: Phase A and B are DONE; C1 is BUILT. Do not re-derive A/B.
 
 The model in `dar_ai/envelope.py` is confirmed correct against real
 Casablanca Maarif test plots (all 3 match exactly) and cross-validated
@@ -77,19 +82,28 @@ there as settled, not a draft — read its module docstring before
 touching it, it explains the full derivation and why each piece is
 there.
 
-`dar_ai/massing.py`'s `compute_massing_program()` (Stage 3) is validated
+`dar_ai/massing.py`'s `compute_massing_program()` (Phase B) is validated
 exactly against the real per-floor unit counts embedded in
 `data/unit_mix/morocco/sale.json` (from the real Dar Sala project) — see
 that module's docstring for the derivation, and `tests/test_massing.py`
 for the regression test (which deliberately uses a hand-built
 `BuildableEnvelope` fixture, not `compute_buildable_envelope()`'s actual
 output for that plot, to stay decoupled from Discrepancy #2 below — see
-that test file for why). This is the MVP heuristic the tech spec calls
-sufficient for now (ground floor / typical floors / top floor, single
-footprint value per level, no true optimizer) — not a placeholder to be
-casually replaced. `scripts/generate_plot_report.py` now runs both
-stages end to end and writes a `massing_program` section into
-`output/<plot_id>.json`.
+that test file for why). This is the MVP heuristic (ground floor /
+typical floors / top floor, single footprint value per level, no true
+optimizer) — not a placeholder to be casually replaced.
+
+Phase C1: `build_development_program()` packages one Phase A + B run
+WITHOUT recomputing anything (it only relabels — `LevelProgram.gfa_m2` is
+the allocated unit area, not gross; see that module's docstring).
+`build_design_brief()` combines it with
+`data/arch_rules/affordable_midrise.json`; `validate_design_brief()` is
+QC Layer 1. **All 28 rule values are `requires_review` / `null` on
+purpose** — no source for them exists in this repo. Do not fill them in
+with guessed or "typical" numbers; they must come from the user, their
+architects, or a cited regulation, each with a `source`.
+`scripts/generate_plot_report.py` writes `output/<plot_id>.json`
+(readable report), `.program.json` and `.brief.json`.
 
 ## Things that look like bugs but are NOT to be "fixed" by guessing
 
@@ -115,8 +129,11 @@ stages end to end and writes a `massing_program` section into
    and TOD (transit-oriented development) designations commonly carry
    real density/height bonuses that may not have been digitized. This
    is a plausible lead, **not** a confirmed mechanism — still do not act
-   on it without real evidence.
-3. **Stage 3's net-sellable-area formula uses `efficiency_ratio` only**
+   on it without real evidence. The updated MVP doc agrees ("keep it
+   open"); it is surfaced as a warning in every Tabriquet Development
+   Program/Design Brief via `KNOWN_OPEN_DISCREPANCIES` in
+   `dar_ai/development_program.py`.
+3. **Phase B's net-sellable-area formula uses `efficiency_ratio` only**
    — `circulation_allowance_pct` is loaded from the unit-mix JSON and
    exposed on `CirculationAllowance` objects, but deliberately NOT
    multiplied into the unit-count math. This was a confirmed decision,
@@ -127,67 +144,68 @@ stages end to end and writes a `massing_program` section into
    unit counts. See `dar_ai/massing.py`'s module docstring for the full
    derivation. Do not start applying `circulation_allowance_pct` to the
    math without re-confirming this with the user first.
+4. **Every Design Brief is currently flagged for architect review.**
+   That is correct while the rule values are unsupplied — not a bug to
+   silence. Likewise, Salé briefs flag a project-intention mismatch
+   (Salé's table defines `residential_mid_market`; the MVP rule set
+   covers `residential_affordable` only), and CES-governed footprints
+   flag that Phase A fixes the footprint area but not its shape.
 
 ## Conventions
 
 - Python only, stdlib where possible. No pip dependencies currently
   required for `dar_ai/`, `tests/`, or `scripts/generate_plot_report.py`.
-- Tests in `tests/test_envelope.py` (Stage 2) and `tests/test_massing.py`
-  (Stage 3) use plain `assert` + a custom colored pass/fail runner (not
-  pytest), and run ALL tests even if one fails, reporting a summary at
-  the end. Run with: `python3 tests/test_envelope.py` and
-  `python3 tests/test_massing.py`.
+- Tests in `tests/test_envelope.py` (Phase A), `tests/test_massing.py`
+  (Phase B) and `tests/test_design_brief.py` (Phase C1) use plain
+  `assert` + a custom colored pass/fail runner (not pytest), and run ALL
+  tests even if one fails, reporting a summary at the end. Run with:
+  `python3 tests/test_envelope.py`, `python3 tests/test_massing.py`,
+  `python3 tests/test_design_brief.py`.
 - Every `BuildableEnvelope` field is documented in its dataclass
-  docstring in `dar_ai/schemas.py`; every Stage 3 dataclass
+  docstring in `dar_ai/schemas.py`; every Phase B dataclass
   (`MassingProgram`, `UnitMixConvention`, etc.) is documented in
-  `dar_ai/massing_schemas.py` — read those before adding new fields or
-  reports that consume this output.
+  `dar_ai/massing_schemas.py`; Phase C1 dataclasses are in
+  `dar_ai/development_program.py` and `dar_ai/design_brief_schemas.py`
+  — read those before adding new fields or reports that consume this
+  output. Bump `DEVELOPMENT_PROGRAM_SCHEMA_VERSION` /
+  `DESIGN_BRIEF_SCHEMA_VERSION` on any breaking contract change.
 - Zoning data: `data/zones/morocco/<city>.csv`. Plot data (real and/or
   synthetic, labeled per-file): `data/plots/morocco/<city>/*.csv`.
   Unit-mix convention data: `data/unit_mix/morocco/<city>.json` (schema
-  in `MVP/City_Unit-Mix_convention_Table.md`).
-- `scripts/generate_plot_report.py` runs Stage 2 + Stage 3 end to end
-  and produces the boss-facing readable JSON report in
-  `output/<plot_id>.json` (now including a `massing_program` section).
-  This is presentation output, not source data — never hand-edit files
-  in `output/`.
-- Never invent zoning/GFA/unit numbers that aren't derived from either
-  the digitized zoning data or an explicitly-labeled synthetic
-  assumption. This mirrors the product's own core principle (see the
-  functional spec in `MVP/` if present): never silently invent
-  unavailable regulatory or financial facts. This applies to every
-  future stage too, not just Stage 2 -- e.g. Stage 5's narrative
-  generation must be grounded strictly in Stage 2-4's computed outputs,
-  per the tech spec.
+  in `MVP/City_Unit-Mix_convention_Table.md`). Architectural rule
+  library: `data/arch_rules/<rule_set>.json` (schema: `REQUIRED_RULES` /
+  `RuleValue` in `dar_ai/design_brief_schemas.py`).
+- `scripts/generate_plot_report.py` runs Phase A + B + C1 end to end and
+  writes `output/<plot_id>.json` (boss-facing readable report),
+  `output/<plot_id>.program.json` (Development Program) and
+  `output/<plot_id>.brief.json` (Design Brief, QC Layer 1 checked). These
+  are generated output, not source data — never hand-edit files in
+  `output/`.
+- Never invent zoning/GFA/unit/architectural-rule numbers that aren't
+  derived from either the digitized data or an explicitly-labeled,
+  sourced assumption. This mirrors the product's own core principle:
+  never silently invent unavailable regulatory or financial facts. This
+  applies to every future milestone too — e.g. the AI narrative (G)
+  must be grounded strictly in computed outputs.
 
-## What's next: Stage 4 — Grasshopper generation (CAD)
+## What's next
 
-Not built, and **not** a pure-Python task the way Stages 2-3 were. It
-requires Rhino + Grasshopper, invoked headlessly via Rhino.Compute (a
-REST server Rhino ships), plus a `.gh` parametric definition built
-visually inside Grasshopper's node-based editor by a computational
-designer — that definition is not expressible as a Python/text file.
-Neither piece is available in this environment: no Rhino/Rhino.Compute
-installation exists here, and the `.gh` definition can't be designed
-blind. The tech spec's own first step for this stage (Section 11) is
-infrastructure, not code: "Stand up Rhino.Compute locally and validate
-the round-trip... with a trivial test shape before building the real
-definition" — that has to happen outside this environment first.
+Per the updated MVP doc §12, in order:
 
-If asked to work on Stage 4, the realistic scope here is the Python-side
-pieces only: the REST client that POSTs `BuildableEnvelope` +
-`MassingProgram` to Rhino.Compute's `/grasshopper` endpoint and parses
-the geometry response, and the JSON contract adapters — not the `.gh`
-definition itself, and nothing that requires actually running or testing
-against a live Rhino.Compute instance unless one exists and is reachable.
+1. **Fill the C1 rule values** — needs input from the user/architects;
+   do not guess them.
+2. **C2 — Grasshopper typical floor.** Built by a computational designer
+   in **local** Rhino + Grasshopper (doc §8: "Do not start with cloud
+   infrastructure"), reading `output/<plot_id>.brief.json`. The `.gh`
+   definition can't be designed or tested in this environment (no Rhino
+   here). Python-side work that IS possible here, if asked: sample briefs
+   for several validated plots (doc §8 step 3), and QC Layer 2/3 checks
+   on metrics the definition returns. A Rhino.Compute client is
+   explicitly later (doc §8 step 5) — don't start it unprompted.
+3. Use a verified Phase A benchmark (CASA-MAA-001/002/003) for the first
+   end-to-end demo, not Dar Sala (doc §13).
 
-**Alternative next steps that ARE pure-Python and buildable here**, if
-Stage 4 infrastructure isn't ready: extending Stage 3 with the
-constraint-solver/GA optimizer the tech spec calls a "natural post-MVP
-upgrade" over the current heuristic; a `PropertyInput` dataclass +
-loader (currently Stage 3 just takes a bare `project_intention` string);
-or polygon-based (non-rectangular) footprint support (Phase A.2, needs
-`shapely`+`pyproj`, fully spec'd in `README.md`) — a shared prerequisite
-for both Stage 2 and Stage 3's current rectangle-only limitation. As
-always: confirm which of these the user actually wants before starting,
-don't assume.
+Post-MVP (doc §14, do not start without being asked): economics/scenario
+optimization, special zoning overlays (e.g. a confirmed TOD bonus),
+more typologies, a Phase B optimizer, a `PropertyInput` dataclass,
+polygon (non-rectangular) footprints (Phase A.2, spec'd in `README.md`).
