@@ -1,4 +1,4 @@
-# Dar.AI — Phase A & B Summary: What We Built and Why
+# Dar.AI — Phase A, B & C1 Summary: What We Built and Why
 
 ## In one sentence
 
@@ -58,6 +58,24 @@ not assumptions.
 8. **Wired both steps together**: one command now produces a full
    report — legally buildable envelope AND a proposed unit program — for
    any plot, in one JSON file.
+9. **Started the Design Engine (Phase C1, October 2026)**, following the
+   updated MVP document (`MVP/Architectural_Proposal_MVP_Updated.md`).
+   The same command now also writes two machine-readable files per plot:
+   - a **Development Program** (`output/<plot_id>.program.json`) — the
+     Phase A/B result packaged as the official "what is to be built",
+     with every warning attached (e.g. the Dar Sala discrepancy can't be
+     dropped by accident);
+   - an **Architectural Design Brief** (`output/<plot_id>.brief.json`) —
+     that program plus the design rules Grasshopper will need (stairs,
+     corridors, room sizes, windows, accessibility, walls). The brief is
+     automatically checked against the program, so it can never quietly
+     change the floor count or the number of apartments.
+
+   **The design rules are blank on purpose.** All 28 rule values in
+   `data/arch_rules/affordable_midrise.json` are marked "requires review"
+   because none has a confirmed source yet (architects, Moroccan
+   building regulations, or a Daba.Dar standard). Every brief is
+   therefore flagged for architect review until those are filled in.
 
 ## How we got there
 
@@ -87,16 +105,25 @@ investigate, not something to quietly force into agreement.
 | `tests/test_massing.py` | Automated checks confirming Step 3's numbers match the real Dar Sala unit counts. |
 | `scripts/generate_plot_report.py` | Takes one plot ID, runs both steps, and writes a readable report to `output/`. |
 | `scripts/split_zoning_xlsx.py` | Optional tool to regenerate the city CSVs if the source spreadsheet changes. |
+| `dar_ai/development_program.py` | Packages the Phase A/B result as the Development Program (nothing recalculated). |
+| `dar_ai/design_brief_schemas.py`, `dar_ai/design_brief.py` | Defines and builds the Design Brief, and checks it against the program (Phase C1). |
+| `data/arch_rules/affordable_midrise.json` | The design rule library for affordable mid-rise housing — values to be filled in by the architects. |
+| `tests/test_design_brief.py` | Automated checks that the Design Brief always matches the Development Program. |
 | `output/*.json` | Generated reports — the actual output you'd show someone, not source code. |
 
 ## What's next
 
-Steps 2 and 3 of the overall pipeline are done and validated. The next
-piece is **Grasshopper generation** (Step 4) — turning the unit program
-into actual dimensioned floor plans, sections, and an isometric view.
-Unlike Steps 2-3, this isn't something we can just write in Python: it
-needs Rhino/Grasshopper (licensed CAD software) running somewhere, plus
-a computational designer to build the actual drawing logic inside
-Grasshopper's visual editor. That infrastructure doesn't exist yet in
-this environment, so the next concrete step is standing that up before
-more of Step 4 can be built here.
+Phase A (envelope) and Phase B (unit program) are done and validated, and
+Phase C1 (the Design Brief) is built. Next, in order:
+
+1. **Fill in the design rules** in `data/arch_rules/affordable_midrise.json`
+   with values from the architects or the regulations, each with its source.
+2. **Phase C2 — first Grasshopper floor plan**: a computational designer
+   builds one Grasshopper definition, in Rhino on their own computer,
+   that reads a Design Brief and draws one typical apartment floor.
+   This can't be done in this code repository — it needs Rhino and
+   Grasshopper's visual editor. Rhino.Compute (running it on a server)
+   comes later, once the definition works.
+3. Then: ground/top floor variants, the 3D building, drawings (section,
+   elevation, isometric), design QC, the web application, and finally the
+   AI explanation layer — see `MVP/Architectural_Proposal_MVP_Updated.md` §12.
