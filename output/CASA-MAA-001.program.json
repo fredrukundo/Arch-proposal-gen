@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "plot": {
+    "plot_id": "CASA-MAA-001",
+    "city": "Casablanca",
+    "neighbourhood": "Maârif (core)",
+    "zone_code": "Maârif-core-mixed",
+    "area_m2": 188.0,
+    "width_m": 12.0,
+    "depth_m": 16.0,
+    "lat": 33.57,
+    "lng": -7.6358,
+    "geometry_source": "user_provided"
+  },
+  "zoning": {
+    "zone_category": "Immeubles dense — front bâti",
+    "cos_calc": 3.0,
+    "ces_calc": 0.8,
+    "max_height_m": 36.0,
+    "zone_max_levels": 10,
+    "front_setback_m": 0.0,
+    "rear_setback_m": 4.0,
+    "side_setback_m": 0.0,
+    "data_readiness": "available_structured"
+  },
+  "envelope": {
+    "footprint_area_m2": 128.0,
+    "ces_footprint_m2": 150.4,
+    "setback_footprint_m2": 128.0,
+    "footprint_source": "setback",
+    "buildable_width_m": 8.0,
+    "buildable_depth_m": 16.0,
+    "max_gfa_m2": 564.0,
+    "max_levels": 4,
+    "max_floors_by_gfa": 4,
+    "max_floors_by_height": 10,
+    "max_height_m": 36.0,
+    "realized_height_m": 14.4,
+    "effective_floor_to_floor_m": 3.6,
+    "constraints_applied": [
+      "cos_calc_3.0",
+      "ces_calc_0.8",
+      "front_setback_0.0m",
+      "rear_setback_4.0m",
+      "side_setback_0.0m",
+      "height_36.0m",
+      "footprint_governed_by_setback",
+      "zone_max_levels_10"
+    ],
+    "confidence": "high",
+    "binding_constraint": "gfa"
+  },
+  "building": {
+    "above_ground_levels": 4,
+    "floor_to_floor_m": 3.6,
+    "realized_height_m": 14.4,
+    "has_underground": true,
+    "typical_levels": [
+      1,
+      2
+    ],
+    "top_floor_condition": "none"
+  },
+  "levels": [
+    {
+      "level": -1,
+      "level_role": "underground",
+      "use": "parking",
+      "gross_floor_area_m2": 88.24,
+      "net_sellable_area_m2": null,
+      "allocated_unit_area_m2": null,
+      "unallocated_net_area_m2": null,
+      "units": []
+    },
+    {
+      "level": 0,
+      "level_role": "ground_floor",
+      "use": "commercial_plus_residential",
+      "gross_floor_area_m2": 128.0,
+      "net_sellable_area_m2": 103.17,
+      "allocated_unit_area_m2": 100.0,
+      "unallocated_net_area_m2": 3.17,
+      "units": [
+        {
+          "typology": "apartment_1BR",
+          "count": 1,
+          "avg_area_m2": 58
+        },
+        {
+          "typology": "studio",
+          "count": 1,
+          "avg_area_m2": 42
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "level_role": "typical_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 128.0,
+      "net_sellable_area_m2": 104.06,
+      "allocated_unit_area_m2": 58.0,
+      "unallocated_net_area_m2": 46.06,
+      "units": [
+        {
+          "typology": "apartment_1BR",
+          "count": 1,
+          "avg_area_m2": 58
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "level_role": "typical_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 128.0,
+      "net_sellable_area_m2": 104.06,
+      "allocated_unit_area_m2": 58.0,
+      "unallocated_net_area_m2": 46.06,
+      "units": [
+        {
+          "typology": "apartment_1BR",
+          "count": 1,
+          "avg_area_m2": 58
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "level_role": "top_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 128.0,
+      "net_sellable_area_m2": 104.06,
+      "allocated_unit_area_m2": 58.0,
+      "unallocated_net_area_m2": 46.06,
+      "units": [
+        {
+          "typology": "apartment_1BR",
+          "count": 1,
+          "avg_area_m2": 58
+        }
+      ]
+    }
+  ],
+  "typologies": [
+    {
+      "typology_id": "studio",
+      "label": "Studio",
+      "net_area_m2": {
+        "min": 35,
+        "typical": 42,
+        "max": 48
+      },
+      "efficiency_ratio": 0.8,
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data"
+    },
+    {
+      "typology_id": "apartment_1BR",
+      "label": "Apartment 1BR",
+      "net_area_m2": {
+        "min": 50,
+        "typical": 58,
+        "max": 65
+      },
+      "efficiency_ratio": 0.82,
+      "readiness": "estimated",
+      "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data"
+    }
+  ],
+  "total_units": 5,
+  "units_by_typology": {
+    "apartment_1BR": 4,
+    "studio": 1
+  },
+  "provenance": {
+    "zoning_source": "data/zones/morocco/casablanca.csv",
+    "unit_mix_source": "data/unit_mix/morocco/casablanca.json",
+    "project_intention": "residential_affordable",
+    "typology_mix_source": "city_unit_mix_conventions",
+    "unit_mix_readiness": "estimated",
+    "envelope_confidence": "high",
+    "phase_a_validation": "validated_benchmark",
+    "warnings": [
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
+    ]
+  }
+}
