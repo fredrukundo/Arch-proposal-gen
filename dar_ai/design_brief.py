@@ -16,6 +16,14 @@ intention, or Phase A leaves the footprint SHAPE undetermined (CES-governed
 footprint smaller than the setback rectangle -- Phase A gives only an area
 there, and choosing the shape is a design decision, not a computed fact).
 
+Rule values are type-checked on load against RULE_SPECS (a typo like
+"1,20 m" or an unknown corridor type fails loudly). Once values exist, the
+brief also runs rule-vs-site feasibility checks (_rule_feasibility_reasons).
+These are NECESSARY conditions only -- each flags a combination that cannot
+fit in ANY orientation of the buildable rectangle -- so a flag is a real
+conflict for the architect to resolve, never a layout opinion, and nothing
+is auto-adjusted.
+
 validate_design_brief(brief, program) is QC Layer 1: required fields
 present and versioned; floor count, level roles and unit counts equal to
 the Development Program; every rule value explicitly statused.
@@ -28,6 +36,7 @@ from pathlib import Path
 from .design_brief_schemas import (
     DESIGN_BRIEF_SCHEMA_VERSION,
     REQUIRED_RULES,
+    RULE_SPECS,
     RULE_STATUSES,
     ArchRuleLibrary,
     BriefBuilding,
@@ -45,6 +54,34 @@ from .development_program import DevelopmentProgram
 
 class ArchRulesError(ValueError):
     """Raised when an architectural rule library file is missing rules or malformed."""
+
+
+def _is_number(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _rule_value_error(kind, value) -> str | None:
+    """Returns a description of what's wrong with `value` for `kind`, or None if valid."""
+    if isinstance(kind, tuple) and kind[0] == "choice":
+        return None if value in kind[1] else f"must be one of {list(kind[1])}"
+    if kind == "positive_number":
+        return None if _is_number(value) and value > 0 else "must be a number > 0"
+    if kind == "positive_int":
+        return None if isinstance(value, int) and not isinstance(value, bool) and value > 0 \
+            else "must be a whole number > 0"
+    if kind == "ratio":
+        return None if _is_number(value) and 0 <= value <= 1 else "must be a number from 0 to 1"
+    if kind == "boolean":
+        return None if isinstance(value, bool) else "must be true or false"
+    if kind == "string":
+        return None if isinstance(value, str) and value.strip() else "must be non-empty text"
+    if kind == "string_list":
+        ok = isinstance(value, list) and value and all(isinstance(x, str) and x.strip() for x in value)
+        return None if ok else "must be a non-empty list of text values"
+    if kind == "angle_list":
+        ok = isinstance(value, list) and value and all(_is_number(x) and 0 <= x < 360 for x in value)
+        return None if ok else "must be a non-empty list of angles in [0, 360)"
+    raise ValueError(f"unknown rule kind {kind!r}")
 
 
 def load_arch_rules(path: str | Path) -> ArchRuleLibrary:
@@ -84,6 +121,12 @@ def load_arch_rules(path: str | Path) -> ArchRuleLibrary:
                     f"{path}: rule '{family}.{name}' is '{status}' but has no value "
                     f"and/or no source -- use status 'requires_review' for unknowns"
                 )
+            if rule.value is not None:
+                problem = _rule_value_error(RULE_SPECS[family][name], rule.value)
+                if problem:
+                    raise ArchRulesError(
+                        f"{path}: rule '{family}.{name}' value {rule.value!r} {problem}"
+                    )
             rules[family][name] = rule
 
     return ArchRuleLibrary(
@@ -94,6 +137,45 @@ def load_arch_rules(path: str | Path) -> ArchRuleLibrary:
         rules=rules,
         source_file=path.name,
     )
+
+
+def _rule_feasibility_reasons(
+    rules: dict[str, dict[str, RuleValue]], buildable_width_m: float, buildable_depth_m: float
+) -> list[str]:
+    """Rule-vs-site conflicts that cannot be resolved by any orientation of the
+    buildable rectangle. Only checks rules that have values."""
+    def val(family, name):
+        return rules[family][name].value
+
+    reasons: list[str] = []
+    long_side = max(buildable_width_m, buildable_depth_m)
+    short_side = min(buildable_width_m, buildable_depth_m)
+    rect = f"{buildable_width_m:g} x {buildable_depth_m:g} m buildable rectangle"
+
+    min_depth, max_depth = val("unit_placement", "unit_min_depth_m"), val("unit_placement", "unit_max_depth_m")
+    if min_depth is not None and max_depth is not None and min_depth > max_depth:
+        reasons.append(
+            f"Rule conflict: unit_min_depth_m ({min_depth:g}) > unit_max_depth_m ({max_depth:g})."
+        )
+
+    core_w, core_d = val("core", "core_width_m"), val("core", "core_depth_m")
+    if core_w is not None and core_d is not None:
+        if max(core_w, core_d) > long_side or min(core_w, core_d) > short_side:
+            reasons.append(
+                f"Core {core_w:g} x {core_d:g} m does not fit the {rect} in either orientation."
+            )
+
+    corridor, corridor_w = val("circulation", "corridor_typology"), val("circulation", "corridor_min_clear_width_m")
+    if min_depth is not None and corridor_w is not None and corridor in ("single_loaded", "double_loaded"):
+        rows = 2 if corridor == "double_loaded" else 1
+        span = rows * min_depth + corridor_w
+        if span > long_side:
+            reasons.append(
+                f"A {corridor} corridor ({corridor_w:g} m) with {rows} row(s) of units at the "
+                f"minimum depth ({min_depth:g} m) needs {span:g} m, more than the longest side "
+                f"of the {rect}."
+            )
+    return reasons
 
 
 def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> DesignBrief:
@@ -148,6 +230,9 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
             f"({setback_rect_m2:g} m²). Phase A fixes the area, not the shape -- the "
             f"footprint outline must be chosen by the designer."
         )
+    reasons.extend(
+        _rule_feasibility_reasons(rules.rules, env.buildable_width_m, env.buildable_depth_m)
+    )
     if program.provenance.warnings:
         reasons.append(
             f"Development Program carries {len(program.provenance.warnings)} warning(s) "
