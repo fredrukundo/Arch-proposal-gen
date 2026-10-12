@@ -195,7 +195,11 @@ Phase A/B warnings.
 unit placement, room rules, wet areas, daylight/openings, accessibility,
 walls). Each rule is a `RuleValue` with `status` ∈ `verified | configured
 | estimated | requires_review` and a `source`; the loader rejects any
-non-`requires_review` rule without a value and source. The brief sets
+non-`requires_review` rule without a value and source, and type-checks every
+value against `RULE_SPECS` (e.g. `"1,20 m"` or an unknown corridor type fails).
+Once values exist, the brief flags rule-vs-site conflicts that can't fit the
+buildable rectangle in any orientation (core size, corridor + unit depths,
+min > max depth). The brief sets
 `review.requires_architect_review` (with reasons) when rules are
 unreviewed, the program has warnings, the rule set doesn't cover the
 program's `project_intention`, or the footprint is CES-governed (Phase A
