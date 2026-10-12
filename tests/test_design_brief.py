@@ -200,6 +200,87 @@ def test_loader_rejects_missing_rule():
         path.unlink()
 
 
+def _set_rules(raw, values: dict) -> None:
+    """Fills rules as "family.name" -> value. Values here are TEST FIXTURES
+    only, chosen to exercise the checks -- not architectural data."""
+    for path, value in values.items():
+        family, name = path.split(".")
+        raw["rules"][family][name].update(value=value, status="configured", source="test fixture")
+
+
+def _brief_with_rules(plot_id: str, values: dict):
+    path = _write_rules(lambda raw: _set_rules(raw, values))
+    try:
+        rules = load_arch_rules(path)
+    finally:
+        path.unlink()
+    _, program = _report_mod.build_report(plot_id)
+    return program, build_design_brief(program, rules)
+
+
+def test_loader_rejects_badly_typed_values():
+    """Typos an architect's reply could carry must fail loudly, not reach Grasshopper."""
+    bad_values = [
+        ("circulation.corridor_min_clear_width_m", "1,20 m"),
+        ("walls.exterior_wall_thickness_m", -0.2),
+        ("circulation.corridor_typology", "triple_loaded"),
+        ("accessibility.accessible_unit_share", 10),
+        ("core.elevator_required", "yes"),
+    ]
+    for path_, value in bad_values:
+        path = _write_rules(lambda raw: _set_rules(raw, {path_: value}))
+        try:
+            load_arch_rules(path)
+            raise AssertionError(f"Expected ArchRulesError for {path_}={value!r}")
+        except ArchRulesError:
+            pass
+        finally:
+            path.unlink()
+    _pass("test_loader_rejects_badly_typed_values", f"{len(bad_values)} bad values rejected")
+
+
+def test_filled_rules_leave_review_list():
+    program, brief = _brief_with_rules("CASA-MAA-001", {
+        "walls.exterior_wall_thickness_m": 0.3,
+        "core.elevator_required": True,
+    })
+    assert "walls.exterior_wall_thickness_m" not in brief.provenance.rules_requiring_review
+    assert "core.elevator_required" not in brief.provenance.rules_requiring_review
+    assert len(brief.provenance.rules_requiring_review) == 26
+    assert brief.rules["walls"]["exterior_wall_thickness_m"].value == 0.3
+    assert validate_design_brief(brief, program) == []
+    _pass("test_filled_rules_leave_review_list", "26 rules still require review")
+
+
+def test_rule_vs_site_feasibility_flags():
+    """CASA-MAA-001's buildable rectangle is 8 x 16 m. A double-loaded corridor
+    with 8 m-deep units needs 2 x 8 + 1.5 = 17.5 m > 16 m; a 9 x 9 m core can't
+    fit an 8 m side; min depth > max depth is a rule contradiction."""
+    _, brief = _brief_with_rules("CASA-MAA-001", {
+        "circulation.corridor_typology": "double_loaded",
+        "circulation.corridor_min_clear_width_m": 1.5,
+        "unit_placement.unit_min_depth_m": 8,
+        "unit_placement.unit_max_depth_m": 6,
+        "core.core_width_m": 9,
+        "core.core_depth_m": 9,
+    })
+    reasons = " | ".join(brief.review.reasons)
+    assert "needs 17.5 m" in reasons, reasons
+    assert "does not fit" in reasons, reasons
+    assert "unit_min_depth_m (8) > unit_max_depth_m (6)" in reasons, reasons
+
+    _, ok_brief = _brief_with_rules("CASA-MAA-001", {
+        "circulation.corridor_typology": "single_loaded",
+        "circulation.corridor_min_clear_width_m": 1.2,
+        "unit_placement.unit_min_depth_m": 6,
+        "core.core_width_m": 4,
+        "core.core_depth_m": 6,
+    })
+    ok_reasons = " | ".join(ok_brief.review.reasons)
+    assert "needs" not in ok_reasons and "does not fit" not in ok_reasons, ok_reasons
+    _pass("test_rule_vs_site_feasibility_flags")
+
+
 if __name__ == "__main__":
     tests = [
         test_program_packages_phase_ab_without_recompute,
@@ -211,6 +292,9 @@ if __name__ == "__main__":
         test_ces_governed_footprint_shape_is_flagged,
         test_loader_rejects_statused_rule_without_source,
         test_loader_rejects_missing_rule,
+        test_loader_rejects_badly_typed_values,
+        test_filled_rules_leave_review_list,
+        test_rule_vs_site_feasibility_flags,
     ]
 
     failures = []
