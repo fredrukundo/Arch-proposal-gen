@@ -26,55 +26,70 @@ DESIGN_BRIEF_SCHEMA_VERSION = "1.0"
 RuleStatus = Literal["verified", "configured", "estimated", "requires_review"]
 RULE_STATUSES: tuple[str, ...] = ("verified", "configured", "estimated", "requires_review")
 
-# Rule families and the rule names each must define. Families 1-8 are the
-# doc's §4 table; "walls" comes from §5 ("Create walls with thickness...").
+# Rule families, the rule names each must define, and the kind of value each
+# accepts (checked by load_arch_rules whenever a value is present). Families
+# 1-8 are the doc's §4 table; "walls" comes from §5 ("Create walls with
+# thickness..."). Value kinds:
+#   positive_number / positive_int -- > 0 (booleans rejected)
+#   ratio        -- number in [0, 1]
+#   boolean      -- true / false
+#   string       -- non-empty text
+#   string_list  -- non-empty list of non-empty text
+#   angle_list   -- non-empty list of numbers in [0, 360)
+#   ("choice", options) -- one of the listed strings
+RuleKind = str | tuple[str, tuple[str, ...]]
+
+RULE_SPECS: dict[str, dict[str, RuleKind]] = {
+    "core": {
+        "stair_count": "positive_int",
+        "stair_type": "string",
+        "elevator_required": "boolean",
+        "core_width_m": "positive_number",
+        "core_depth_m": "positive_number",
+    },
+    "circulation": {
+        "corridor_typology": ("choice", ("point_access", "single_loaded", "double_loaded")),
+        "corridor_min_clear_width_m": "positive_number",
+        "max_travel_distance_m": "positive_number",
+    },
+    "entrances": {
+        "primary_entrance_side": ("choice", ("front", "side", "rear")),
+        "unit_access": ("choice", ("from_corridor", "from_landing")),
+    },
+    "unit_placement": {
+        "frontage_preference": "string_list",
+        "permissible_rotations_deg": "angle_list",
+        "unit_min_depth_m": "positive_number",
+        "unit_max_depth_m": "positive_number",
+    },
+    "room_rules": {
+        "bedroom_min_area_m2": "positive_number",
+        "bedroom_min_width_m": "positive_number",
+        "living_min_area_m2": "positive_number",
+        "living_min_width_m": "positive_number",
+        "kitchen_min_area_m2": "positive_number",
+        "bathroom_min_area_m2": "positive_number",
+    },
+    "wet_areas": {
+        "stack_wet_areas_vertically": "boolean",
+        "kitchen_bathroom_adjacent": "boolean",
+    },
+    "daylight_openings": {
+        "rooms_requiring_facade_opening": "string_list",
+        "min_window_to_floor_area_ratio": "ratio",
+    },
+    "accessibility": {
+        "accessible_common_areas": "boolean",
+        "accessible_unit_share": "ratio",
+    },
+    "walls": {
+        "exterior_wall_thickness_m": "positive_number",
+        "interior_wall_thickness_m": "positive_number",
+    },
+}
+
 REQUIRED_RULES: dict[str, tuple[str, ...]] = {
-    "core": (
-        "stair_count",
-        "stair_type",
-        "elevator_required",
-        "core_width_m",
-        "core_depth_m",
-    ),
-    "circulation": (
-        "corridor_typology",
-        "corridor_min_clear_width_m",
-        "max_travel_distance_m",
-    ),
-    "entrances": (
-        "primary_entrance_side",
-        "unit_access",
-    ),
-    "unit_placement": (
-        "frontage_preference",
-        "permissible_rotations_deg",
-        "unit_min_depth_m",
-        "unit_max_depth_m",
-    ),
-    "room_rules": (
-        "bedroom_min_area_m2",
-        "bedroom_min_width_m",
-        "living_min_area_m2",
-        "living_min_width_m",
-        "kitchen_min_area_m2",
-        "bathroom_min_area_m2",
-    ),
-    "wet_areas": (
-        "stack_wet_areas_vertically",
-        "kitchen_bathroom_adjacent",
-    ),
-    "daylight_openings": (
-        "rooms_requiring_facade_opening",
-        "min_window_to_floor_area_ratio",
-    ),
-    "accessibility": (
-        "accessible_common_areas",
-        "accessible_unit_share",
-    ),
-    "walls": (
-        "exterior_wall_thickness_m",
-        "interior_wall_thickness_m",
-    ),
+    family: tuple(specs) for family, specs in RULE_SPECS.items()
 }
 
 
