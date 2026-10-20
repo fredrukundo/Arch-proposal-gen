@@ -148,223 +148,235 @@
   "rules": {
     "core": {
       "stair_count": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 1,
+        "status": "verified",
+        "source": "Morocco Decree 2-14-499 (2014), residential fire safety regulation, section 3.7.1.1 §2 (as cited by the Daba.Dar architect, 2026-10-20); https://www.auo.org.ma/Textes/2.14.499-ar.pdf",
         "unit": "count",
-        "notes": "Number of stairs per building (fire-egress requirement may depend on height/occupancy)."
+        "notes": "Stairs per building by height. Up to R+4 (5 above-ground levels incl. ground) one stair may be used subject to all other requirements (travel distance, fire classification); R+5 and above (6+ levels) require an additional rescue staircase. The one-stair case still needs the max_travel_distance_m check on each generated plan. Resolved from height schedule for 4 above-ground level(s): [{'max_levels': 5, 'value': 1}, {'max_levels': None, 'value': 2}]."
       },
       "stair_type": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": "dog_leg",
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": null,
-        "notes": "e.g. 'dog_leg', 'straight', 'scissor'."
+        "notes": "e.g. dog_leg, straight, scissor. Typical compact two-flight stair with intermediate landing; protected enclosure and stretcher manoeuvrability still required."
       },
       "elevator_required": {
         "value": null,
         "status": "requires_review",
         "source": "",
         "unit": "boolean",
-        "notes": "Whether a lift is required; may depend on level count."
+        "notes": "Lift provision depends on height, accessibility and approved local requirements. Cannot express height-contingent lift criteria in a single boolean. For MVP, provisionally reserve an elevator shaft and examine inclusion of operating lift at R+4 and above; local permit and universal-access rules must be checked."
       },
       "core_width_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 5.5,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "unit": "m",
-        "notes": "Target core dimension (stairs + lift + shafts)."
+        "notes": "Conceptual overall core width including stair, lift, shafts. Concept module only; assumes lift shaft plus stair and services. Cannot be used as approved fire-stair dimension."
       },
       "core_depth_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 5.8,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "unit": "m",
-        "notes": "Target core dimension (stairs + lift + shafts)."
+        "notes": "Conceptual overall core depth including stair, lift, shafts. Concept module only; plan exact stair/lift shafts against manufacturer, fire code, clearance and structure."
       }
     },
     "circulation": {
       "corridor_typology": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": "point_access",
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": null,
-        "notes": "One of 'point_access' (units off the stair landing), 'single_loaded', 'double_loaded'."
+        "notes": "point_access, single_loaded or double_loaded. Baseline for narrow Moroccan urban plots such as the 8 x 16 m footprint in the brief. Switch to single_loaded or double_loaded based on floor plate geometry and approved means of egress."
       },
       "corridor_min_clear_width_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 1.4,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "m",
-        "notes": "Minimum clear corridor width."
+        "notes": "Clear unobstructed corridor width. Conservative design target; not established here as a universally applicable residential legal minimum. Accessibility/egress review required."
       },
       "max_travel_distance_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 15,
+        "status": "verified",
+        "source": "Morocco Decree 2-14-499 (2014), residential fire safety regulation, section 3.7.1.1 §4; https://www.auo.org.ma/Textes/2.14.499-ar.pdf",
         "unit": "m",
-        "notes": "Maximum travel distance from unit door to stair, where configured."
+        "notes": "Apartment entry to door of nearest staircase, along travel path. Legal maximum 15 m measured along circulation from apartment door to nearest stair enclosure door. Recheck routing for each generated plan."
       }
     },
     "entrances": {
       "primary_entrance_side": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": "front",
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": null,
-        "notes": "Which plot edge carries the building entrance: 'front', 'side', 'rear'."
+        "notes": "front, side or rear plot edge. Default from street frontage; reverse for landlocked/access-restricted plots or approved site layouts."
       },
       "unit_access": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": "from_landing",
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": null,
-        "notes": "How unit doors are reached: 'from_corridor' or 'from_landing'."
+        "notes": "from_corridor or from_landing. Consistent with point_access default; if corridor_typology changes, automatically change to from_corridor."
       }
     },
     "unit_placement": {
       "frontage_preference": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": [
+          "apartment_2BR",
+          "apartment_1BR",
+          "studio"
+        ],
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "unit": null,
-        "notes": "Which typologies get street/front facade priority, as an ordered list of typology_ids."
+        "notes": "Ordered apartment typology IDs receiving street facade priority. IDs aligned to the unit-mix tables (data/unit_mix/morocco/*.json) on 2026-10-20; the architect's original list was ['2br','1br','studio']. Salé's table uses different IDs (apartment_A/B, penthouse) and is flagged in its briefs. Prioritize daylight, cross-ventilation and views over street-facing order."
       },
       "permissible_rotations_deg": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "deg",
-        "notes": "Allowed unit module rotations, e.g. [0, 90, 180, 270]."
+        "notes": "Unit module rotations. Allow rotations only if access door, wet-stack alignment, orientation and window placement remain feasible."
       },
       "unit_min_depth_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 5.0,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "unit": "m",
-        "notes": "Minimum unit depth from facade."
+        "notes": "Conceptual minimum unit depth from external facade. Working geometric lower bound, not legal minimum; compact studio exceptions may require architect review."
       },
       "unit_max_depth_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 9.0,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "unit": "m",
-        "notes": "Maximum unit depth from facade (daylight reach)."
+        "notes": "Conceptual maximum unit depth from daylit facade; verify room daylight individually. Feasibility cap, not proof of daylight compliance. Rooms that lack windows at depth require redesign or compliant lightwell."
       }
     },
     "room_rules": {
       "bedroom_min_area_m2": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 9.0,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "m2",
-        "notes": "Minimum bedroom area."
+        "notes": "Clear usable bedroom area, exclude walls. Architectural minimum for standard sleeping room. Moroccan minimum-habitability texts may allow varied room minima by position and scheme; check parcel-specific cahier des charges."
       },
       "bedroom_min_width_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 2.5,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "m",
-        "notes": "Minimum bedroom clear dimension."
+        "notes": "Smallest clear bedroom dimension. Clear furniture-compatible dimension. One Moroccan minimum-habitability document references 2.30 m for habitable rooms but applicability varies; use 2.50 m as target."
       },
       "living_min_area_m2": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 12.0,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "m2",
-        "notes": "Minimum living room area."
+        "notes": "Clear living room area. For compact studio/1BR concept. A Moroccan minimum-habitability document gives 12 m² for primary room; not generalized here as binding across all projects."
       },
       "living_min_width_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 3.0,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "m",
-        "notes": "Minimum living room clear dimension."
+        "notes": "Smallest clear living room dimension. Clear dimension to support furniture and circulation; project design choice."
       },
       "kitchen_min_area_m2": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 4.5,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "m2",
-        "notes": "Minimum kitchen area."
+        "notes": "Clear kitchen area. Separate compact kitchen target; kitchenettes and open-plan types need separate schema rules."
       },
       "bathroom_min_area_m2": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 3.2,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "m2",
-        "notes": "Minimum bathroom area."
+        "notes": "Clear bathroom area including WC where applicable. Bathroom with WC/shower target; design larger accessible bathrooms separately."
       }
     },
     "wet_areas": {
       "stack_wet_areas_vertically": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": true,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "boolean",
-        "notes": "Whether kitchens/bathrooms must stack floor-to-floor."
+        "notes": "Wet room plumbing locations aligned floor to floor. Preferred cost-efficient drainage / plumbing stack; mixed-use ground floor and transfer levels can require offsets."
       },
       "kitchen_bathroom_adjacent": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": true,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "boolean",
-        "notes": "Whether kitchen and bathroom should share a wet wall."
+        "notes": "Preferred shared service wall; not a strict condition if plan constraints intervene. Preferred sharing of service wall; do not invalidate feasible units solely for missing adjacency."
       }
     },
     "daylight_openings": {
       "rooms_requiring_facade_opening": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": [
+          "bedroom",
+          "living"
+        ],
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": null,
-        "notes": "List of room types needing a facade window, e.g. ['bedroom', 'living']."
+        "notes": "Rooms with direct openings to exterior or compliant lightwell. Require effective exterior/lightwell openings; kitchen and wet-room ventilation need independent code checks."
       },
       "min_window_to_floor_area_ratio": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 0.1667,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "unit": "ratio",
-        "notes": "Minimum glazed area / room floor area."
+        "notes": "Concept design glazing / floor ratio; not a legal Moroccan national minimum. 1/6 conceptual window-to-floor ratio; NOT a verified nationwide Moroccan glazing prescription. Verify local regulation and whether it uses glazing, gross opening, operable or clear area. RTCM applies separately."
       }
     },
     "accessibility": {
       "accessible_common_areas": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": true,
+        "status": "verified",
+        "source": "Morocco Decree 2-11-246 applying Law 10-03, Article 6 (collective housing accessibility); Article 8 main-entrance provisions; https://www.aumk.ma/sites/default/files/2020-07/Decret_2-11-246_relative_aux_accessibilites%5B1%5D.pdf",
         "unit": "boolean",
-        "notes": "Whether entrance, lobby and corridors must be accessible."
+        "notes": "Main entrance, lobby and communal circulation accessible. Accessibility is an applicable obligation; exact technical provisions and route geometry must be checked for each project."
       },
       "accessible_unit_share": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 0.1,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "unit": "ratio",
-        "notes": "Share of units that must be accessible (0-1)."
+        "notes": "Project target, not a verified statutory Moroccan housing quota. 10% inclusive-design target, not claimed legal residential quota. The decree 2-11-246 Art 7 one-in-ten example refers to facilities in public accommodation, not ordinary apartments."
       }
     },
     "walls": {
       "exterior_wall_thickness_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 0.25,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "unit": "m",
-        "notes": "Exterior wall thickness for plan generation."
+        "notes": "Concept thickness includes selected wall build-up; energy/fire/acoustic checks needed. Assumed 25 cm assembly; confirm structural, seismic RPS 2000, thermal RTCM, fire and acoustic details."
       },
       "interior_wall_thickness_m": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": 0.1,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "unit": "m",
-        "notes": "Interior partition thickness for plan generation."
+        "notes": "Concept partition thickness; fire/acoustic partitions may differ. Assumed nominal 10 cm partition; structural and compartmentation walls require separate rules."
       }
     }
   },
   "provenance": {
     "development_program_schema_version": "1.0",
     "rule_set_id": "affordable_midrise_residential",
-    "rule_set_version": "0.1",
+    "rule_set_version": "0.2",
     "rule_set_source": "affordable_midrise.json",
     "phase_a_validation": "validated_benchmark",
     "unit_mix_readiness": "estimated",
@@ -372,40 +384,13 @@
       "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
     ],
     "rules_requiring_review": [
-      "core.stair_count",
-      "core.stair_type",
-      "core.elevator_required",
-      "core.core_width_m",
-      "core.core_depth_m",
-      "circulation.corridor_typology",
-      "circulation.corridor_min_clear_width_m",
-      "circulation.max_travel_distance_m",
-      "entrances.primary_entrance_side",
-      "entrances.unit_access",
-      "unit_placement.frontage_preference",
-      "unit_placement.permissible_rotations_deg",
-      "unit_placement.unit_min_depth_m",
-      "unit_placement.unit_max_depth_m",
-      "room_rules.bedroom_min_area_m2",
-      "room_rules.bedroom_min_width_m",
-      "room_rules.living_min_area_m2",
-      "room_rules.living_min_width_m",
-      "room_rules.kitchen_min_area_m2",
-      "room_rules.bathroom_min_area_m2",
-      "wet_areas.stack_wet_areas_vertically",
-      "wet_areas.kitchen_bathroom_adjacent",
-      "daylight_openings.rooms_requiring_facade_opening",
-      "daylight_openings.min_window_to_floor_area_ratio",
-      "accessibility.accessible_common_areas",
-      "accessibility.accessible_unit_share",
-      "walls.exterior_wall_thickness_m",
-      "walls.interior_wall_thickness_m"
+      "core.elevator_required"
     ]
   },
   "review": {
     "requires_architect_review": true,
     "reasons": [
-      "28 architectural rule value(s) in 'affordable_midrise_residential' are 'requires_review' (see provenance.rules_requiring_review).",
+      "1 architectural rule value(s) in 'affordable_midrise_residential' are 'requires_review' (see provenance.rules_requiring_review).",
       "Development Program carries 1 warning(s) (see provenance.program_warnings)."
     ]
   }
