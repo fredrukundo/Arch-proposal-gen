@@ -22,19 +22,27 @@ brief also runs rule-vs-site feasibility checks (_rule_feasibility_reasons).
 These are NECESSARY conditions only -- each flags a combination that cannot
 fit in ANY orientation of the buildable rectangle -- so a flag is a real
 conflict for the architect to resolve, never a layout opinion, and nothing
-is auto-adjusted.
+is auto-adjusted. It also flags program typologies that frontage_preference
+doesn't rank (a list of IDs that don't match the unit-mix table would
+otherwise be silently ignored downstream).
+
+Height-scheduled rule values (e.g. a stair count the fire regulation ties to
+building height) are resolved against the program's above_ground_levels,
+so the brief Grasshopper reads always carries plain values.
 
 validate_design_brief(brief, program) is QC Layer 1: required fields
 present and versioned; floor count, level roles and unit counts equal to
 the Development Program; every rule value explicitly statused.
 """
 
+import dataclasses
 import json
 from dataclasses import asdict
 from pathlib import Path
 
 from .design_brief_schemas import (
     DESIGN_BRIEF_SCHEMA_VERSION,
+    HEIGHT_SCHEDULE_KEY,
     REQUIRED_RULES,
     RULE_SPECS,
     RULE_STATUSES,
@@ -84,6 +92,54 @@ def _rule_value_error(kind, value) -> str | None:
     raise ValueError(f"unknown rule kind {kind!r}")
 
 
+def _schedule_error(kind, value: dict) -> str | None:
+    """Checks a height schedule (see design_brief_schemas.HEIGHT_SCHEDULE_KEY)."""
+    entries = value.get(HEIGHT_SCHEDULE_KEY)
+    if set(value) != {HEIGHT_SCHEDULE_KEY} or not isinstance(entries, list) or not entries:
+        return f"must be a plain value or {{'{HEIGHT_SCHEDULE_KEY}': [...]}}"
+    previous = 0
+    for i, entry in enumerate(entries):
+        if not isinstance(entry, dict) or set(entry) != {"max_levels", "value"}:
+            return f"schedule entry {i} must have exactly 'max_levels' and 'value'"
+        cap = entry["max_levels"]
+        last = i == len(entries) - 1
+        if last and cap is not None:
+            return "last schedule entry must be open-ended (max_levels: null)"
+        if not last and not (isinstance(cap, int) and not isinstance(cap, bool) and cap > previous):
+            return "schedule max_levels must be whole numbers in ascending order"
+        problem = _rule_value_error(kind, entry["value"])
+        if problem:
+            return f"schedule entry {i} value {entry['value']!r} {problem}"
+        previous = cap if cap is not None else previous
+    return None
+
+
+def _resolve_height_schedules(
+    rules: dict[str, dict[str, RuleValue]], above_ground_levels: int
+) -> dict[str, dict[str, RuleValue]]:
+    """Replaces every height-scheduled rule value with the value for this building."""
+    resolved: dict[str, dict[str, RuleValue]] = {}
+    for family, family_rules in rules.items():
+        resolved[family] = {}
+        for name, rule in family_rules.items():
+            if isinstance(rule.value, dict):
+                entry = next(
+                    e for e in rule.value[HEIGHT_SCHEDULE_KEY]
+                    if e["max_levels"] is None or above_ground_levels <= e["max_levels"]
+                )
+                note = (
+                    f"Resolved from height schedule for {above_ground_levels} above-ground "
+                    f"level(s): {rule.value[HEIGHT_SCHEDULE_KEY]}."
+                )
+                rule = dataclasses.replace(
+                    rule,
+                    value=entry["value"],
+                    notes=f"{rule.notes} {note}" if rule.notes else note,
+                )
+            resolved[family][name] = rule
+    return resolved
+
+
 def load_arch_rules(path: str | Path) -> ArchRuleLibrary:
     path = Path(path)
     with path.open(encoding="utf-8") as f:
@@ -122,7 +178,11 @@ def load_arch_rules(path: str | Path) -> ArchRuleLibrary:
                     f"and/or no source -- use status 'requires_review' for unknowns"
                 )
             if rule.value is not None:
-                problem = _rule_value_error(RULE_SPECS[family][name], rule.value)
+                kind = RULE_SPECS[family][name]
+                problem = (
+                    _schedule_error(kind, rule.value) if isinstance(rule.value, dict)
+                    else _rule_value_error(kind, rule.value)
+                )
                 if problem:
                     raise ArchRulesError(
                         f"{path}: rule '{family}.{name}' value {rule.value!r} {problem}"
@@ -202,9 +262,11 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
         for lvl in program.levels
     ]
 
+    brief_rules = _resolve_height_schedules(rules.rules, program.building.above_ground_levels)
+
     rules_requiring_review = [
         f"{family}.{name}"
-        for family, family_rules in rules.rules.items()
+        for family, family_rules in brief_rules.items()
         for name, rule in family_rules.items()
         if rule.status == "requires_review"
     ]
@@ -231,8 +293,16 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
             f"footprint outline must be chosen by the designer."
         )
     reasons.extend(
-        _rule_feasibility_reasons(rules.rules, env.buildable_width_m, env.buildable_depth_m)
+        _rule_feasibility_reasons(brief_rules, env.buildable_width_m, env.buildable_depth_m)
     )
+    frontage = brief_rules["unit_placement"]["frontage_preference"].value
+    if frontage is not None:
+        unranked = [t.typology_id for t in program.typologies if t.typology_id not in frontage]
+        if unranked:
+            reasons.append(
+                f"frontage_preference {frontage} does not rank this program's "
+                f"typology_id(s) {unranked} -- the IDs must match the unit-mix table."
+            )
     if program.provenance.warnings:
         reasons.append(
             f"Development Program carries {len(program.provenance.warnings)} warning(s) "
@@ -275,7 +345,7 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
             for t in program.typologies
         ],
         total_units=program.total_units,
-        rules=rules.rules,
+        rules=brief_rules,
         provenance=BriefProvenance(
             development_program_schema_version=program.schema_version,
             rule_set_id=rules.rule_set_id,
@@ -341,6 +411,8 @@ def validate_design_brief(brief: DesignBrief, program: DevelopmentProgram) -> li
                 errors.append(f"rule '{family}.{name}' has invalid status {rule.status!r}")
             elif rule.status != "requires_review" and (rule.value is None or not rule.source):
                 errors.append(f"rule '{family}.{name}' is '{rule.status}' without value/source")
+            elif isinstance(rule.value, dict):
+                errors.append(f"rule '{family}.{name}' carries an unresolved height schedule")
 
     if brief.provenance.rules_requiring_review and not brief.review.requires_architect_review:
         errors.append("rules require review but review.requires_architect_review is False")
