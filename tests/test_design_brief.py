@@ -240,16 +240,86 @@ def test_loader_rejects_badly_typed_values():
 
 
 def test_filled_rules_leave_review_list():
+    """Filling a rule removes it from the review list. Counted relative to the
+    live rule file, so this doesn't break as the architect fills more rules."""
+    _, before = _program_and_brief("CASA-MAA-001")
+    still_open = before.provenance.rules_requiring_review
+    assert "core.elevator_required" in still_open, still_open
     program, brief = _brief_with_rules("CASA-MAA-001", {
         "walls.exterior_wall_thickness_m": 0.3,
         "core.elevator_required": True,
     })
     assert "walls.exterior_wall_thickness_m" not in brief.provenance.rules_requiring_review
     assert "core.elevator_required" not in brief.provenance.rules_requiring_review
-    assert len(brief.provenance.rules_requiring_review) == 26
+    assert len(brief.provenance.rules_requiring_review) == len(still_open) - 1
     assert brief.rules["walls"]["exterior_wall_thickness_m"].value == 0.3
     assert validate_design_brief(brief, program) == []
-    _pass("test_filled_rules_leave_review_list", "26 rules still require review")
+    _pass("test_filled_rules_leave_review_list",
+          f"{len(brief.provenance.rules_requiring_review)} rule(s) still require review")
+
+
+def test_height_schedule_resolves_per_building():
+    """CASA-MAA-001 has 4 above-ground levels (0-3). The live stair-count
+    schedule (Decree 2-14-499: 1 stair up to R+4) resolves to 1; a fixture
+    schedule capping one stair at 3 levels resolves to 2."""
+    program, brief = _program_and_brief("CASA-MAA-001")
+    assert program.building.above_ground_levels == 4
+    assert brief.rules["core"]["stair_count"].value == 1
+    assert "Resolved from height schedule" in brief.rules["core"]["stair_count"].notes
+    assert validate_design_brief(brief, program) == []
+
+    _, tall = _brief_with_rules("CASA-MAA-001", {"core.stair_count": {
+        "by_above_ground_levels": [{"max_levels": 3, "value": 1}, {"max_levels": None, "value": 2}]
+    }})
+    assert tall.rules["core"]["stair_count"].value == 2
+
+    unresolved = dataclasses.replace(brief, rules={
+        **brief.rules,
+        "core": {**brief.rules["core"], "stair_count": dataclasses.replace(
+            brief.rules["core"]["stair_count"],
+            value={"by_above_ground_levels": [{"max_levels": None, "value": 1}]},
+        )},
+    })
+    assert any("unresolved height schedule" in e
+               for e in validate_design_brief(unresolved, program))
+    _pass("test_height_schedule_resolves_per_building", "4 levels -> 1 stair; fixture cap 3 -> 2")
+
+
+def test_loader_rejects_bad_height_schedules():
+    bad_schedules = [
+        {"by_above_ground_levels": []},
+        {"by_storeys": [{"max_levels": None, "value": 1}]},
+        {"by_above_ground_levels": [{"max_levels": 5, "value": 1}]},           # not open-ended
+        {"by_above_ground_levels": [{"max_levels": 5, "value": 1},
+                                    {"max_levels": 3, "value": 2},
+                                    {"max_levels": None, "value": 3}]},        # not ascending
+        {"by_above_ground_levels": [{"max_levels": 5, "value": 1.5},
+                                    {"max_levels": None, "value": 2}]},        # not a whole stair
+    ]
+    for schedule in bad_schedules:
+        path = _write_rules(lambda raw: _set_rules(raw, {"core.stair_count": schedule}))
+        try:
+            load_arch_rules(path)
+            raise AssertionError(f"Expected ArchRulesError for {schedule!r}")
+        except ArchRulesError:
+            pass
+        finally:
+            path.unlink()
+    _pass("test_loader_rejects_bad_height_schedules", f"{len(bad_schedules)} bad schedules rejected")
+
+
+def test_frontage_preference_must_rank_program_typologies():
+    """The architect's first draft used '2br'/'1br' -- IDs no unit-mix table
+    has -- which Grasshopper would silently ignore."""
+    _, brief = _program_and_brief("CASA-MAA-001")
+    assert not any("frontage_preference" in r for r in brief.review.reasons), brief.review.reasons
+
+    _, draft = _brief_with_rules("CASA-MAA-001", {
+        "unit_placement.frontage_preference": ["2br", "1br", "studio"],
+    })
+    reasons = " | ".join(draft.review.reasons)
+    assert "['apartment_1BR']" in reasons, reasons
+    _pass("test_frontage_preference_must_rank_program_typologies")
 
 
 def test_rule_vs_site_feasibility_flags():
@@ -294,6 +364,9 @@ if __name__ == "__main__":
         test_loader_rejects_missing_rule,
         test_loader_rejects_badly_typed_values,
         test_filled_rules_leave_review_list,
+        test_height_schedule_resolves_per_building,
+        test_loader_rejects_bad_height_schedules,
+        test_frontage_preference_must_rank_program_typologies,
         test_rule_vs_site_feasibility_flags,
     ]
 
