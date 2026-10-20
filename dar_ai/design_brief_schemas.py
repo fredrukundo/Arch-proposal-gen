@@ -37,7 +37,18 @@ RULE_STATUSES: tuple[str, ...] = ("verified", "configured", "estimated", "requir
 #   string_list  -- non-empty list of non-empty text
 #   angle_list   -- non-empty list of numbers in [0, 360)
 #   ("choice", options) -- one of the listed strings
+#
+# Any rule's value may instead be a height schedule, for rules a regulation
+# ties to building height (e.g. stair count):
+#   {"by_above_ground_levels": [{"max_levels": 5, "value": 1},
+#                               {"max_levels": null, "value": 2}]}
+# Entries ascend by max_levels (a count of above-ground levels, ground floor
+# included -- not an "R+N" label); the last is open-ended (null). Each value
+# is checked against the rule's kind. build_design_brief resolves the
+# schedule against the building's above_ground_levels, so a brief always
+# carries a plain value.
 RuleKind = str | tuple[str, tuple[str, ...]]
+HEIGHT_SCHEDULE_KEY = "by_above_ground_levels"
 
 RULE_SPECS: dict[str, dict[str, RuleKind]] = {
     "core": {
@@ -98,7 +109,7 @@ REQUIRED_RULES: dict[str, tuple[str, ...]] = {
 
 @dataclass(frozen=True)
 class RuleValue:
-    value: Any                  # JSON scalar/list; None allowed only when status == "requires_review"
+    value: Any                  # JSON scalar/list or height schedule; None only when status == "requires_review"
     status: RuleStatus
     source: str                 # citation (regulation, architect, company standard); required unless requires_review
     unit: str | None = None
