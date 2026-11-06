@@ -211,8 +211,11 @@ identical to the program.
 - [x] `DesignBrief` schema v1.0 + `output/<plot_id>.brief.json`
 - [x] Rule library structure with provenance per value
 - [x] QC Layer 1 (`tests/test_design_brief.py`)
-- [ ] **Rule values**: all 28 are `requires_review` / `null` — to be
-      supplied by architects or cited regulations, never guessed
+- [x] Rule values v0.2 (2026-10-20): 27/28 supplied with sources
+      (3 `verified`, 16 `configured`, 8 `estimated`); `core.stair_count`
+      is a height schedule resolved per building
+- [ ] `core.elevator_required` — still `requires_review` / `null`; to be
+      supplied by architects or a cited regulation, never guessed
 - [ ] Phase C2: Grasshopper definition reading the brief (built in local
       Rhino, outside this repo's Python code)
 
