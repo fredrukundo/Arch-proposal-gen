@@ -240,22 +240,49 @@ def test_loader_rejects_badly_typed_values():
 
 
 def test_filled_rules_leave_review_list():
-    """Filling a rule removes it from the review list. Counted relative to the
-    live rule file, so this doesn't break as the architect fills more rules."""
-    _, before = _program_and_brief("CASA-MAA-001")
+    """A requires_review rule is listed for review; filling it removes it.
+    The open rule is a fixture (not the live file), so this doesn't depend on
+    how many rules the architect has filled."""
+    def reopen(raw):
+        raw["rules"]["walls"]["exterior_wall_thickness_m"].update(
+            value=None, status="requires_review", source="")
+    path = _write_rules(reopen)
+    try:
+        open_rules = load_arch_rules(path)
+    finally:
+        path.unlink()
+    _, program = _report_mod.build_report("CASA-MAA-001")
+    before = build_design_brief(program, open_rules)
     still_open = before.provenance.rules_requiring_review
-    assert "core.elevator_required" in still_open, still_open
-    program, brief = _brief_with_rules("CASA-MAA-001", {
-        "walls.exterior_wall_thickness_m": 0.3,
-        "core.elevator_required": True,
-    })
+    assert "walls.exterior_wall_thickness_m" in still_open, still_open
+    assert before.review.requires_architect_review
+
+    program, brief = _brief_with_rules("CASA-MAA-001", {"walls.exterior_wall_thickness_m": 0.3})
     assert "walls.exterior_wall_thickness_m" not in brief.provenance.rules_requiring_review
-    assert "core.elevator_required" not in brief.provenance.rules_requiring_review
     assert len(brief.provenance.rules_requiring_review) == len(still_open) - 1
     assert brief.rules["walls"]["exterior_wall_thickness_m"].value == 0.3
     assert validate_design_brief(brief, program) == []
     _pass("test_filled_rules_leave_review_list",
           f"{len(brief.provenance.rules_requiring_review)} rule(s) still require review")
+
+
+def test_elevator_default_only_from_r_plus_4():
+    """Architect default (2026-11-06): elevator only for R+4 and above, i.e.
+    5+ above-ground levels incl. ground. CASA-MAA-001 is R+3 (4 levels) -> no
+    elevator; the live schedule must flip exactly at 5 levels."""
+    program, brief = _program_and_brief("CASA-MAA-001")
+    assert program.building.above_ground_levels == 4
+    assert brief.rules["core"]["elevator_required"].value is False
+    assert "core.elevator_required" not in brief.provenance.rules_requiring_review
+
+    from dar_ai.design_brief import _resolve_height_schedules
+    rules = load_arch_rules(ARCH_RULES_PATH).rules
+    by_levels = {
+        n: _resolve_height_schedules(rules, n)["core"]["elevator_required"].value
+        for n in (1, 4, 5, 6, 10)
+    }
+    assert by_levels == {1: False, 4: False, 5: True, 6: True, 10: True}, by_levels
+    _pass("test_elevator_default_only_from_r_plus_4", f"above-ground levels -> elevator: {by_levels}")
 
 
 def test_height_schedule_resolves_per_building():
@@ -365,6 +392,7 @@ if __name__ == "__main__":
         test_loader_rejects_badly_typed_values,
         test_filled_rules_leave_review_list,
         test_height_schedule_resolves_per_building,
+        test_elevator_default_only_from_r_plus_4,
         test_loader_rejects_bad_height_schedules,
         test_frontage_preference_must_rank_program_typologies,
         test_rule_vs_site_feasibility_flags,
