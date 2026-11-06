@@ -50,7 +50,7 @@ comments say "Stage 2/3" for Phase A/B.
 |---|---|---|
 | A1/A2 | Zoning data + buildable envelope (`dar_ai/envelope.py`) | **BUILT + VALIDATED** |
 | B1/B2/B3 | Unit-mix conventions + massing/unit program (`dar_ai/massing.py`) + combined report | **BUILT + VALIDATED** |
-| C1 | Development Program contract + Architectural Design Brief (`dar_ai/development_program.py`, `dar_ai/design_brief.py`) | **BUILT (structure + QC Layer 1); rule values not yet supplied** |
+| C1 | Development Program contract + Architectural Design Brief (`dar_ai/development_program.py`, `dar_ai/design_brief.py`) | **BUILT (structure + QC Layer 1); rule values 27/28 supplied (v0.2) — `core.elevator_required` still open** |
 | C2 | Grasshopper typical floor from the brief | NOT built — local Rhino, outside this repo's Python |
 | C3 | Ground/Level 1 and top-floor variants | NOT built |
 | D1 | Stacked 3D building | NOT built |
@@ -98,10 +98,18 @@ WITHOUT recomputing anything (it only relabels — `LevelProgram.gfa_m2` is
 the allocated unit area, not gross; see that module's docstring).
 `build_design_brief()` combines it with
 `data/arch_rules/affordable_midrise.json`; `validate_design_brief()` is
-QC Layer 1. **All 28 rule values are `requires_review` / `null` on
-purpose** — no source for them exists in this repo. Do not fill them in
-with guessed or "typical" numbers; they must come from the user, their
-architects, or a cited regulation, each with a `source`.
+QC Layer 1. **Rule library v0.2 (2026-10-20): 27 of 28 values are
+filled, each with a `source`** — 3 `verified` (stair count by height and
+max travel distance from Decree 2-14-499; accessible common areas from
+Decree 2-11-246 / Law 10-03), 16 `configured` (Daba.Dar concept-design
+recommendations, not statutory minimums), 8 `estimated` (labelled
+architectural programming assumptions: core size, unit depths, wall
+thicknesses, window ratio). `core.stair_count` is a height schedule
+resolved per building (`_resolve_height_schedules`). **The one remaining
+value, `core.elevator_required`, is `requires_review` / `null` on
+purpose.** Do not fill it (or change any other value) with guessed or
+"typical" numbers; values must come from the user, their architects, or
+a cited regulation, each with a `source` and the right `status`.
 `scripts/generate_plot_report.py` writes `output/<plot_id>.json`
 (readable report), `.program.json` and `.brief.json`.
 
@@ -145,11 +153,24 @@ architects, or a cited regulation, each with a `source`.
    derivation. Do not start applying `circulation_allowance_pct` to the
    math without re-confirming this with the user first.
 4. **Every Design Brief is currently flagged for architect review.**
-   That is correct while the rule values are unsupplied — not a bug to
-   silence. Likewise, Salé briefs flag a project-intention mismatch
-   (Salé's table defines `residential_mid_market`; the MVP rule set
-   covers `residential_affordable` only), and CES-governed footprints
+   That is correct while `core.elevator_required` is unsupplied and the
+   unit-mix inputs are `estimated` — not a bug to silence. Likewise, Salé
+   briefs flag a project-intention mismatch (Salé's table defines
+   `residential_mid_market`; the MVP rule set covers
+   `residential_affordable` only) and a `frontage_preference` that doesn't
+   rank Salé's typology IDs (`apartment_A`/`apartment_B` vs. the rule
+   set's `apartment_1BR`/`apartment_2BR`), and CES-governed footprints
    flag that Phase A fixes the footprint area but not its shape.
+5. **Salé unit programs on plots other than Dar Sala come out sparse.**
+   `sale.json` is calibrated to Dar Sala's actual building (mid-market
+   mix 50% studio 44.15 m² / 25% apartment_A 72.8 m² / 25% apartment_B
+   110 m², penthouse 180.1 m²). On smaller footprints the floor-division
+   leaves very few units — e.g. SALE-BAB-002 (198 m² floor, 122 m² net)
+   gets 1 studio per typical floor (~78 m² unallocated) and 0 units on the
+   top floor (penthouse > net area). Observed 2026-11-06; not yet
+   discussed with the user. The Dar Sala regression is correct — do not
+   tweak shares, sizes or the apportionment to make other Salé plots look
+   better without the user deciding how Salé's mix should generalize.
 
 ## Conventions
 
@@ -192,8 +213,10 @@ architects, or a cited regulation, each with a `source`.
 
 Per the updated MVP doc §12, in order:
 
-1. **Fill the C1 rule values** — needs input from the user/architects;
-   do not guess them.
+1. **Finish the C1 rule values** — only `core.elevator_required` is
+   left; needs a decision from the user/architects (or a cited
+   regulation). Do not guess it. The `estimated` values should also be
+   upgraded to `configured`/`verified` as sources arrive.
 2. **C2 — Grasshopper typical floor.** Built by a computational designer
    in **local** Rhino + Grasshopper (doc §8: "Do not start with cloud
    infrastructure"), reading `output/<plot_id>.brief.json`. The `.gh`
