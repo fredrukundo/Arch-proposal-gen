@@ -211,11 +211,12 @@ identical to the program.
 - [x] `DesignBrief` schema v1.0 + `output/<plot_id>.brief.json`
 - [x] Rule library structure with provenance per value
 - [x] QC Layer 1 (`tests/test_design_brief.py`)
-- [x] Rule values v0.2 (2026-10-20): 27/28 supplied with sources
-      (3 `verified`, 16 `configured`, 8 `estimated`); `core.stair_count`
-      is a height schedule resolved per building
-- [ ] `core.elevator_required` — still `requires_review` / `null`; to be
-      supplied by architects or a cited regulation, never guessed
+- [x] Rule values v0.3: all 28 supplied with sources (3 `verified`,
+      17 `configured`, 8 `estimated`). Height schedules resolved per
+      building: `core.stair_count` (Decree 2-14-499) and
+      `core.elevator_required` (architect default 2026-11-06: elevator
+      only for R+4 and above, i.e. 5+ above-ground levels)
+- [ ] Upgrade the 8 `estimated` values as architects/regulations confirm them
 - [ ] Phase C2: Grasshopper definition reading the brief (built in local
       Rhino, outside this repo's Python code)
 
