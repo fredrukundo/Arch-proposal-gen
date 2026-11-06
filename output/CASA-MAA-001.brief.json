@@ -162,11 +162,11 @@
         "notes": "e.g. dog_leg, straight, scissor. Typical compact two-flight stair with intermediate landing; protected enclosure and stretcher manoeuvrability still required."
       },
       "elevator_required": {
-        "value": null,
-        "status": "requires_review",
-        "source": "",
+        "value": false,
+        "status": "configured",
+        "source": "Daba.Dar architect default, 2026-11-06: elevator only for R+4 and above (not a statutory requirement)",
         "unit": "boolean",
-        "notes": "Lift provision depends on height, accessibility and approved local requirements. Cannot express height-contingent lift criteria in a single boolean. For MVP, provisionally reserve an elevator shaft and examine inclusion of operating lift at R+4 and above; local permit and universal-access rules must be checked."
+        "notes": "Default by height: up to R+3 (4 above-ground levels incl. ground) no elevator; R+4 and above (5+ levels) elevator required. A design default, not a cited regulation -- local permit and universal-access rules (Law 10-03 / Decree 2-11-246) must still be checked per project. Resolved from height schedule for 4 above-ground level(s): [{'max_levels': 4, 'value': False}, {'max_levels': None, 'value': True}]."
       },
       "core_width_m": {
         "value": 5.5,
@@ -376,21 +376,18 @@
   "provenance": {
     "development_program_schema_version": "1.0",
     "rule_set_id": "affordable_midrise_residential",
-    "rule_set_version": "0.2",
+    "rule_set_version": "0.3",
     "rule_set_source": "affordable_midrise.json",
     "phase_a_validation": "validated_benchmark",
     "unit_mix_readiness": "estimated",
     "program_warnings": [
       "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
     ],
-    "rules_requiring_review": [
-      "core.elevator_required"
-    ]
+    "rules_requiring_review": []
   },
   "review": {
     "requires_architect_review": true,
     "reasons": [
-      "1 architectural rule value(s) in 'affordable_midrise_residential' are 'requires_review' (see provenance.rules_requiring_review).",
       "Development Program carries 1 warning(s) (see provenance.program_warnings)."
     ]
   }

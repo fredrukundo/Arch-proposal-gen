@@ -174,8 +174,8 @@
     "studio": 1
   },
   "provenance": {
-    "zoning_source": "data/zones/morocco/casablanca.csv",
-    "unit_mix_source": "data/unit_mix/morocco/casablanca.json",
+    "zoning_source": "data\\zones\\morocco\\casablanca.csv",
+    "unit_mix_source": "data\\unit_mix\\morocco/casablanca.json",
     "project_intention": "residential_affordable",
     "typology_mix_source": "city_unit_mix_conventions",
     "unit_mix_readiness": "estimated",
