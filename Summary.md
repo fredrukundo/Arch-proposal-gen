@@ -71,22 +71,24 @@ not assumptions.
      automatically checked against the program, so it can never quietly
      change the floor count or the number of apartments.
 
-   **The design rules are now 27 of 28 filled in** (October 20, 2026,
-   in `data/arch_rules/affordable_midrise.json`), each one labelled with
+   **All 28 design rules are now filled in**
+   (`data/arch_rules/affordable_midrise.json`), each one labelled with
    where it came from:
    - **3 come from Moroccan regulation**: how many stairs a building
      needs for its height and the maximum walking distance to a stair
      (fire-safety decree 2-14-499), and accessible common areas
      (accessibility decree 2-11-246 / Law 10-03).
-   - **16 are Daba.Dar design recommendations**: for example corridor
-     width, minimum room sizes (bedroom 9 m², living room 12 m²), and
-     10% of units accessible. These are company choices, not legal
-     minimums.
+   - **17 are Daba.Dar design recommendations**: for example corridor
+     width, minimum room sizes (bedroom 9 m², living room 12 m²), 10% of
+     units accessible, and — the architect's default since November 6,
+     2026 — **a lift only for buildings of R+4 and above** (ground + 4
+     floors or more). These are company choices, not legal minimums.
    - **8 are labelled working assumptions**: for example the size of the
      stair/lift core, unit depths and wall thicknesses. They should be
      confirmed by the architects over time.
-   - **1 is still open**: whether a lift is required. Until that is
-     decided, every brief is still flagged for architect review.
+
+   Briefs are still flagged for architect review because the apartment
+   mix itself is an estimate, which is the right caution for now.
 
 10. **Found a weak spot in the Salé unit-mix data** (November 2026):
     Salé's unit sizes and mix come straight from the Dar Sala building,
@@ -125,7 +127,7 @@ investigate, not something to quietly force into agreement.
 | `scripts/generate_plot_report.py` | Takes one plot ID, runs both steps, and writes a readable report to `output/`. |
 | `dar_ai/development_program.py` | Packages the Phase A/B result as the Development Program (nothing recalculated). |
 | `dar_ai/design_brief_schemas.py`, `dar_ai/design_brief.py` | Defines and builds the Design Brief, and checks it against the program (Phase C1). |
-| `data/arch_rules/affordable_midrise.json` | The design rule library for affordable mid-rise housing — 27 of 28 values filled, each with its source; whether a lift is required is still to be decided. |
+| `data/arch_rules/affordable_midrise.json` | The design rule library for affordable mid-rise housing — all 28 values filled, each with its source (lift only for R+4 and above). |
 | `tests/test_design_brief.py` | Automated checks that the Design Brief always matches the Development Program. |
 | `output/*.json` | Generated reports — the actual output you'd show someone, not source code. |
 
@@ -134,9 +136,8 @@ investigate, not something to quietly force into agreement.
 Phase A (envelope) and Phase B (unit program) are done and validated, and
 Phase C1 (the Design Brief) is built. Next, in order:
 
-1. **Decide the last design rule** (is a lift required?) in
-   `data/arch_rules/affordable_midrise.json`, and over time confirm the
-   8 working assumptions with the architects.
+1. **Confirm the 8 working assumptions** in
+   `data/arch_rules/affordable_midrise.json` with the architects over time.
 2. **Phase C2 — first Grasshopper floor plan**: a computational designer
    builds one Grasshopper definition, in Rhino on their own computer,
    that reads a Design Brief and draws one typical apartment floor.
