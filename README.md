@@ -64,11 +64,22 @@ python3 tests/test_envelope.py
 python3 tests/test_massing.py
 python3 tests/test_design_brief.py
 python3 tests/test_geometry_result.py
+python3 tests/test_floorplan_qc.py
 ```
 Phase C2 hand-off (for the Grasshopper designer): `handoff/c2_grasshopper/`
 holds sample briefs, a field guide and the proposed return contract
 (`dar_ai/geometry_result.py` — structural loader only, no design QC yet).
 Rebuild it with `python3 scripts/build_handoff_pack.py`.
+
+QC Layer 2 (`dar_ai/floorplan_qc.py`): `run_floorplan_qc(result, brief)`
+checks a loaded Geometry Result against the brief — program match,
+envelope, core, circulation, units, rooms, overlaps, area budget — and
+returns findings. Severity follows the rule's status (`verified`/
+`configured` → fail, `estimated` → warning); the only tolerance is
+rounding. Run with
+`python3 scripts/run_floorplan_qc.py <result.json> <plot_id>`, which writes
+`output/<plot_id>.qc.json`. No Grasshopper output exists yet, so it is
+tested on fixtures only.
 
 No pip install required — this deliberately runs anywhere.
 
