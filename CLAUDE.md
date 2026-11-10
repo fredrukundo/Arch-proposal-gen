@@ -130,6 +130,56 @@ come from the user, their architects, or a cited regulation, each with a
 - **CASA-MAA-002 is the first Grasshopper test plot** (14 × 24 m footprint =
   buildable rectangle, 4 units per typical floor); 001 and 003 follow.
 
+**Consistency decisions (2026-11-10, from the user's review of
+CASA-MAA-001 — all BUILT the same day, "Bucket 2.5"):**
+
+- **R+N = N+1 levels** (ground + N upper floors; same reading as Decree
+  2-14-499 §3.7.1.1 §2). `max_levels` / `above_ground_levels` count levels
+  incl. ground, so 4 levels is "R+3". Reports now label accordingly
+  (`r_plus_label` in `scripts/generate_plot_report.py`). Older text saying
+  the Casablanca benchmarks "match R+4/R+3/R+3" means a match on LEVEL
+  COUNT (4/3/3) against the second implementation — the user confirmed the
+  test plots are older buildings outside current zoning, not surveyed
+  ground truth. No Phase A formula changed.
+- **Net sellable area = gross × efficiency × (1 − circulation allowance)**
+  wherever the city's table has an allowance (user chose "apply both",
+  knowing the overlap; conservative for go/no-go). Skipped for Salé (no
+  number), so the Dar Sala regression is unchanged.
+- **Leftover net area**: add the largest unit of the level's mix that still
+  fits (repeat), then enlarge units up to their range max. **Last-resort
+  shrink** (user approved 2026-11-10): only when area is still left after
+  every unit is at its max, try ONE more unit of the mix's smallest type
+  with units shrunk toward (never below) their min, retrying once with the
+  largest unit swapped for the next smaller type. Never used when enlarging
+  absorbs the area (so floors are not repacked with minimum-size units).
+  See `_fill_and_enlarge` / `_squeeze_one_more_unit` in `dar_ai/massing.py`.
+- **Small plots (floor < 300 m²)**: no commercial ground floor; it is
+  residential with the typical-floor mix. Larger plots keep the
+  commercial-ground mix plus a warning that no commercial area is reserved
+  (its size is still undefined).
+- **Orientation**: Phase A's `width_m` is the front-to-back dimension and
+  `depth_m` runs along the street. Brief schema 1.1 restates them as
+  `street_frontage_m` / `front_to_back_m` (+ buildable versions); no number
+  changed.
+- **No-lift core**: `core_width_no_elevator_m` 2.5 / `core_depth_no_elevator_m`
+  5.0 (rule library v0.4, both `estimated`): width and 1.25 m landings from
+  Decree 2-14-499 §3.7.1.2; the flight length assumes 0.18 m risers / 0.28 m
+  treads at 3.6 m floor height — a Dar.AI assumption the user approved as
+  estimated (they asked for a researched standard size rather than waiting
+  for the architect). A brief's `core_width_m`/`core_depth_m` are resolved
+  to these when there is no elevator.
+- **Area-budget check**: a brief is flagged when a level's units + core
+  exceed its floor area.
+
+Results after these changes: CASA-MAA-001 8 units (two 41.62 m² studios per
+floor — the last-resort shrink swaps the single 1BR for two studios),
+CASA-MAA-002 13 units, CASA-MAA-003 38 units. Side effect on Salé plots
+other than the Dar Sala fixture (fixed unit sizes, so the swap applies
+without shrinking): e.g. SALE-TAB-001 goes from 1 apartment_A + 1 studio to
+3 studios per floor (6 -> 9 units), SALE-BAB-002 from 1 studio to
+apartment_A + studio per floor. Reported to the user 2026-11-10; the Dar
+Sala regression fixture itself is unchanged.
+
 Work proceeds in small buckets: plan → build → checkpoint for user review.
 The user makes all git commits themselves — do not commit or push.
 
@@ -148,23 +198,23 @@ corridor must still load so QC Layer 2 can read it. The sample result file is
 an illustration with placeholder values, flagged `is_illustrative_sample`;
 never treat it as evidence about a design.
 
-**Open questions raised at the Bucket 1 checkpoint (unanswered — do not
-resolve by guessing; listed in `handoff/c2_grasshopper/README.md`):**
+**Still open (do not resolve by guessing; listed in
+`handoff/c2_grasshopper/README.md`):**
 
-1. Which plot edge is the street (no coordinate convention in the brief;
-   also blocks the outline coordinate frame in the Geometry Result).
-2. The room list per unit typology (the brief has room minimums only).
-3. What unallocated net area becomes (e.g. CASA-MAA-001: one 1BR per typical
-   floor, 46 m² = 44% of net unallocated). A Phase B decision.
-4. **"R+N" naming.** `generate_plot_report.py` labels `max_levels = 4` as
-   "R+4" (CASA-MAA-001: 4 above-ground levels incl. ground), while the rule
-   library describes R+4 as 5 levels incl. ground. Briefs key the stair and
-   elevator schedules on `above_ground_levels`, so 001 resolves to "no
-   elevator" although its report says "R+4". Needs the user/architect to
-   settle the convention — do not change labels, schedules or floor counts
-   without that.
-5. Ground floor is labelled `commercial_plus_residential` but carries only
-   residential units and no commercial area (matters for C3).
+1. The room list per unit typology (the brief has room minimums only).
+2. Commercial area on plots with floor ≥ 300 m² (labelled
+   `commercial_plus_residential`, none reserved; matters for C3).
+3. (Settled 2026-11-10) All-studio floors produced by the last-resort swap on
+   small floors (CASA-MAA-001, SALE-TAB-001) are ACCEPTABLE to the user. Do
+   not add limits or further mix rules without asking.
+4. **Zone cap reading.** Maârif's "R+10 zone" is digitized as
+   `max_levels = 10`; under R+N = N+1 it would be 11 levels (36 m / 11 =
+   3.27 m per floor instead of 3.6). Does not change floor counts of
+   GFA-bound plots; changes floor-to-floor height. Raised with the user
+   2026-11-10, not acted on — needs the zoning source before touching
+   `config_loader.py`.
+5. The stair flight length inside the 5.0 m no-lift core depth, and the
+   other `estimated` rules, await architect confirmation.
 6. CES-governed footprints (e.g. CASA-MAA-003): area fixed, shape undefined.
 
 ## Things that look like bugs but are NOT to be "fixed" by guessing
@@ -195,17 +245,15 @@ resolve by guessing; listed in `handoff/c2_grasshopper/README.md`):**
    open"); it is surfaced as a warning in every Tabriquet Development
    Program/Design Brief via `KNOWN_OPEN_DISCREPANCIES` in
    `dar_ai/development_program.py`.
-3. **Phase B's net-sellable-area formula uses `efficiency_ratio` only**
-   — `circulation_allowance_pct` is loaded from the unit-mix JSON and
-   exposed on `CirculationAllowance` objects, but deliberately NOT
-   multiplied into the unit-count math. This was a confirmed decision,
-   not an oversight: the two fields are defined in near-identical terms
-   in the source docs (both describe shared circulation/shaft space),
-   and stacking both would double-count it; only the efficiency-ratio-
-   only version reconciles exactly against Dar Sala's real per-floor
-   unit counts. See `dar_ai/massing.py`'s module docstring for the full
-   derivation. Do not start applying `circulation_allowance_pct` to the
-   math without re-confirming this with the user first.
+3. **Phase B applies BOTH `efficiency_ratio` and
+   `circulation_allowance_pct`** (net = gross × efficiency × (1 −
+   allowance)) — changed on 2026-11-10 by explicit user decision, replacing
+   the earlier "efficiency only" rule. The two fields overlap in definition
+   and the user chose the conservative stacking knowingly; it is not a
+   double-counting bug to remove. The allowance is skipped where a city's
+   table has no number (Salé), which is why Dar Sala's real per-floor unit
+   counts still reconcile exactly. See `dar_ai/massing.py`'s module
+   docstring. Do not revert or change the combination without the user.
 4. **Every Design Brief is currently flagged for architect review.**
    No rule is `requires_review` any more, but every program still
    carries the warning that the unit-mix inputs are `estimated`, which
@@ -221,9 +269,10 @@ resolve by guessing; listed in `handoff/c2_grasshopper/README.md`):**
    mix 50% studio 44.15 m² / 25% apartment_A 72.8 m² / 25% apartment_B
    110 m², penthouse 180.1 m²). On smaller footprints the floor-division
    leaves very few units — e.g. SALE-BAB-002 (198 m² floor, 122 m² net)
-   gets 1 studio per typical floor (~78 m² unallocated) and 0 units on the
-   top floor (penthouse > net area). Observed 2026-11-06; not yet
-   discussed with the user. The Dar Sala regression is correct — do not
+   got 1 studio per typical floor (~78 m² unallocated) and 0 units on the
+   top floor (penthouse > net area). Observed 2026-11-06. Since the
+   2026-11-10 fill/shrink rules it gets apartment_A + studio per floor, but
+   the top floor is still empty and the mix question is still undecided. The Dar Sala regression is correct — do not
    tweak shares, sizes or the apportionment to make other Salé plots look
    better without the user deciding how Salé's mix should generalize.
 
