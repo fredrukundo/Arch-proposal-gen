@@ -45,7 +45,8 @@ from .massing_schemas import (
 )
 from .schemas import BuildableEnvelope, DataReadiness, RectangularParcel, ZoningConfig
 
-DEVELOPMENT_PROGRAM_SCHEMA_VERSION = "1.0"
+# 1.1 (2026-11-10): ProgramLevel.commercial_gross_area_m2 (fully commercial ground floors).
+DEVELOPMENT_PROGRAM_SCHEMA_VERSION = "1.1"
 
 # Plots whose Phase A result is verified against real ground truth -- see
 # tests/test_envelope.py (CASA-MAA-001/002/003, all R+N matches).
@@ -114,6 +115,9 @@ class ProgramLevel:
     allocated_unit_area_m2: float | None
     unallocated_net_area_m2: float | None
     units: list[UnitAllocation] = field(default_factory=list)
+    # Fully commercial ground floor only: the whole floor area, GROSS (it
+    # includes the stair core and the entrance serving the flats above).
+    commercial_gross_area_m2: float | None = None
 
 
 @dataclass(frozen=True)
@@ -189,6 +193,7 @@ def build_development_program(
                 allocated_unit_area_m2=lp.gfa_m2,
                 unallocated_net_area_m2=lp.unallocated_area_m2,
                 units=list(lp.units or []),
+                commercial_gross_area_m2=lp.commercial_area_m2,
             ))
 
     units_by_typology: dict[str, int] = {}

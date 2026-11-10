@@ -139,6 +139,11 @@ class LevelProgram:
     level_role: LevelRole | None = None
     net_sellable_area_m2: float | None = None
     unallocated_area_m2: float | None = None
+    # Set only on a fully commercial ground floor (floor >= 300 m2 where the
+    # city's table marks the ground floor commercial): the whole floor area,
+    # GROSS -- it includes the stair core and the entrance serving the flats
+    # above. Such a level has no units and gfa_m2 = 0.
+    commercial_area_m2: float | None = None
 
 
 @dataclass(frozen=True)

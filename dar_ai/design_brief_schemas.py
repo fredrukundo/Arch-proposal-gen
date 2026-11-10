@@ -24,7 +24,8 @@ from .schemas import DataReadiness
 # 1.1 (2026-11-10): site gains explicit street-frontage / front-to-back
 # fields; core_width_m / core_depth_m are resolved for lift vs. no lift; two
 # new core rules (core_*_no_elevator_m).
-DESIGN_BRIEF_SCHEMA_VERSION = "1.1"
+# 1.2 (2026-11-10): BriefLevel.commercial_gross_area_m2 (fully commercial ground floors).
+DESIGN_BRIEF_SCHEMA_VERSION = "1.2"
 
 RuleStatus = Literal["verified", "configured", "estimated", "requires_review"]
 RULE_STATUSES: tuple[str, ...] = ("verified", "configured", "estimated", "requires_review")
@@ -192,6 +193,10 @@ class BriefLevel:
     gross_floor_area_m2: float
     repeats_typical_floor: bool
     units: list[BriefUnitRequirement] = field(default_factory=list)
+    # Fully commercial ground floor only (no units): the whole floor area,
+    # GROSS -- the stair core and the entrance to the flats above must still
+    # be placed inside it.
+    commercial_gross_area_m2: float | None = None
 
 
 @dataclass(frozen=True)

@@ -29,7 +29,14 @@ AFTER THE BASE COUNT (also 2026-11-10): leftover net area is used up by
 _fill_and_enlarge -- add the largest unit of the level's mix that still
 fits, repeat, then enlarge units up to their max. Small plots (floor <
 SMALL_PLOT_NO_COMMERCIAL_MAX_FOOTPRINT_M2) get a residential ground floor
-with the typical-floor mix instead of the commercial-ground mix. Neither
+with the typical-floor mix instead of the commercial-ground mix. At or
+above that size, where the city's table marks the ground floor commercial,
+the WHOLE ground floor is commercial with no flats (user decision
+2026-11-10) and is reported as LevelProgram.commercial_area_m2 = the full
+floor area (GROSS: it still contains the stair core and the entrance to the
+flats above -- no deduction is invented). The table's ground-floor unit mix
+is then unused. Sale's table marks its ground floor residential, so Dar
+Sala is unaffected. Neither
 step changes Dar Sala's typical/top floors (leftover 0.25 m2 / 27 m2, unit
 sizes fixed).
 
@@ -398,17 +405,29 @@ def compute_massing_program(
             f"{SMALL_PLOT_NO_COMMERCIAL_MAX_FOOTPRINT_M2:g} m2): no commercial ground floor "
             f"-- ground floor is residential with the typical-floor unit mix"
         )
-    elif ground_is_commercial:
-        limitations.append(
-            f"Ground floor is labelled '{ground_conv.default_use}' but NO commercial area is "
-            f"reserved -- its size is not defined yet, so the whole net area is allocated to "
-            f"residential units"
-        )
+    # Larger plots: the WHOLE ground floor is commercial, no flats (user
+    # decision 2026-11-10), reported as its own gross area.
+    commercial_ground = ground_is_commercial and not small_plot_residential_ground
 
     levels: list[LevelProgram] = []
     total_above_ground_units = 0
 
     for level_index, role in roles:
+        if role == "ground_floor" and commercial_ground:
+            readiness_seen.append(ground_conv.readiness)
+            levels.append(
+                LevelProgram(
+                    level=level_index,
+                    use="commercial",
+                    gfa_m2=0.0,  # allocated UNIT area (see development_program.py) -- no flats here
+                    units=None,
+                    level_role=role,
+                    net_sellable_area_m2=None,
+                    unallocated_area_m2=None,
+                    commercial_area_m2=round(envelope.footprint_area_m2, 2),
+                )
+            )
+            continue
         if role == "typical_floor":
             shares = typical_shares
             conv = level_use_by_role.get(role)
@@ -452,10 +471,14 @@ def compute_massing_program(
         total_above_ground_units += sum(u.count for u in units)
 
     if total_above_ground_units == 0:
+        reason = (
+            "the only level is a fully commercial ground floor, so there is no residential program"
+            if commercial_ground and len(roles) == 1
+            else "footprint too small for any available typology"
+        )
         raise MassingInfeasibleError(
             f"Computed 0 units across all above-ground levels for city='{unit_mix.city}', "
-            f"project_intention='{project_intention}' -- footprint too small for any "
-            f"available typology."
+            f"project_intention='{project_intention}' -- {reason}."
         )
 
     underground = _compute_underground_level(unit_mix.parking_convention, total_above_ground_units)

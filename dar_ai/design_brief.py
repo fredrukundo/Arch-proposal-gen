@@ -176,7 +176,7 @@ def _area_budget_reasons(program: DevelopmentProgram, rules: dict[str, dict[str,
     core_area = core_w * core_d
     reasons = []
     for lvl in program.levels:
-        if lvl.allocated_unit_area_m2 is None:
+        if lvl.allocated_unit_area_m2 is None or not lvl.units:
             continue
         needed = lvl.allocated_unit_area_m2 + core_area
         if needed > lvl.gross_floor_area_m2 + 1e-9:
@@ -306,6 +306,7 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
                 )
                 for u in lvl.units
             ],
+            commercial_gross_area_m2=lvl.commercial_gross_area_m2,
         )
         for lvl in program.levels
     ]
