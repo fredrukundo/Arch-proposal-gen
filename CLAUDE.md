@@ -51,7 +51,7 @@ comments say "Stage 2/3" for Phase A/B.
 | A1/A2 | Zoning data + buildable envelope (`dar_ai/envelope.py`) | **BUILT + VALIDATED** |
 | B1/B2/B3 | Unit-mix conventions + massing/unit program (`dar_ai/massing.py`) + combined report | **BUILT + VALIDATED** |
 | C1 | Development Program contract + Architectural Design Brief (`dar_ai/development_program.py`, `dar_ai/design_brief.py`) | **BUILT (structure + QC Layer 1); all 28 rule values supplied with sources (v0.3)** |
-| C2 | Grasshopper typical floor from the brief | NOT built — local Rhino, outside this repo's Python |
+| C2 | Grasshopper typical floor from the brief | `.gh` definition NOT built — local Rhino, outside this repo's Python. **Python side prepared**: hand-off pack (`handoff/c2_grasshopper/`) + proposed return contract (`dar_ai/geometry_result.py`, structural loader only) |
 | C3 | Ground/Level 1 and top-floor variants | NOT built |
 | D1 | Stacked 3D building | NOT built |
 | D2 | Plan / section / elevation / isometric | NOT built |
@@ -115,6 +115,57 @@ come from the user, their architects, or a cited regulation, each with a
 `source` and the right `status`.
 `scripts/generate_plot_report.py` writes `output/<plot_id>.json`
 (readable report), `.program.json` and `.brief.json`.
+
+## Scope decisions confirmed by the user (2026-11-10)
+
+- **The decision this tool drives**: Daba.Dar's own internal go/no-go on
+  acquiring/developing a property, before paying an architect for a manual
+  study. Trustworthy numbers and visible uncertainty matter more than polish.
+- **Financial feasibility is owned by another team** (a separate Dar.AI
+  section). No cost/revenue/GDV logic in this repo; at most a clean export.
+- **"Renovate an old building" means demolish and rebuild.** The plot is
+  treated as empty; no keep-and-extend logic.
+- **A computational designer builds the Grasshopper definition** in local
+  Rhino (as the MVP doc says). This repo builds only the Python side.
+- **CASA-MAA-002 is the first Grasshopper test plot** (14 × 24 m footprint =
+  buildable rectangle, 4 units per typical floor); 001 and 003 follow.
+
+Work proceeds in small buckets: plan → build → checkpoint for user review.
+The user makes all git commits themselves — do not commit or push.
+
+| Bucket | What | Status |
+|---|---|---|
+| 1 | Designer hand-off pack: sample briefs for CASA-MAA-001/002/003, field guide, per-floor program summary (`handoff/c2_grasshopper/`, rebuilt by `scripts/build_handoff_pack.py`) | DONE 2026-11-10 |
+| 2 | Return contract ("Geometry Result", schema 1.0): `dar_ai/geometry_result.py`, `handoff/c2_grasshopper/RETURN_CONTRACT.md`, hand-made labelled sample, `scripts/check_geometry_result.py`, `tests/test_geometry_result.py` | BUILT 2026-11-10 — a PROPOSAL until the designer confirms the fields |
+| 3 | QC Layer 2: floor-plan checks on a loaded Geometry Result vs. the brief | NOT built |
+| 4 | QC Layer 3 + proposal assembly | NOT built |
+| 5 | Export for the financial team | NOT built |
+| 6 | Data-trust decisions (Salé mix, 8 estimated rules, Discrepancy #2) | waiting on the user/architects |
+
+The Geometry Result loader is STRUCTURAL ONLY (well-formed for this brief?).
+It must not judge the design — a result reporting a dropped unit or a narrow
+corridor must still load so QC Layer 2 can read it. The sample result file is
+an illustration with placeholder values, flagged `is_illustrative_sample`;
+never treat it as evidence about a design.
+
+**Open questions raised at the Bucket 1 checkpoint (unanswered — do not
+resolve by guessing; listed in `handoff/c2_grasshopper/README.md`):**
+
+1. Which plot edge is the street (no coordinate convention in the brief;
+   also blocks the outline coordinate frame in the Geometry Result).
+2. The room list per unit typology (the brief has room minimums only).
+3. What unallocated net area becomes (e.g. CASA-MAA-001: one 1BR per typical
+   floor, 46 m² = 44% of net unallocated). A Phase B decision.
+4. **"R+N" naming.** `generate_plot_report.py` labels `max_levels = 4` as
+   "R+4" (CASA-MAA-001: 4 above-ground levels incl. ground), while the rule
+   library describes R+4 as 5 levels incl. ground. Briefs key the stair and
+   elevator schedules on `above_ground_levels`, so 001 resolves to "no
+   elevator" although its report says "R+4". Needs the user/architect to
+   settle the convention — do not change labels, schedules or floor counts
+   without that.
+5. Ground floor is labelled `commercial_plus_residential` but carries only
+   residential units and no commercial area (matters for C3).
+6. CES-governed footprints (e.g. CASA-MAA-003): area fixed, shape undefined.
 
 ## Things that look like bugs but are NOT to be "fixed" by guessing
 
@@ -181,11 +232,16 @@ come from the user, their architects, or a cited regulation, each with a
 - Python only, stdlib where possible. No pip dependencies currently
   required for `dar_ai/`, `tests/`, or `scripts/generate_plot_report.py`.
 - Tests in `tests/test_envelope.py` (Phase A), `tests/test_massing.py`
-  (Phase B) and `tests/test_design_brief.py` (Phase C1) use plain
+  (Phase B), `tests/test_design_brief.py` (Phase C1) and
+  `tests/test_geometry_result.py` (return contract) use plain
   `assert` + a custom colored pass/fail runner (not pytest), and run ALL
   tests even if one fails, reporting a summary at the end. Run with:
   `python3 tests/test_envelope.py`, `python3 tests/test_massing.py`,
-  `python3 tests/test_design_brief.py`.
+  `python3 tests/test_design_brief.py`,
+  `python3 tests/test_geometry_result.py`.
+- `handoff/c2_grasshopper/briefs/` and `program_summary.md` are generated
+  by `scripts/build_handoff_pack.py` — never hand-edit them. Bump
+  `GEOMETRY_RESULT_SCHEMA_VERSION` on any breaking return-contract change.
 - Every `BuildableEnvelope` field is documented in its dataclass
   docstring in `dar_ai/schemas.py`; every Phase B dataclass
   (`MassingProgram`, `UnitMixConvention`, etc.) is documented in
@@ -224,9 +280,10 @@ Per the updated MVP doc §12, in order:
    in **local** Rhino + Grasshopper (doc §8: "Do not start with cloud
    infrastructure"), reading `output/<plot_id>.brief.json`. The `.gh`
    definition can't be designed or tested in this environment (no Rhino
-   here). Python-side work that IS possible here, if asked: sample briefs
-   for several validated plots (doc §8 step 3), and QC Layer 2/3 checks
-   on metrics the definition returns. A Rhino.Compute client is
+   here). Python-side work done here so far: sample briefs + field guide
+   (Bucket 1) and the proposed return contract (Bucket 2). Next, if asked:
+   Bucket 3, QC Layer 2 checks on the Geometry Result — best planned once
+   the designer has confirmed the contract fields. A Rhino.Compute client is
    explicitly later (doc §8 step 5) — don't start it unprompted.
 3. Use a verified Phase A benchmark (CASA-MAA-001/002/003) for the first
    end-to-end demo, not Dar Sala (doc §13).
