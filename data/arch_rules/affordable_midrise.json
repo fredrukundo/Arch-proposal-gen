@@ -2,7 +2,7 @@
   "_schema_ref": "dar_ai/design_brief_schemas.py (REQUIRED_RULES, RuleValue)",
   "_how_to_fill": "Each rule has value, status and source. Verified=grounded regulation; configured=architectural design policy; estimated=labelled assumption; requires_review=null pending architect decision. Non-review rules have non-null value and non-empty source.",
   "rule_set_id": "affordable_midrise_residential",
-  "version": "0.3",
+  "version": "0.4",
   "typology": "Affordable mid-rise residential (MVP single typology)",
   "applies_to_project_intentions": [
     "residential_affordable"
@@ -65,6 +65,20 @@
         "status": "estimated",
         "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "notes": "Conceptual overall core depth including stair, lift, shafts. Concept module only; plan exact stair/lift shafts against manufacturer, fire code, clearance and structure."
+      },
+      "core_width_no_elevator_m": {
+        "value": 2.5,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Derived from Morocco Decree 2-14-499 (residential fire safety regulation), section 3.7.1.2 'Dimension des escaliers': straight stair = two flights of 1.20 m minimum width each + 0.10 m central void -> 2.50 m clear. Read from the French text published at https://www.sgg.gov.ma/portals/0/AvantProjet/85/Avp_dec_2.14.499_Fr.pdf (headed 'Projet de décret'). Recorded 2026-11-10 at the user's request to use a standard Moroccan size.",
+        "notes": "CLEAR stair width for a building WITHOUT a lift (walls excluded). Used in place of core_width_m when core.elevator_required resolves to false. Marked estimated, not verified, because the source read is the published draft text and the architect has not confirmed it; a stair-only core has no lift shaft or service risers included."
+      },
+      "core_depth_no_elevator_m": {
+        "value": 5.0,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Landings: Morocco Decree 2-14-499 section 3.7.1.2 (two landings of 1.25 m). Flight length: Dar.AI assumption 2026-11-10, NOT from the decree (which gives no step sizes) -- 3.6 m floor-to-floor in two flights, 0.18 m risers and 0.28 m treads -> 10 risers / 9 treads = 2.52 m per flight. Total 1.25 + 2.52 + 1.25 = 5.02, recorded as 5.0 m. Approved by the user as 'estimated' on 2026-11-10; architect to confirm.",
+        "notes": "CLEAR stair length for a building WITHOUT a lift (walls excluded). Used in place of core_depth_m when core.elevator_required resolves to false. The flight length depends on the floor-to-floor height (3.6 m assumed, as in Casablanca Maârif) and on step sizes the architect must confirm."
       }
     },
     "circulation": {
