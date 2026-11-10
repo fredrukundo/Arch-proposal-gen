@@ -1,18 +1,18 @@
 {
   "_sample_notes": [
-    "HAND-MADE ILLUSTRATION of the Geometry Result format. NOT Grasshopper output and NOT a design.",
+    "ILLUSTRATION of the Geometry Result format, built by scripts/build_handoff_pack.py. NOT Grasshopper output and NOT a design.",
     "It only shows the shape of the file the definition must return for one level.",
     "Copied from the brief (CASA-MAA-002, level 1): footprint size, unit count/types and target net areas, stair count, elevator flag, core size, corridor typology and minimum width, room areas/widths (set to the brief's rule MINIMUMS where a rule exists) and window areas (room area x the brief's window ratio).",
-    "PLACEHOLDERS with no design meaning: travel_distance_to_stair_m (5.0), depth_from_facade_m (7.0), kitchen min_width_m (1.8), bathroom min_width_m (1.5), which rooms each unit type contains (the room list per typology is still an open question), and the single example outline.",
+    "PLACEHOLDERS with no design meaning: travel_distance_to_stair_m, depth_from_facade_m, kitchen and bathroom min_width_m, which rooms each unit type contains (the room list per typology is still an open question), and the single example outline.",
     "Room areas therefore do NOT add up to the unit net area. A real result must report what was actually drawn.",
-    "Outlines are optional; only the footprint outline is shown, as a format example. The coordinate frame is not defined yet."
+    "Outlines are optional; only the footprint outline is shown, as a format example (x along the street, y front to back). The coordinate origin is not fixed yet."
   ],
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-002",
-  "brief_schema_version": "1.0",
+  "brief_schema_version": "1.1",
   "is_illustrative_sample": true,
   "generator": {
-    "name": "hand-made sample (no Grasshopper definition exists yet)",
+    "name": "illustrative sample (no Grasshopper definition exists yet)",
     "version": "0"
   },
   "generated_at": "2026-11-10T00:00:00+00:00",
@@ -21,8 +21,8 @@
       "level": 1,
       "level_role": "typical_floor",
       "footprint": {
-        "width_m": 14.0,
-        "depth_m": 24.0,
+        "width_m": 24.0,
+        "depth_m": 14.0,
         "area_m2": 336.0,
         "outline": [
           [
@@ -30,24 +30,24 @@
             0
           ],
           [
-            14.0,
+            24.0,
             0
           ],
           [
-            14.0,
-            24.0
+            24.0,
+            14.0
           ],
           [
             0,
-            24.0
+            14.0
           ]
         ]
       },
       "core": {
         "stair_count": 1,
         "elevator_present": false,
-        "width_m": 5.5,
-        "depth_m": 5.8,
+        "width_m": 2.5,
+        "depth_m": 5.0,
         "components_fit_inside_core": true
       },
       "circulation": {
@@ -58,7 +58,7 @@
         {
           "unit_id": "L1-U01",
           "typology_id": "apartment_1BR",
-          "net_area_m2": 58,
+          "net_area_m2": 61,
           "connected_to_circulation": true,
           "travel_distance_to_stair_m": 5.0,
           "depth_from_facade_m": 7.0,
@@ -95,8 +95,8 @@
         },
         {
           "unit_id": "L1-U02",
-          "typology_id": "apartment_1BR",
-          "net_area_m2": 58,
+          "typology_id": "apartment_2BR",
+          "net_area_m2": 79.29,
           "connected_to_circulation": true,
           "travel_distance_to_stair_m": 5.0,
           "depth_from_facade_m": 7.0,
@@ -107,6 +107,13 @@
               "min_width_m": 3.0,
               "has_facade_opening": true,
               "window_area_m2": 2.0
+            },
+            {
+              "room_type": "bedroom",
+              "area_m2": 9.0,
+              "min_width_m": 2.5,
+              "has_facade_opening": true,
+              "window_area_m2": 1.5
             },
             {
               "room_type": "bedroom",
@@ -133,8 +140,8 @@
         },
         {
           "unit_id": "L1-U03",
-          "typology_id": "apartment_2BR",
-          "net_area_m2": 75,
+          "typology_id": "studio",
+          "net_area_m2": 44.57,
           "connected_to_circulation": true,
           "travel_distance_to_stair_m": 5.0,
           "depth_from_facade_m": 7.0,
@@ -145,20 +152,6 @@
               "min_width_m": 3.0,
               "has_facade_opening": true,
               "window_area_m2": 2.0
-            },
-            {
-              "room_type": "bedroom",
-              "area_m2": 9.0,
-              "min_width_m": 2.5,
-              "has_facade_opening": true,
-              "window_area_m2": 1.5
-            },
-            {
-              "room_type": "bedroom",
-              "area_m2": 9.0,
-              "min_width_m": 2.5,
-              "has_facade_opening": true,
-              "window_area_m2": 1.5
             },
             {
               "room_type": "kitchen",
@@ -179,7 +172,7 @@
         {
           "unit_id": "L1-U04",
           "typology_id": "studio",
-          "net_area_m2": 42,
+          "net_area_m2": 44.57,
           "connected_to_circulation": true,
           "travel_distance_to_stair_m": 5.0,
           "depth_from_facade_m": 7.0,

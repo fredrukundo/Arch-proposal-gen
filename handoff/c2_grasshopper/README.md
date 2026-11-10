@@ -42,9 +42,9 @@ working assumption).
 
 | GH group | Brief fields it reads |
 |---|---|
-| 01 INPUTS | Whole file. Check `schema_version == "1.0"`. |
-| 02 ENVELOPE | `site.width_m`, `site.depth_m`, `site.front_setback_m`, `site.rear_setback_m`, `site.side_setback_m`, `site.buildable_width_m`, `site.buildable_depth_m`, `site.footprint_area_m2`, `site.footprint_source` |
-| 03 CORE | `rules.core.stair_count`, `stair_type`, `elevator_required`, `core_width_m`, `core_depth_m` |
+| 01 INPUTS | Whole file. Check `schema_version == "1.1"`. |
+| 02 ENVELOPE | `site.street_frontage_m`, `site.front_to_back_m`, `site.front_setback_m`, `site.rear_setback_m`, `site.side_setback_m`, `site.buildable_street_frontage_m`, `site.buildable_front_to_back_m`, `site.footprint_area_m2`, `site.footprint_source` (ignore the older `width_m`/`depth_m` names — see "Orientation" below) |
+| 03 CORE | `rules.core.stair_count`, `stair_type`, `elevator_required`, `core_width_m`, `core_depth_m` (already the right size for this building — stair-only when there is no lift; ignore `core_*_no_elevator_m`) |
 | 04 CIRCULATION | `rules.circulation.corridor_typology`, `corridor_min_clear_width_m`, `max_travel_distance_m`; `rules.entrances.primary_entrance_side`, `unit_access` |
 | 05 UNIT ALLOCATION | `levels[].units[]` → `typology_id`, `count`, `target_net_area_m2`, `net_area_range_m2`; `unit_modules[]` |
 | 06 UNIT PLACEMENT | `rules.unit_placement.frontage_preference`, `permissible_rotations_deg`, `unit_min_depth_m`, `unit_max_depth_m` |
@@ -60,16 +60,35 @@ For the first milestone, build the level whose `level_role` is
 
 ## Things to know before drawing
 
+- **Orientation.** The street runs along `site.street_frontage_m`; the plot
+  goes back from the street by `site.front_to_back_m`. The front and rear
+  setbacks are taken off the front-to-back dimension, the side setbacks off
+  the frontage. Plot 002: 24 m of street frontage, 18 m front to back, 4 m
+  rear setback → a building 24 m along the street × 14 m deep. (The older
+  `width_m`/`depth_m` fields hold the same numbers under misleading names:
+  `width_m` is the front-to-back dimension.) The stated plot area can differ
+  slightly from frontage × depth because real plots are not perfect
+  rectangles; draw the nominal rectangle.
 - **`footprint_source`.** `setback` (plots 001, 002): the footprint is exactly
   the buildable rectangle. `ces` (plot 003): the footprint *area* is fixed
-  (960 m²) but it is smaller than the buildable rectangle (26 × 40 m), and the
+  (960 m²) but it is smaller than the buildable rectangle (40 × 26 m), and the
   brief does not prescribe its shape — the outline is a design choice that
   needs the architect's sign-off.
-- **Areas.** `target_net_area_m2` is the unit's net area. A level's
-  `gross_floor_area_m2` is the full footprint. Phase B converts gross to net
-  with an efficiency ratio and fills the net area with whole units; what is
-  left over is listed as "unallocated" in `program_summary.md`. The brief does
-  not say what unallocated area becomes.
+- **Areas.** `target_net_area_m2` is the unit's net area to draw — already
+  enlarged within the typology's range where the floor had spare net area, so
+  it can differ between levels and plots. A level's `gross_floor_area_m2` is
+  the full footprint. Net = gross × efficiency × (1 − circulation allowance);
+  the difference between gross and the units is for the core, landings,
+  corridors and walls.
+- **Core.** Without a lift (all three sample plots) the core is a stair only:
+  2.5 × 5.0 m clear, walls excluded — two 1.20 m flights with a 10 cm gap and
+  1.25 m landings (Decree 2-14-499 §3.7.1.2); the flight length is an
+  assumption the architect still has to confirm (`status: estimated`).
+- **Ground floor.** Floors under 300 m² (plot 001) have a residential ground
+  floor with the same mix as a typical floor. Larger plots are still labelled
+  `commercial_plus_residential` but no commercial area is defined yet.
+- **Levels and "R+N".** `above_ground_levels` counts levels including the
+  ground floor; R+N means N+1 levels (plot 002: 3 levels = R+2).
 - **Height-dependent rules are already resolved.** `stair_count` and
   `elevator_required` in each brief are the values for that building's height.
 - **Every brief is flagged `review.requires_architect_review = true`.** That
@@ -80,38 +99,38 @@ For the first milestone, build the level whose `level_role` is
 These are gaps found while preparing the pack. None has been resolved by
 guessing; each needs an answer from the Daba.Dar team or the architect.
 
-1. **Which plot first? — DECIDED 2026-11-10: CASA-MAA-002.** It has a
-   14 × 24 m footprint equal to the buildable rectangle and four units per
-   typical floor. Plot 001 (one 1BR per typical floor, 44% of net area
-   unallocated) and plot 003 (13 units per floor around a `point_access` core
-   with a 15 m travel limit and an undefined footprint shape) stay as the
-   second and third test inputs once 002 works. See `program_summary.md`.
-2. **Which edge is the street?** The brief gives setback distances and
-   `primary_entrance_side = front`, but no coordinate convention. Phase A
-   applies front/rear setbacks to `width_m` and side setbacks to `depth_m`
-   (so on plot 002 the 4 m rear setback turns 18 m into 14 m). That axis
-   assignment was reverse-engineered from one verified case; the designer
-   needs it confirmed and written into the brief before orienting units.
-3. **Rooms per unit type.** The brief gives minimum room sizes but not the
+**Decided on 2026-11-10 (now reflected in the briefs):**
+
+- First test plot: **CASA-MAA-002** (24 × 14 m building, four units per
+  typical floor). Plots 001 and 003 follow once 002 works.
+- Street edge: stated explicitly in the brief (see "Orientation" above).
+- "R+N": R+N = N+1 levels; report labels corrected.
+- Unallocated area: Phase B now adds units that fit and enlarges units
+  within their range; as a last resort it fits one more unit by making
+  units smaller within their range.
+- Small plots (floor under 300 m²): no commercial ground floor.
+- Core without a lift: 2.5 × 5.0 m, estimated.
+
+**Still open:**
+
+1. **Rooms per unit type.** The brief gives minimum room sizes but not the
    room list for each typology (e.g. what a `studio`, `apartment_1BR`,
    `apartment_2BR` must contain). Group 07 needs this.
-4. **Ground floor use.** Level 0 is labelled `commercial_plus_residential`
-   but lists only residential units and no commercial area. Not needed for
-   the typical floor, but needed for C3.
-5. **Unallocated area.** Should it be absorbed by enlarging units within
-   `net_area_range_m2`, left as common space, or does the unit program need
-   revisiting? This is a decision about Phase B, not for Grasshopper.
-6. **"R+N" naming.** The readable report labels plot 001 "R+4" where the
-   program has 4 above-ground levels including ground, while the rule library
-   describes R+4 as 5 levels including ground. The brief itself is unambiguous
-   (`above_ground_levels` counts levels including ground), but the label
-   convention should be settled because the stair and elevator rules are
-   keyed on it.
+2. **Commercial area on larger plots.** Level 0 of plots 002 and 003 is
+   labelled `commercial_plus_residential` but lists only residential units.
+   Not needed for the typical floor, but needed for C3.
+3. **Plot 001 is all studios.** Two studios of 41.62 m² per floor (slightly
+   under the 42 m² standard, within the 35–48 m² range), because two
+   standard-size units do not fit its 83 m² net area. Daba.Dar accepted
+   all-studio floors on small plots on 2026-11-10.
+4. **Stair flight length** (part of the 5.0 m core depth) and the other
+   `estimated` rules await the architect's confirmation.
+5. **Footprint shape on CES-governed plots** (plot 003) is a design choice.
 
 ## What comes back from Grasshopper
 
 One JSON file per run, the **Geometry Result** — see `RETURN_CONTRACT.md` for
 every field and `samples/CASA-MAA-002.result.sample.json` for the shape
-(a hand-made illustration, not real output). Proposed schema 1.0, to be
+(an illustration rebuilt from the brief, not real output). Proposed schema 1.0, to be
 confirmed with the designer. Check a file with
 `python3 scripts/check_geometry_result.py <result.json> <plot_id>`.

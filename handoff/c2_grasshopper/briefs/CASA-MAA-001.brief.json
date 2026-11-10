@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "brief_id": "CASA-MAA-001",
   "site": {
     "plot_id": "CASA-MAA-001",
@@ -12,7 +12,11 @@
     "buildable_width_m": 8.0,
     "buildable_depth_m": 16.0,
     "footprint_area_m2": 128.0,
-    "footprint_source": "setback"
+    "footprint_source": "setback",
+    "street_frontage_m": 16.0,
+    "front_to_back_m": 12.0,
+    "buildable_street_frontage_m": 16.0,
+    "buildable_front_to_back_m": 8.0
   },
   "building": {
     "above_ground_levels": 4,
@@ -31,31 +35,21 @@
       "level": -1,
       "level_role": "underground",
       "use": "parking",
-      "gross_floor_area_m2": 88.24,
+      "gross_floor_area_m2": 117.65,
       "repeats_typical_floor": false,
       "units": []
     },
     {
       "level": 0,
       "level_role": "ground_floor",
-      "use": "commercial_plus_residential",
+      "use": "residential",
       "gross_floor_area_m2": 128.0,
       "repeats_typical_floor": false,
       "units": [
         {
-          "typology_id": "apartment_1BR",
-          "count": 1,
-          "target_net_area_m2": 58,
-          "net_area_range_m2": {
-            "min": 50,
-            "typical": 58,
-            "max": 65
-          }
-        },
-        {
           "typology_id": "studio",
-          "count": 1,
-          "target_net_area_m2": 42,
+          "count": 2,
+          "target_net_area_m2": 41.62,
           "net_area_range_m2": {
             "min": 35,
             "typical": 42,
@@ -72,13 +66,13 @@
       "repeats_typical_floor": true,
       "units": [
         {
-          "typology_id": "apartment_1BR",
-          "count": 1,
-          "target_net_area_m2": 58,
+          "typology_id": "studio",
+          "count": 2,
+          "target_net_area_m2": 41.62,
           "net_area_range_m2": {
-            "min": 50,
-            "typical": 58,
-            "max": 65
+            "min": 35,
+            "typical": 42,
+            "max": 48
           }
         }
       ]
@@ -91,13 +85,13 @@
       "repeats_typical_floor": true,
       "units": [
         {
-          "typology_id": "apartment_1BR",
-          "count": 1,
-          "target_net_area_m2": 58,
+          "typology_id": "studio",
+          "count": 2,
+          "target_net_area_m2": 41.62,
           "net_area_range_m2": {
-            "min": 50,
-            "typical": 58,
-            "max": 65
+            "min": 35,
+            "typical": 42,
+            "max": 48
           }
         }
       ]
@@ -110,13 +104,13 @@
       "repeats_typical_floor": false,
       "units": [
         {
-          "typology_id": "apartment_1BR",
-          "count": 1,
-          "target_net_area_m2": 58,
+          "typology_id": "studio",
+          "count": 2,
+          "target_net_area_m2": 41.62,
           "net_area_range_m2": {
-            "min": 50,
-            "typical": 58,
-            "max": 65
+            "min": 35,
+            "typical": 42,
+            "max": 48
           }
         }
       ]
@@ -132,19 +126,9 @@
         "max": 48
       },
       "readiness": "estimated"
-    },
-    {
-      "typology_id": "apartment_1BR",
-      "label": "Apartment 1BR",
-      "net_area_range_m2": {
-        "min": 50,
-        "typical": 58,
-        "max": 65
-      },
-      "readiness": "estimated"
     }
   ],
-  "total_units": 5,
+  "total_units": 8,
   "rules": {
     "core": {
       "stair_count": {
@@ -169,18 +153,32 @@
         "notes": "Default by height: up to R+3 (4 above-ground levels incl. ground) no elevator; R+4 and above (5+ levels) elevator required. A design default, not a cited regulation -- local permit and universal-access rules (Law 10-03 / Decree 2-11-246) must still be checked per project. Resolved from height schedule for 4 above-ground level(s): [{'max_levels': 4, 'value': False}, {'max_levels': None, 'value': True}]."
       },
       "core_width_m": {
-        "value": 5.5,
+        "value": 2.5,
         "status": "estimated",
-        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
+        "source": "Derived from Morocco Decree 2-14-499 (residential fire safety regulation), section 3.7.1.2 'Dimension des escaliers': straight stair = two flights of 1.20 m minimum width each + 0.10 m central void -> 2.50 m clear. Read from the French text published at https://www.sgg.gov.ma/portals/0/AvantProjet/85/Avp_dec_2.14.499_Fr.pdf (headed 'Projet de décret'). Recorded 2026-11-10 at the user's request to use a standard Moroccan size.",
         "unit": "m",
-        "notes": "Conceptual overall core width including stair, lift, shafts. Concept module only; assumes lift shaft plus stair and services. Cannot be used as approved fire-stair dimension."
+        "notes": "CLEAR stair width for a building WITHOUT a lift (walls excluded). Used in place of core_width_m when core.elevator_required resolves to false. Marked estimated, not verified, because the source read is the published draft text and the architect has not confirmed it; a stair-only core has no lift shaft or service risers included. Resolved for a building WITHOUT an elevator: taken from core.core_width_no_elevator_m (the with-elevator value was 5.5)."
       },
       "core_depth_m": {
-        "value": 5.8,
+        "value": 5.0,
         "status": "estimated",
-        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
+        "source": "Landings: Morocco Decree 2-14-499 section 3.7.1.2 (two landings of 1.25 m). Flight length: Dar.AI assumption 2026-11-10, NOT from the decree (which gives no step sizes) -- 3.6 m floor-to-floor in two flights, 0.18 m risers and 0.28 m treads -> 10 risers / 9 treads = 2.52 m per flight. Total 1.25 + 2.52 + 1.25 = 5.02, recorded as 5.0 m. Approved by the user as 'estimated' on 2026-11-10; architect to confirm.",
         "unit": "m",
-        "notes": "Conceptual overall core depth including stair, lift, shafts. Concept module only; plan exact stair/lift shafts against manufacturer, fire code, clearance and structure."
+        "notes": "CLEAR stair length for a building WITHOUT a lift (walls excluded). Used in place of core_depth_m when core.elevator_required resolves to false. The flight length depends on the floor-to-floor height (3.6 m assumed, as in Casablanca Maârif) and on step sizes the architect must confirm. Resolved for a building WITHOUT an elevator: taken from core.core_depth_no_elevator_m (the with-elevator value was 5.8)."
+      },
+      "core_width_no_elevator_m": {
+        "value": 2.5,
+        "status": "estimated",
+        "source": "Derived from Morocco Decree 2-14-499 (residential fire safety regulation), section 3.7.1.2 'Dimension des escaliers': straight stair = two flights of 1.20 m minimum width each + 0.10 m central void -> 2.50 m clear. Read from the French text published at https://www.sgg.gov.ma/portals/0/AvantProjet/85/Avp_dec_2.14.499_Fr.pdf (headed 'Projet de décret'). Recorded 2026-11-10 at the user's request to use a standard Moroccan size.",
+        "unit": "m",
+        "notes": "CLEAR stair width for a building WITHOUT a lift (walls excluded). Used in place of core_width_m when core.elevator_required resolves to false. Marked estimated, not verified, because the source read is the published draft text and the architect has not confirmed it; a stair-only core has no lift shaft or service risers included."
+      },
+      "core_depth_no_elevator_m": {
+        "value": 5.0,
+        "status": "estimated",
+        "source": "Landings: Morocco Decree 2-14-499 section 3.7.1.2 (two landings of 1.25 m). Flight length: Dar.AI assumption 2026-11-10, NOT from the decree (which gives no step sizes) -- 3.6 m floor-to-floor in two flights, 0.18 m risers and 0.28 m treads -> 10 risers / 9 treads = 2.52 m per flight. Total 1.25 + 2.52 + 1.25 = 5.02, recorded as 5.0 m. Approved by the user as 'estimated' on 2026-11-10; architect to confirm.",
+        "unit": "m",
+        "notes": "CLEAR stair length for a building WITHOUT a lift (walls excluded). Used in place of core_depth_m when core.elevator_required resolves to false. The flight length depends on the floor-to-floor height (3.6 m assumed, as in Casablanca Maârif) and on step sizes the architect must confirm."
       }
     },
     "circulation": {
@@ -376,19 +374,20 @@
   "provenance": {
     "development_program_schema_version": "1.0",
     "rule_set_id": "affordable_midrise_residential",
-    "rule_set_version": "0.3",
+    "rule_set_version": "0.4",
     "rule_set_source": "affordable_midrise.json",
     "phase_a_validation": "validated_benchmark",
     "unit_mix_readiness": "estimated",
     "program_warnings": [
-      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative.",
+      "Phase B: Small plot (floor 128 m2 < 300 m2): no commercial ground floor -- ground floor is residential with the typical-floor unit mix"
     ],
     "rules_requiring_review": []
   },
   "review": {
     "requires_architect_review": true,
     "reasons": [
-      "Development Program carries 1 warning(s) (see provenance.program_warnings)."
+      "Development Program carries 2 warning(s) (see provenance.program_warnings)."
     ]
   }
 }

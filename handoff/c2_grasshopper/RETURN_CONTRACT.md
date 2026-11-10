@@ -5,8 +5,9 @@ file**. Python loads it, checks it is well-formed for that brief, and (next
 bucket) runs the floor-plan QC from the master spec §10 Layer 2 on it.
 
 - Schema and loader: `dar_ai/geometry_result.py`
-- Example: `samples/CASA-MAA-002.result.sample.json` — **a hand-made
-  illustration of the format, not Grasshopper output and not a design.** Its
+- Example: `samples/CASA-MAA-002.result.sample.json` — **an illustration
+  of the format (rebuilt from the brief by `scripts/build_handoff_pack.py`),
+  not Grasshopper output and not a design.** Its
   `_sample_notes` say which values are copied from the brief and which are
   placeholders.
 - Check a file you produced:
@@ -45,7 +46,7 @@ bucket) runs the floor-plan QC from the master spec §10 Layer 2 on it.
 | Field | Req | Unit | Meaning | QC check it serves (spec §10 Layer 2) |
 |---|---|---|---|---|
 | `level`, `level_role` | yes | – | Must exist in the brief with the same role. | Result belongs to the brief |
-| `footprint.width_m`, `depth_m`, `area_m2` | yes | m, m² | The floor plate as drawn. | Geometry stays inside the Phase A envelope |
+| `footprint.width_m`, `depth_m`, `area_m2` | yes | m, m² | The floor plate as drawn: `width_m` along the street, `depth_m` front to back. | Geometry stays inside the Phase A envelope |
 | `core.stair_count` | yes | count | Stairs drawn. | Matches `rules.core.stair_count` |
 | `core.elevator_present` | yes | bool | Whether a lift was drawn. | Matches `rules.core.elevator_required` |
 | `core.width_m`, `depth_m` | yes | m | Overall core as drawn. | Core size |
@@ -84,9 +85,9 @@ bucket) runs the floor-plan QC from the master spec §10 Layer 2 on it.
 `footprint`, `core`, each unit and each room may carry
 `"outline": [[x, y], ...]` — a closed polygon in metres, at least 3 points,
 last point not repeated. Outlines are **optional in schema 1.0**; they will
-let Python re-measure areas and overlaps independently later. The coordinate
-frame (origin, which axis is the street edge) is not defined yet — it waits
-on open question 2 in `README.md`.
+let Python re-measure areas and overlaps independently later. Use x along
+the street and y from front to back (matching the brief's
+`street_frontage_m` / `front_to_back_m`); the origin corner is not fixed yet.
 
 ## Not covered yet (known gaps)
 
@@ -94,7 +95,7 @@ on open question 2 in `README.md`.
   usable circulation/rooms", "wet areas respect adjacency/stacking"). Version
   1.0 only has `connected_to_circulation` per unit. Add fields when group 08
   and stacked floors exist.
-- **Room list per unit type** is not prescribed (open question 3 in
+- **Room list per unit type** is not prescribed (still open, see
   `README.md`), so the contract carries whatever rooms are reported.
 - **3D, section and elevation outputs** (C3/D1/D2) are out of scope.
 
