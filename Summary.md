@@ -98,6 +98,41 @@ not assumptions.
     This needs a decision on how Salé's mix should work for other plot
     sizes. Nothing has been changed yet.
 
+11. **Confirmed what the tool is for** (November 10, 2026): Dar.AI's
+    report supports Daba.Dar's own go/no-go decision on a property, before
+    paying an architect for a manual study. The financial study is built
+    by another team; "renovating" an old building means demolishing and
+    rebuilding; and a computational designer builds the Grasshopper
+    drawing engine while this repository prepares everything around it.
+
+12. **Prepared the hand-off to the Grasshopper designer**
+    (`handoff/c2_grasshopper/`): ready-made Design Briefs for the three
+    verified Casablanca plots, a one-page guide showing which part of the
+    brief each part of the drawing engine reads, and a per-floor table of
+    apartments and leftover area. The 423 m² plot (CASA-MAA-002, four
+    apartments per typical floor) was chosen as the first test.
+
+13. **Defined what the drawing engine must send back** (proposed, awaiting
+    the designer's confirmation): one file listing what was actually
+    drawn — the floor outline, the stair/lift core, the corridor width,
+    every apartment and room with its size, and any apartment that could
+    not be placed. The software already rejects a file that is incomplete,
+    misspelt or belongs to a different plot. It does not yet judge whether
+    the floor plan is good; that is the next step.
+
+14. **Questions found while preparing the hand-off, still to be answered**
+    (nothing was changed or guessed):
+    - Which side of the plot faces the street.
+    - Which rooms each apartment type must contain.
+    - What happens to floor area the apartment mix leaves unused (on the
+      smallest test plot, nearly half of each typical floor).
+    - What "R+4" means: the report uses it for a building with 4 levels
+      including the ground floor, while the lift and stair rules treat
+      R+4 as 5 levels. This decides whether a building needs a lift.
+    - The ground floor is labelled as including shops, but no shop area
+      is defined.
+    - On large plots the allowed floor area is fixed but its shape is not.
+
 ## How we got there
 
 The approach throughout: **never trust a formula until it's checked
@@ -130,6 +165,11 @@ investigate, not something to quietly force into agreement.
 | `data/arch_rules/affordable_midrise.json` | The design rule library for affordable mid-rise housing — all 28 values filled, each with its source (lift only for R+4 and above). |
 | `tests/test_design_brief.py` | Automated checks that the Design Brief always matches the Development Program. |
 | `output/*.json` | Generated reports — the actual output you'd show someone, not source code. |
+| `handoff/c2_grasshopper/` | Everything the Grasshopper designer needs: sample briefs, the field guide, the per-floor summary, and the description and example of the file to send back. |
+| `scripts/build_handoff_pack.py` | Rebuilds the hand-off folder's briefs and summary table. |
+| `dar_ai/geometry_result.py` | Defines the file the drawing engine sends back and rejects malformed ones. |
+| `scripts/check_geometry_result.py` | One command for the designer to check a file they produced. |
+| `tests/test_geometry_result.py` | Automated checks that good return files load and malformed ones are rejected. |
 
 ## What's next
 
@@ -143,7 +183,11 @@ Phase C1 (the Design Brief) is built. Next, in order:
    that reads a Design Brief and draws one typical apartment floor.
    This can't be done in this code repository — it needs Rhino and
    Grasshopper's visual editor. Rhino.Compute (running it on a server)
-   comes later, once the definition works.
-3. Then: ground/top floor variants, the 3D building, drawings (section,
+   comes later, once the definition works. The hand-off folder for the
+   designer is ready; they need to confirm the proposed return file.
+3. **Floor-plan checks**: software that reads what the drawing engine
+   sends back and flags a plan that drops apartments, has a corridor
+   that is too narrow, or breaks another design rule.
+4. Then: ground/top floor variants, the 3D building, drawings (section,
    elevation, isometric), design QC, the web application, and finally the
    AI explanation layer — see `MVP/Architectural_Proposal_MVP_Updated.md` §12.
