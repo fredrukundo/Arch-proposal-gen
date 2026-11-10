@@ -156,9 +156,11 @@ level's mix that still fits is added, repeatedly, and units are enlarged
 up to the top of their size range; only if area would still be left, one
 more unit is fitted by shrinking units toward their minimum (with at most
 one swap of the largest unit for the next smaller type). Floors under 300 m² get a residential
-ground floor with the typical-floor mix (no commercial); larger plots keep
-the commercial-ground mix with a warning that no commercial area is
-reserved yet. Underground parking is sized from the unit-mix table's
+ground floor with the typical-floor mix (no commercial). At 300 m² or
+more, where the city's table marks the ground floor commercial, the whole
+ground floor is commercial with no flats and is reported as
+`commercial_area_m2` (gross: the full floor, including the stair core and
+entrance for the flats above). Underground parking is sized from the unit-mix table's
 parking convention when present, and simply omitted (never invented)
 when it's marked `missing`.
 
