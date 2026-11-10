@@ -1,0 +1,143 @@
+{
+  "project": "Dar.AI — Feasibility Engine",
+  "generated_at": "2026-11-10T16:27:42.103771+00:00",
+  "plot": {
+    "plot_id": "CASA-MAA-003",
+    "city": "Casablanca",
+    "neighbourhood": "Maârif (core)",
+    "zone_code": "Maârif-core-mixed",
+    "area_sqm": 1200.0,
+    "width_m": 30.0,
+    "depth_m": 40.0,
+    "coordinates": {
+      "lat": 33.5333,
+      "lng": -7.5833
+    },
+    "current_floors": 3,
+    "current_gfa_sqm": 900.0
+  },
+  "zoning_used": {
+    "cos_calc": 3.0,
+    "ces_calc": 0.8,
+    "max_height_m": 36.0,
+    "zone_max_levels": 10,
+    "setbacks_m": {
+      "front": 0.0,
+      "rear": 4.0,
+      "side": 0.0
+    }
+  },
+  "what_you_can_build": {
+    "governing_footprint_sqm": 960.0,
+    "footprint_governed_by": "ces",
+    "ces_footprint_sqm": 960.0,
+    "setback_footprint_sqm": 1040.0,
+    "max_gfa_sqm": 3600.0,
+    "max_floors": 3,
+    "max_floors_label": "R+3",
+    "realized_height_m": 10.8,
+    "zone_height_cap_m": 36.0,
+    "binding_constraint": "gfa",
+    "explanation": "COS 3.0 limits total floor area to 3600m². With a 960m² footprint (ces-bound), only R+3 is achievable. The zone technically allows up to R+10, but the floor-area limit is reached first."
+  },
+  "current_state": {
+    "current_floors": 3,
+    "current_gfa_sqm": 900.0,
+    "current_utilization_pct": 25.0
+  },
+  "confidence": "high",
+  "massing_program": {
+    "unit_mix_convention_used": {
+      "city": "Casablanca",
+      "project_intention": "residential_affordable"
+    },
+    "levels": [
+      {
+        "level": -1,
+        "use": "parking",
+        "gfa_sqm": 617.65,
+        "units": null,
+        "level_role": "underground",
+        "net_sellable_area_sqm": null,
+        "unallocated_area_sqm": null
+      },
+      {
+        "level": 0,
+        "use": "commercial_plus_residential",
+        "gfa_sqm": 752.0,
+        "units": [
+          {
+            "typology": "apartment_1BR",
+            "count": 5,
+            "avg_area_sqm": 58
+          },
+          {
+            "typology": "studio",
+            "count": 11,
+            "avg_area_sqm": 42
+          }
+        ],
+        "level_role": "ground_floor",
+        "net_sellable_area_sqm": 773.76,
+        "unallocated_area_sqm": 21.76
+      },
+      {
+        "level": 1,
+        "use": "residential",
+        "gfa_sqm": 758.0,
+        "units": [
+          {
+            "typology": "apartment_1BR",
+            "count": 5,
+            "avg_area_sqm": 58
+          },
+          {
+            "typology": "apartment_2BR",
+            "count": 4,
+            "avg_area_sqm": 75
+          },
+          {
+            "typology": "studio",
+            "count": 4,
+            "avg_area_sqm": 42
+          }
+        ],
+        "level_role": "typical_floor",
+        "net_sellable_area_sqm": 780.48,
+        "unallocated_area_sqm": 22.48
+      },
+      {
+        "level": 2,
+        "use": "residential",
+        "gfa_sqm": 758.0,
+        "units": [
+          {
+            "typology": "apartment_1BR",
+            "count": 5,
+            "avg_area_sqm": 58
+          },
+          {
+            "typology": "apartment_2BR",
+            "count": 4,
+            "avg_area_sqm": 75
+          },
+          {
+            "typology": "studio",
+            "count": 4,
+            "avg_area_sqm": 42
+          }
+        ],
+        "level_role": "top_floor",
+        "net_sellable_area_sqm": 780.48,
+        "unallocated_area_sqm": 22.48
+      }
+    ],
+    "total_units": 42,
+    "total_gfa_sqm": 2885.65,
+    "typology_mix_source": "city_unit_mix_conventions",
+    "penthouse_strategy": "none",
+    "overall_readiness": "estimated",
+    "limitations": [],
+    "explanation": "42 units across 4 levels (2885.65m² total GFA). Some inputs behind this unit mix are 'estimated' rather than fully validated market data — treat unit counts as indicative."
+  }
+}
