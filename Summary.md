@@ -170,6 +170,17 @@ not assumptions.
     commercial floor the building entrance and stairs take; and the zone's "R+10" height cap may need
     re-reading as 11 levels.
 
+16. **Built the floor-plan checks** (November 10, 2026). When the drawing
+    engine sends back a floor plan, the software now checks it against
+    the design brief: the right number and type of apartments, the plan
+    inside the allowed footprint, enough stairs, corridor width, walking
+    distance to the stair, room sizes, windows, no overlaps. Breaking a
+    regulation or a Daba.Dar rule is a failure; breaking a working
+    assumption is a warning. Both send the plan to an architect. Every
+    report also lists what it could not check (doors, plumbing stacking,
+    whether each apartment has the right rooms). No real drawing exists
+    yet, so the checks have only been tried on made-up test files.
+
 ## How we got there
 
 The approach throughout: **never trust a formula until it's checked
@@ -207,6 +218,9 @@ investigate, not something to quietly force into agreement.
 | `dar_ai/geometry_result.py` | Defines the file the drawing engine sends back and rejects malformed ones. |
 | `scripts/check_geometry_result.py` | One command for the designer to check a file they produced. |
 | `tests/test_geometry_result.py` | Automated checks that good return files load and malformed ones are rejected. |
+| `dar_ai/floorplan_qc.py` | Checks a returned floor plan against the design brief and lists failures and warnings. |
+| `scripts/run_floorplan_qc.py` | One command to run those checks on a returned file and save the report. |
+| `tests/test_floorplan_qc.py` | Automated checks that each kind of broken floor plan is caught with the right severity. |
 
 ## What's next
 
