@@ -154,9 +154,18 @@ CASA-MAA-001 — all BUILT the same day, "Bucket 2.5"):**
   absorbs the area (so floors are not repacked with minimum-size units).
   See `_fill_and_enlarge` / `_squeeze_one_more_unit` in `dar_ai/massing.py`.
 - **Small plots (floor < 300 m²)**: no commercial ground floor; it is
-  residential with the typical-floor mix. Larger plots keep the
-  commercial-ground mix plus a warning that no commercial area is reserved
-  (its size is still undefined).
+  residential with the typical-floor mix.
+- **Larger plots (floor ≥ 300 m²)**, where the city's table marks the
+  ground floor commercial: the WHOLE ground floor is commercial, no flats
+  (user decision 2026-11-10). It is listed as its own figure
+  (`LevelProgram.commercial_area_m2` → `ProgramLevel` / `BriefLevel`
+  `.commercial_gross_area_m2`; program schema 1.1, brief schema 1.2) so the
+  financial team can price it. The figure is the full floor area, GROSS —
+  it includes the stair core and entrance for the flats above; no deduction
+  is invented. The table's ground-floor unit mix is unused in that case.
+  Parking is still sized from flats only (no commercial parking rule
+  exists). A one-level building on such a plot has no residential program
+  (`MassingInfeasibleError`).
 - **Orientation**: Phase A's `width_m` is the front-to-back dimension and
   `depth_m` runs along the street. Brief schema 1.1 restates them as
   `street_frontage_m` / `front_to_back_m` (+ buildable versions); no number
@@ -173,7 +182,8 @@ CASA-MAA-001 — all BUILT the same day, "Bucket 2.5"):**
 
 Results after these changes: CASA-MAA-001 8 units (two 41.62 m² studios per
 floor — the last-resort shrink swaps the single 1BR for two studios),
-CASA-MAA-002 13 units, CASA-MAA-003 38 units. Side effect on Salé plots
+CASA-MAA-002 8 units (commercial ground + 2 floors × 4), CASA-MAA-003 24
+units (commercial ground + 2 floors × 12). Side effect on Salé plots
 other than the Dar Sala fixture (fixed unit sizes, so the swap applies
 without shrinking): e.g. SALE-TAB-001 goes from 1 apartment_A + 1 studio to
 3 studios per floor (6 -> 9 units), SALE-BAB-002 from 1 studio to
@@ -202,8 +212,9 @@ never treat it as evidence about a design.
 `handoff/c2_grasshopper/README.md`):**
 
 1. The room list per unit typology (the brief has room minimums only).
-2. Commercial area on plots with floor ≥ 300 m² (labelled
-   `commercial_plus_residential`, none reserved; matters for C3).
+2. (Settled 2026-11-10) Commercial area on larger plots: whole ground floor.
+   Still undefined: how much of that floor the residential entrance/core
+   takes, and any parking rule for the commercial space.
 3. (Settled 2026-11-10) All-studio floors produced by the last-resort swap on
    small floors (CASA-MAA-001, SALE-TAB-001) are ACCEPTABLE to the user. Do
    not add limits or further mix rules without asking.
