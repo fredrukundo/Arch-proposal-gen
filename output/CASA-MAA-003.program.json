@@ -65,7 +65,7 @@
       "level": -1,
       "level_role": "underground",
       "use": "parking",
-      "gross_floor_area_m2": 617.65,
+      "gross_floor_area_m2": 558.82,
       "net_sellable_area_m2": null,
       "allocated_unit_area_m2": null,
       "unallocated_net_area_m2": null,
@@ -76,19 +76,19 @@
       "level_role": "ground_floor",
       "use": "commercial_plus_residential",
       "gross_floor_area_m2": 960.0,
-      "net_sellable_area_m2": 773.76,
-      "allocated_unit_area_m2": 752.0,
-      "unallocated_net_area_m2": 21.76,
+      "net_sellable_area_m2": 665.43,
+      "allocated_unit_area_m2": 665.34,
+      "unallocated_net_area_m2": 0.09,
       "units": [
         {
           "typology": "apartment_1BR",
-          "count": 5,
-          "avg_area_m2": 58
+          "count": 4,
+          "avg_area_m2": 59.06
         },
         {
           "typology": "studio",
-          "count": 11,
-          "avg_area_m2": 42
+          "count": 10,
+          "avg_area_m2": 42.91
         }
       ]
     },
@@ -97,24 +97,24 @@
       "level_role": "typical_floor",
       "use": "residential",
       "gross_floor_area_m2": 960.0,
-      "net_sellable_area_m2": 780.48,
-      "allocated_unit_area_m2": 758.0,
-      "unallocated_net_area_m2": 22.48,
+      "net_sellable_area_m2": 671.21,
+      "allocated_unit_area_m2": 671.13,
+      "unallocated_net_area_m2": 0.08,
       "units": [
         {
           "typology": "apartment_1BR",
-          "count": 5,
-          "avg_area_m2": 58
+          "count": 4,
+          "avg_area_m2": 58.33
         },
         {
           "typology": "apartment_2BR",
-          "count": 4,
-          "avg_area_m2": 75
+          "count": 3,
+          "avg_area_m2": 75.47
         },
         {
           "typology": "studio",
-          "count": 4,
-          "avg_area_m2": 42
+          "count": 5,
+          "avg_area_m2": 42.28
         }
       ]
     },
@@ -123,24 +123,24 @@
       "level_role": "top_floor",
       "use": "residential",
       "gross_floor_area_m2": 960.0,
-      "net_sellable_area_m2": 780.48,
-      "allocated_unit_area_m2": 758.0,
-      "unallocated_net_area_m2": 22.48,
+      "net_sellable_area_m2": 671.21,
+      "allocated_unit_area_m2": 671.13,
+      "unallocated_net_area_m2": 0.08,
       "units": [
         {
           "typology": "apartment_1BR",
-          "count": 5,
-          "avg_area_m2": 58
+          "count": 4,
+          "avg_area_m2": 58.33
         },
         {
           "typology": "apartment_2BR",
-          "count": 4,
-          "avg_area_m2": 75
+          "count": 3,
+          "avg_area_m2": 75.47
         },
         {
           "typology": "studio",
-          "count": 4,
-          "avg_area_m2": 42
+          "count": 5,
+          "avg_area_m2": 42.28
         }
       ]
     }
@@ -183,11 +183,11 @@
       "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data"
     }
   ],
-  "total_units": 42,
+  "total_units": 38,
   "units_by_typology": {
-    "apartment_1BR": 15,
-    "studio": 19,
-    "apartment_2BR": 8
+    "apartment_1BR": 12,
+    "studio": 20,
+    "apartment_2BR": 6
   },
   "provenance": {
     "zoning_source": "data\\zones\\morocco\\casablanca.csv",
@@ -198,7 +198,8 @@
     "envelope_confidence": "high",
     "phase_a_validation": "validated_benchmark",
     "warnings": [
-      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative.",
+      "Phase B: Ground floor is labelled 'commercial_plus_residential' but NO commercial area is reserved -- its size is not defined yet, so the whole net area is allocated to residential units"
     ]
   }
 }

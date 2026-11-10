@@ -1,6 +1,6 @@
 {
   "project": "Dar.AI — Feasibility Engine",
-  "generated_at": "2026-11-10T16:27:41.704489+00:00",
+  "generated_at": "2026-11-10T18:17:51.019484+00:00",
   "plot": {
     "plot_id": "CASA-MAA-001",
     "city": "Casablanca",
@@ -34,11 +34,12 @@
     "setback_footprint_sqm": 128.0,
     "max_gfa_sqm": 564.0,
     "max_floors": 4,
-    "max_floors_label": "R+4",
+    "max_floors_label": "R+3",
+    "max_floors_note": "max_floors counts above-ground levels INCLUDING the ground floor; R+N = N+1 levels.",
     "realized_height_m": 14.4,
     "zone_height_cap_m": 36.0,
     "binding_constraint": "gfa",
-    "explanation": "COS 3.0 limits total floor area to 564m². With a 128m² footprint (setback-bound), only R+4 is achievable. The zone technically allows up to R+10, but the floor-area limit is reached first."
+    "explanation": "COS 3.0 limits total floor area to 564m². With a 128m² footprint (setback-bound), only 4 levels incl. ground (R+3) are achievable. The zone's height/floor-count cap as digitized (10 levels) is higher, but the floor-area limit is reached first."
   },
   "current_state": {
     "current_floors": 2,
@@ -55,7 +56,7 @@
       {
         "level": -1,
         "use": "parking",
-        "gfa_sqm": 88.24,
+        "gfa_sqm": 117.65,
         "units": null,
         "level_role": "underground",
         "net_sellable_area_sqm": null,
@@ -63,76 +64,73 @@
       },
       {
         "level": 0,
-        "use": "commercial_plus_residential",
-        "gfa_sqm": 100.0,
+        "use": "residential",
+        "gfa_sqm": 83.24,
         "units": [
           {
-            "typology": "apartment_1BR",
-            "count": 1,
-            "avg_area_sqm": 58
-          },
-          {
             "typology": "studio",
-            "count": 1,
-            "avg_area_sqm": 42
+            "count": 2,
+            "avg_area_sqm": 41.62
           }
         ],
         "level_role": "ground_floor",
-        "net_sellable_area_sqm": 103.17,
-        "unallocated_area_sqm": 3.17
+        "net_sellable_area_sqm": 83.25,
+        "unallocated_area_sqm": 0.01
       },
       {
         "level": 1,
         "use": "residential",
-        "gfa_sqm": 58.0,
+        "gfa_sqm": 83.24,
         "units": [
           {
-            "typology": "apartment_1BR",
-            "count": 1,
-            "avg_area_sqm": 58
+            "typology": "studio",
+            "count": 2,
+            "avg_area_sqm": 41.62
           }
         ],
         "level_role": "typical_floor",
-        "net_sellable_area_sqm": 104.06,
-        "unallocated_area_sqm": 46.06
+        "net_sellable_area_sqm": 83.25,
+        "unallocated_area_sqm": 0.01
       },
       {
         "level": 2,
         "use": "residential",
-        "gfa_sqm": 58.0,
+        "gfa_sqm": 83.24,
         "units": [
           {
-            "typology": "apartment_1BR",
-            "count": 1,
-            "avg_area_sqm": 58
+            "typology": "studio",
+            "count": 2,
+            "avg_area_sqm": 41.62
           }
         ],
         "level_role": "typical_floor",
-        "net_sellable_area_sqm": 104.06,
-        "unallocated_area_sqm": 46.06
+        "net_sellable_area_sqm": 83.25,
+        "unallocated_area_sqm": 0.01
       },
       {
         "level": 3,
         "use": "residential",
-        "gfa_sqm": 58.0,
+        "gfa_sqm": 83.24,
         "units": [
           {
-            "typology": "apartment_1BR",
-            "count": 1,
-            "avg_area_sqm": 58
+            "typology": "studio",
+            "count": 2,
+            "avg_area_sqm": 41.62
           }
         ],
         "level_role": "top_floor",
-        "net_sellable_area_sqm": 104.06,
-        "unallocated_area_sqm": 46.06
+        "net_sellable_area_sqm": 83.25,
+        "unallocated_area_sqm": 0.01
       }
     ],
-    "total_units": 5,
-    "total_gfa_sqm": 362.24,
+    "total_units": 8,
+    "total_gfa_sqm": 450.61,
     "typology_mix_source": "city_unit_mix_conventions",
     "penthouse_strategy": "none",
     "overall_readiness": "estimated",
-    "limitations": [],
-    "explanation": "5 units across 5 levels (362.24m² total GFA). Some inputs behind this unit mix are 'estimated' rather than fully validated market data — treat unit counts as indicative."
+    "limitations": [
+      "Small plot (floor 128 m2 < 300 m2): no commercial ground floor -- ground floor is residential with the typical-floor unit mix"
+    ],
+    "explanation": "8 units across 5 levels (450.61m² total GFA). Some inputs behind this unit mix are 'estimated' rather than fully validated market data — treat unit counts as indicative. Small plot (floor 128 m2 < 300 m2): no commercial ground floor -- ground floor is residential with the typical-floor unit mix"
   }
 }

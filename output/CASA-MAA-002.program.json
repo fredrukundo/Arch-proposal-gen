@@ -76,19 +76,19 @@
       "level_role": "ground_floor",
       "use": "commercial_plus_residential",
       "gross_floor_area_m2": 336.0,
-      "net_sellable_area_m2": 270.82,
-      "allocated_unit_area_m2": 242.0,
-      "unallocated_net_area_m2": 28.82,
+      "net_sellable_area_m2": 227.49,
+      "allocated_unit_area_m2": 227.45,
+      "unallocated_net_area_m2": 0.04,
       "units": [
         {
           "typology": "apartment_1BR",
-          "count": 2,
-          "avg_area_m2": 58
+          "count": 1,
+          "avg_area_m2": 58.33
         },
         {
           "typology": "studio",
-          "count": 3,
-          "avg_area_m2": 42
+          "count": 4,
+          "avg_area_m2": 42.28
         }
       ]
     },
@@ -97,24 +97,24 @@
       "level_role": "typical_floor",
       "use": "residential",
       "gross_floor_area_m2": 336.0,
-      "net_sellable_area_m2": 273.17,
-      "allocated_unit_area_m2": 233.0,
-      "unallocated_net_area_m2": 40.17,
+      "net_sellable_area_m2": 229.46,
+      "allocated_unit_area_m2": 229.43,
+      "unallocated_net_area_m2": 0.03,
       "units": [
         {
           "typology": "apartment_1BR",
-          "count": 2,
-          "avg_area_m2": 58
+          "count": 1,
+          "avg_area_m2": 61
         },
         {
           "typology": "apartment_2BR",
           "count": 1,
-          "avg_area_m2": 75
+          "avg_area_m2": 79.29
         },
         {
           "typology": "studio",
-          "count": 1,
-          "avg_area_m2": 42
+          "count": 2,
+          "avg_area_m2": 44.57
         }
       ]
     },
@@ -123,24 +123,24 @@
       "level_role": "top_floor",
       "use": "residential",
       "gross_floor_area_m2": 336.0,
-      "net_sellable_area_m2": 273.17,
-      "allocated_unit_area_m2": 233.0,
-      "unallocated_net_area_m2": 40.17,
+      "net_sellable_area_m2": 229.46,
+      "allocated_unit_area_m2": 229.43,
+      "unallocated_net_area_m2": 0.03,
       "units": [
         {
           "typology": "apartment_1BR",
-          "count": 2,
-          "avg_area_m2": 58
+          "count": 1,
+          "avg_area_m2": 61
         },
         {
           "typology": "apartment_2BR",
           "count": 1,
-          "avg_area_m2": 75
+          "avg_area_m2": 79.29
         },
         {
           "typology": "studio",
-          "count": 1,
-          "avg_area_m2": 42
+          "count": 2,
+          "avg_area_m2": 44.57
         }
       ]
     }
@@ -185,8 +185,8 @@
   ],
   "total_units": 13,
   "units_by_typology": {
-    "apartment_1BR": 6,
-    "studio": 5,
+    "apartment_1BR": 3,
+    "studio": 8,
     "apartment_2BR": 2
   },
   "provenance": {
@@ -198,7 +198,8 @@
     "envelope_confidence": "high",
     "phase_a_validation": "validated_benchmark",
     "warnings": [
-      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative.",
+      "Phase B: Ground floor is labelled 'commercial_plus_residential' but NO commercial area is reserved -- its size is not defined yet, so the whole net area is allocated to residential units"
     ]
   }
 }
