@@ -42,7 +42,7 @@ working assumption).
 
 | GH group | Brief fields it reads |
 |---|---|
-| 01 INPUTS | Whole file. Check `schema_version == "1.1"`. |
+| 01 INPUTS | Whole file. Check `schema_version == "1.2"`. |
 | 02 ENVELOPE | `site.street_frontage_m`, `site.front_to_back_m`, `site.front_setback_m`, `site.rear_setback_m`, `site.side_setback_m`, `site.buildable_street_frontage_m`, `site.buildable_front_to_back_m`, `site.footprint_area_m2`, `site.footprint_source` (ignore the older `width_m`/`depth_m` names — see "Orientation" below) |
 | 03 CORE | `rules.core.stair_count`, `stair_type`, `elevator_required`, `core_width_m`, `core_depth_m` (already the right size for this building — stair-only when there is no lift; ignore `core_*_no_elevator_m`) |
 | 04 CIRCULATION | `rules.circulation.corridor_typology`, `corridor_min_clear_width_m`, `max_travel_distance_m`; `rules.entrances.primary_entrance_side`, `unit_access` |
@@ -50,7 +50,7 @@ working assumption).
 | 06 UNIT PLACEMENT | `rules.unit_placement.frontage_preference`, `permissible_rotations_deg`, `unit_min_depth_m`, `unit_max_depth_m` |
 | 07 ROOMS | `rules.room_rules.*` (bedroom/living/kitchen/bathroom minimums); `rules.wet_areas.*` |
 | 08 OPENINGS | `rules.daylight_openings.rooms_requiring_facade_opening`, `min_window_to_floor_area_ratio`; `rules.walls.*` |
-| 09 FLOORS | `levels[].level`, `level_role`, `repeats_typical_floor`; `building.typical_levels`, `typical_floor_repeat_count`, `top_floor_condition`, `floor_to_floor_m`, `above_ground_levels`, `has_underground` |
+| 09 FLOORS | `levels[].level`, `level_role`, `use`, `commercial_gross_area_m2`, `repeats_typical_floor`; `building.typical_levels`, `typical_floor_repeat_count`, `top_floor_condition`, `floor_to_floor_m`, `above_ground_levels`, `has_underground` |
 | 10 MODEL + DRAWINGS | (C3/D1/D2 — not part of the first milestone) |
 | 11 QC | `total_units`, `levels[].units[]` (generated counts must equal these) |
 | 12 EXPORT | Carry `brief_id`, `provenance.*` and `review.*` through to whatever is exported, so warnings stay visible. |
@@ -85,8 +85,11 @@ For the first milestone, build the level whose `level_role` is
   1.25 m landings (Decree 2-14-499 §3.7.1.2); the flight length is an
   assumption the architect still has to confirm (`status: estimated`).
 - **Ground floor.** Floors under 300 m² (plot 001) have a residential ground
-  floor with the same mix as a typical floor. Larger plots are still labelled
-  `commercial_plus_residential` but no commercial area is defined yet.
+  floor with the same mix as a typical floor. On larger plots (002, 003) the
+  whole ground floor is commercial: `use = "commercial"`, no units, and
+  `commercial_gross_area_m2` = the full floor. That figure is gross — the
+  stair core and the entrance to the flats above must still be placed
+  inside it.
 - **Levels and "R+N".** `above_ground_levels` counts levels including the
   ground floor; R+N means N+1 levels (plot 002: 3 levels = R+2).
 - **Height-dependent rules are already resolved.** `stair_count` and
@@ -101,8 +104,8 @@ guessing; each needs an answer from the Daba.Dar team or the architect.
 
 **Decided on 2026-11-10 (now reflected in the briefs):**
 
-- First test plot: **CASA-MAA-002** (24 × 14 m building, four units per
-  typical floor). Plots 001 and 003 follow once 002 works.
+- First test plot: **CASA-MAA-002** (24 × 14 m building, commercial ground
+  floor, four units on each of the two floors above). Plots 001 and 003 follow once 002 works.
 - Street edge: stated explicitly in the brief (see "Orientation" above).
 - "R+N": R+N = N+1 levels; report labels corrected.
 - Unallocated area: Phase B now adds units that fit and enlarges units
@@ -116,9 +119,9 @@ guessing; each needs an answer from the Daba.Dar team or the architect.
 1. **Rooms per unit type.** The brief gives minimum room sizes but not the
    room list for each typology (e.g. what a `studio`, `apartment_1BR`,
    `apartment_2BR` must contain). Group 07 needs this.
-2. **Commercial area on larger plots.** Level 0 of plots 002 and 003 is
-   labelled `commercial_plus_residential` but lists only residential units.
-   Not needed for the typical floor, but needed for C3.
+2. **Inside the commercial ground floor.** How much of it the residential
+   entrance and stair take is not defined. Not needed for the typical
+   floor, but needed for C3.
 3. **Plot 001 is all studios.** Two studios of 41.62 m² per floor (slightly
    under the 42 m² standard, within the 35–48 m² range), because two
    standard-size units do not fit its 83 m² net area. Daba.Dar accepted

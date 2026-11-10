@@ -31,15 +31,15 @@ Net m2 = gross x efficiency ratio x (1 - circulation allowance) (Phase B). Units
 - Footprint: 336 m2, governed by `setback`
 - Above-ground levels (incl. ground): 3, floor-to-floor 3.6 m, underground: True
 - Core rules resolved for this height: stairs = 1, elevator required = False, core 2.5 x 5 m (estimated)
-- Total units: 13 (3 x apartment_1BR, 8 x studio, 2 x apartment_2BR)
+- Total units: 8 (2 x apartment_1BR, 2 x apartment_2BR, 4 x studio)
 - Phase A validation: `validated_benchmark`; unit-mix readiness: `estimated`
 - Architect-review reasons:
-  - Development Program carries 2 warning(s) (see provenance.program_warnings).
+  - Development Program carries 1 warning(s) (see provenance.program_warnings).
 
 | Level | Role | Gross m2 | Net m2 | Units | Allocated m2 | Unallocated m2 | Unallocated % of net |
 |---|---|---|---|---|---|---|---|
-| -1 | underground | 205.88 | - | - | - | - | - |
-| 0 | ground_floor | 336 | 227.49 | 1 x apartment_1BR (58.33 m2), 4 x studio (42.28 m2) | 227.45 | 0.04 | 0% |
+| -1 | underground | 117.65 | - | - | - | - | - |
+| 0 | ground_floor | 336 | - | none: fully commercial, 336 m2 gross (incl. stair core and entrance) | - | - | - |
 | 1 | typical_floor | 336 | 229.46 | 1 x apartment_1BR (61 m2), 1 x apartment_2BR (79.29 m2), 2 x studio (44.57 m2) | 229.43 | 0.03 | 0% |
 | 2 | top_floor | 336 | 229.46 | 1 x apartment_1BR (61 m2), 1 x apartment_2BR (79.29 m2), 2 x studio (44.57 m2) | 229.43 | 0.03 | 0% |
 
@@ -50,15 +50,15 @@ Net m2 = gross x efficiency ratio x (1 - circulation allowance) (Phase B). Units
 - Footprint: 960 m2, governed by `ces`
 - Above-ground levels (incl. ground): 3, floor-to-floor 3.6 m, underground: True
 - Core rules resolved for this height: stairs = 1, elevator required = False, core 2.5 x 5 m (estimated)
-- Total units: 38 (12 x apartment_1BR, 20 x studio, 6 x apartment_2BR)
+- Total units: 24 (8 x apartment_1BR, 6 x apartment_2BR, 10 x studio)
 - Phase A validation: `validated_benchmark`; unit-mix readiness: `estimated`
 - Architect-review reasons:
   - Footprint is CES-governed: 960 m² inside a 26 x 40 m setback rectangle (1040 m²). Phase A fixes the area, not the shape -- the footprint outline must be chosen by the designer.
-  - Development Program carries 2 warning(s) (see provenance.program_warnings).
+  - Development Program carries 1 warning(s) (see provenance.program_warnings).
 
 | Level | Role | Gross m2 | Net m2 | Units | Allocated m2 | Unallocated m2 | Unallocated % of net |
 |---|---|---|---|---|---|---|---|
-| -1 | underground | 558.82 | - | - | - | - | - |
-| 0 | ground_floor | 960 | 665.43 | 4 x apartment_1BR (59.06 m2), 10 x studio (42.91 m2) | 665.34 | 0.09 | 0% |
+| -1 | underground | 352.94 | - | - | - | - | - |
+| 0 | ground_floor | 960 | - | none: fully commercial, 960 m2 gross (incl. stair core and entrance) | - | - | - |
 | 1 | typical_floor | 960 | 671.21 | 4 x apartment_1BR (58.33 m2), 3 x apartment_2BR (75.47 m2), 5 x studio (42.28 m2) | 671.13 | 0.08 | 0% |
 | 2 | top_floor | 960 | 671.21 | 4 x apartment_1BR (58.33 m2), 3 x apartment_2BR (75.47 m2), 5 x studio (42.28 m2) | 671.13 | 0.08 | 0% |

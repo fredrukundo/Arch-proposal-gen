@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "brief_id": "CASA-MAA-003",
   "site": {
     "plot_id": "CASA-MAA-003",
@@ -34,38 +34,19 @@
       "level": -1,
       "level_role": "underground",
       "use": "parking",
-      "gross_floor_area_m2": 558.82,
+      "gross_floor_area_m2": 352.94,
       "repeats_typical_floor": false,
-      "units": []
+      "units": [],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 0,
       "level_role": "ground_floor",
-      "use": "commercial_plus_residential",
+      "use": "commercial",
       "gross_floor_area_m2": 960.0,
       "repeats_typical_floor": false,
-      "units": [
-        {
-          "typology_id": "apartment_1BR",
-          "count": 4,
-          "target_net_area_m2": 59.06,
-          "net_area_range_m2": {
-            "min": 50,
-            "typical": 58,
-            "max": 65
-          }
-        },
-        {
-          "typology_id": "studio",
-          "count": 10,
-          "target_net_area_m2": 42.91,
-          "net_area_range_m2": {
-            "min": 35,
-            "typical": 42,
-            "max": 48
-          }
-        }
-      ]
+      "units": [],
+      "commercial_gross_area_m2": 960.0
     },
     {
       "level": 1,
@@ -104,7 +85,8 @@
             "max": 48
           }
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 2,
@@ -143,7 +125,8 @@
             "max": 48
           }
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     }
   ],
   "unit_modules": [
@@ -178,7 +161,7 @@
       "readiness": "estimated"
     }
   ],
-  "total_units": 38,
+  "total_units": 24,
   "rules": {
     "core": {
       "stair_count": {
@@ -422,15 +405,14 @@
     }
   },
   "provenance": {
-    "development_program_schema_version": "1.0",
+    "development_program_schema_version": "1.1",
     "rule_set_id": "affordable_midrise_residential",
     "rule_set_version": "0.4",
     "rule_set_source": "affordable_midrise.json",
     "phase_a_validation": "validated_benchmark",
     "unit_mix_readiness": "estimated",
     "program_warnings": [
-      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative.",
-      "Phase B: Ground floor is labelled 'commercial_plus_residential' but NO commercial area is reserved -- its size is not defined yet, so the whole net area is allocated to residential units"
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
     ],
     "rules_requiring_review": []
   },
@@ -438,7 +420,7 @@
     "requires_architect_review": true,
     "reasons": [
       "Footprint is CES-governed: 960 m² inside a 26 x 40 m setback rectangle (1040 m²). Phase A fixes the area, not the shape -- the footprint outline must be chosen by the designer.",
-      "Development Program carries 2 warning(s) (see provenance.program_warnings)."
+      "Development Program carries 1 warning(s) (see provenance.program_warnings)."
     ]
   }
 }
