@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "plot": {
     "plot_id": "CASA-MAA-001",
     "city": "Casablanca",
@@ -70,7 +70,8 @@
       "net_sellable_area_m2": null,
       "allocated_unit_area_m2": null,
       "unallocated_net_area_m2": null,
-      "units": []
+      "units": [],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 0,
@@ -86,7 +87,8 @@
           "count": 2,
           "avg_area_m2": 41.62
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 1,
@@ -102,7 +104,8 @@
           "count": 2,
           "avg_area_m2": 41.62
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 2,
@@ -118,7 +121,8 @@
           "count": 2,
           "avg_area_m2": 41.62
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 3,
@@ -134,7 +138,8 @@
           "count": 2,
           "avg_area_m2": 41.62
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     }
   ],
   "typologies": [

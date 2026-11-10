@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "brief_id": "CASA-MAA-001",
   "site": {
     "plot_id": "CASA-MAA-001",
@@ -37,7 +37,8 @@
       "use": "parking",
       "gross_floor_area_m2": 117.65,
       "repeats_typical_floor": false,
-      "units": []
+      "units": [],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 0,
@@ -56,7 +57,8 @@
             "max": 48
           }
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 1,
@@ -75,7 +77,8 @@
             "max": 48
           }
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 2,
@@ -94,7 +97,8 @@
             "max": 48
           }
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 3,
@@ -113,7 +117,8 @@
             "max": 48
           }
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     }
   ],
   "unit_modules": [
@@ -372,7 +377,7 @@
     }
   },
   "provenance": {
-    "development_program_schema_version": "1.0",
+    "development_program_schema_version": "1.1",
     "rule_set_id": "affordable_midrise_residential",
     "rule_set_version": "0.4",
     "rule_set_source": "affordable_midrise.json",

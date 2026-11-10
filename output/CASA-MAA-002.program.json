@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "plot": {
     "plot_id": "CASA-MAA-002",
     "city": "Casablanca",
@@ -65,32 +65,23 @@
       "level": -1,
       "level_role": "underground",
       "use": "parking",
-      "gross_floor_area_m2": 205.88,
+      "gross_floor_area_m2": 117.65,
       "net_sellable_area_m2": null,
       "allocated_unit_area_m2": null,
       "unallocated_net_area_m2": null,
-      "units": []
+      "units": [],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 0,
       "level_role": "ground_floor",
-      "use": "commercial_plus_residential",
+      "use": "commercial",
       "gross_floor_area_m2": 336.0,
-      "net_sellable_area_m2": 227.49,
-      "allocated_unit_area_m2": 227.45,
-      "unallocated_net_area_m2": 0.04,
-      "units": [
-        {
-          "typology": "apartment_1BR",
-          "count": 1,
-          "avg_area_m2": 58.33
-        },
-        {
-          "typology": "studio",
-          "count": 4,
-          "avg_area_m2": 42.28
-        }
-      ]
+      "net_sellable_area_m2": null,
+      "allocated_unit_area_m2": 0.0,
+      "unallocated_net_area_m2": null,
+      "units": [],
+      "commercial_gross_area_m2": 336.0
     },
     {
       "level": 1,
@@ -116,7 +107,8 @@
           "count": 2,
           "avg_area_m2": 44.57
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     },
     {
       "level": 2,
@@ -142,7 +134,8 @@
           "count": 2,
           "avg_area_m2": 44.57
         }
-      ]
+      ],
+      "commercial_gross_area_m2": null
     }
   ],
   "typologies": [
@@ -183,11 +176,11 @@
       "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data"
     }
   ],
-  "total_units": 13,
+  "total_units": 8,
   "units_by_typology": {
-    "apartment_1BR": 3,
-    "studio": 8,
-    "apartment_2BR": 2
+    "apartment_1BR": 2,
+    "apartment_2BR": 2,
+    "studio": 4
   },
   "provenance": {
     "zoning_source": "data\\zones\\morocco\\casablanca.csv",
@@ -198,8 +191,7 @@
     "envelope_confidence": "high",
     "phase_a_validation": "validated_benchmark",
     "warnings": [
-      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative.",
-      "Phase B: Ground floor is labelled 'commercial_plus_residential' but NO commercial area is reserved -- its size is not defined yet, so the whole net area is allocated to residential units"
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
     ]
   }
 }

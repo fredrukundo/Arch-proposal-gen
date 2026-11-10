@@ -1,6 +1,6 @@
 {
   "project": "Dar.AI — Feasibility Engine",
-  "generated_at": "2026-11-10T18:17:51.019484+00:00",
+  "generated_at": "2026-11-10T19:06:26.637060+00:00",
   "plot": {
     "plot_id": "CASA-MAA-001",
     "city": "Casablanca",
@@ -60,7 +60,8 @@
         "units": null,
         "level_role": "underground",
         "net_sellable_area_sqm": null,
-        "unallocated_area_sqm": null
+        "unallocated_area_sqm": null,
+        "commercial_area_sqm": null
       },
       {
         "level": 0,
@@ -75,7 +76,8 @@
         ],
         "level_role": "ground_floor",
         "net_sellable_area_sqm": 83.25,
-        "unallocated_area_sqm": 0.01
+        "unallocated_area_sqm": 0.01,
+        "commercial_area_sqm": null
       },
       {
         "level": 1,
@@ -90,7 +92,8 @@
         ],
         "level_role": "typical_floor",
         "net_sellable_area_sqm": 83.25,
-        "unallocated_area_sqm": 0.01
+        "unallocated_area_sqm": 0.01,
+        "commercial_area_sqm": null
       },
       {
         "level": 2,
@@ -105,7 +108,8 @@
         ],
         "level_role": "typical_floor",
         "net_sellable_area_sqm": 83.25,
-        "unallocated_area_sqm": 0.01
+        "unallocated_area_sqm": 0.01,
+        "commercial_area_sqm": null
       },
       {
         "level": 3,
@@ -120,7 +124,8 @@
         ],
         "level_role": "top_floor",
         "net_sellable_area_sqm": 83.25,
-        "unallocated_area_sqm": 0.01
+        "unallocated_area_sqm": 0.01,
+        "commercial_area_sqm": null
       }
     ],
     "total_units": 8,

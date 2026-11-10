@@ -1,6 +1,6 @@
 {
   "project": "Dar.AI — Feasibility Engine",
-  "generated_at": "2026-11-10T18:17:51.136238+00:00",
+  "generated_at": "2026-11-10T19:06:26.744088+00:00",
   "plot": {
     "plot_id": "CASA-MAA-002",
     "city": "Casablanca",
@@ -56,31 +56,22 @@
       {
         "level": -1,
         "use": "parking",
-        "gfa_sqm": 205.88,
+        "gfa_sqm": 117.65,
         "units": null,
         "level_role": "underground",
         "net_sellable_area_sqm": null,
-        "unallocated_area_sqm": null
+        "unallocated_area_sqm": null,
+        "commercial_area_sqm": null
       },
       {
         "level": 0,
-        "use": "commercial_plus_residential",
-        "gfa_sqm": 227.45,
-        "units": [
-          {
-            "typology": "apartment_1BR",
-            "count": 1,
-            "avg_area_sqm": 58.33
-          },
-          {
-            "typology": "studio",
-            "count": 4,
-            "avg_area_sqm": 42.28
-          }
-        ],
+        "use": "commercial",
+        "gfa_sqm": 0.0,
+        "units": null,
         "level_role": "ground_floor",
-        "net_sellable_area_sqm": 227.49,
-        "unallocated_area_sqm": 0.04
+        "net_sellable_area_sqm": null,
+        "unallocated_area_sqm": null,
+        "commercial_area_sqm": 336.0
       },
       {
         "level": 1,
@@ -105,7 +96,8 @@
         ],
         "level_role": "typical_floor",
         "net_sellable_area_sqm": 229.46,
-        "unallocated_area_sqm": 0.03
+        "unallocated_area_sqm": 0.03,
+        "commercial_area_sqm": null
       },
       {
         "level": 2,
@@ -130,17 +122,16 @@
         ],
         "level_role": "top_floor",
         "net_sellable_area_sqm": 229.46,
-        "unallocated_area_sqm": 0.03
+        "unallocated_area_sqm": 0.03,
+        "commercial_area_sqm": null
       }
     ],
-    "total_units": 13,
-    "total_gfa_sqm": 892.19,
+    "total_units": 8,
+    "total_gfa_sqm": 576.51,
     "typology_mix_source": "city_unit_mix_conventions",
     "penthouse_strategy": "none",
     "overall_readiness": "estimated",
-    "limitations": [
-      "Ground floor is labelled 'commercial_plus_residential' but NO commercial area is reserved -- its size is not defined yet, so the whole net area is allocated to residential units"
-    ],
-    "explanation": "13 units across 4 levels (892.19m² total GFA). Some inputs behind this unit mix are 'estimated' rather than fully validated market data — treat unit counts as indicative. Ground floor is labelled 'commercial_plus_residential' but NO commercial area is reserved -- its size is not defined yet, so the whole net area is allocated to residential units"
+    "limitations": [],
+    "explanation": "8 units across 4 levels (576.51m² total GFA). The ground floor is fully commercial (336m² gross, including the stair core and entrance for the flats above) and has no flats. Some inputs behind this unit mix are 'estimated' rather than fully validated market data — treat unit counts as indicative."
   }
 }
