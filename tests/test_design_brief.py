@@ -438,6 +438,30 @@ def test_brief_states_street_orientation_explicitly():
           f"frontage {site.street_frontage_m:g} m, front-to-back {site.front_to_back_m:g} m")
 
 
+def test_commercial_ground_floor_is_carried_to_program_and_brief():
+    """CASA-MAA-002 (336 m2 floor >= 300): the whole ground floor is
+    commercial. The program and the brief both carry it as a level with no
+    units and a gross commercial area equal to the floor; QC Layer 1 passes;
+    the small plot CASA-MAA-001 has none."""
+    report, program = _report_mod.build_report("CASA-MAA-002")
+    brief = build_design_brief(program, load_arch_rules(ARCH_RULES_PATH))
+    p_ground = next(l for l in program.levels if l.level_role == "ground_floor")
+    b_ground = next(l for l in brief.levels if l.level_role == "ground_floor")
+    assert p_ground.use == b_ground.use == "commercial"
+    assert p_ground.units == [] and b_ground.units == []
+    assert p_ground.commercial_gross_area_m2 == b_ground.commercial_gross_area_m2 == 336.0
+    assert p_ground.gross_floor_area_m2 == 336.0
+    assert program.total_units == brief.total_units == 8
+    assert validate_design_brief(brief, program) == []
+    assert "fully commercial (336m² gross" in report["massing_program"]["explanation"]
+    assert not any("commercial" in w for w in program.provenance.warnings), program.provenance.warnings
+
+    _, small = _program_and_brief("CASA-MAA-001")
+    assert all(l.commercial_gross_area_m2 is None for l in small.levels)
+    _pass("test_commercial_ground_floor_is_carried_to_program_and_brief",
+          "CASA-MAA-002: ground = 336 m2 commercial, 8 units")
+
+
 def test_report_labels_levels_as_r_plus_n_minus_1():
     """R+N = ground + N upper floors = N+1 levels (user, 2026-11-10; Decree
     2-14-499 §3.7.1.1 §2). CASA-MAA-001 has 4 levels -> 'R+3'."""
@@ -472,6 +496,7 @@ if __name__ == "__main__":
         test_area_budget_flags_units_plus_core_over_floor,
         test_brief_states_street_orientation_explicitly,
         test_report_labels_levels_as_r_plus_n_minus_1,
+        test_commercial_ground_floor_is_carried_to_program_and_brief,
     ]
 
     failures = []

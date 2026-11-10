@@ -181,11 +181,14 @@ def test_rabat_affordable_loader_and_massing_no_crash():
 
 
 def test_max_levels_1_edge_case():
+    # 250 m2 (< 300): a residential ground floor. At 300 m2 or more a single
+    # level would be commercial-only -- covered by
+    # test_one_level_commercial_building_has_no_residential_program.
     unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "rabat")
     envelope = BuildableEnvelope(
-        footprint_area_m2=300.0, ces_footprint_m2=300.0, setback_footprint_m2=300.0,
-        footprint_source="setback", buildable_width_m=15.0, buildable_depth_m=20.0,
-        max_gfa_m2=300.0, max_levels=1, max_floors_by_gfa=1, max_floors_by_height=1,
+        footprint_area_m2=250.0, ces_footprint_m2=250.0, setback_footprint_m2=250.0,
+        footprint_source="setback", buildable_width_m=15.0, buildable_depth_m=16.7,
+        max_gfa_m2=250.0, max_levels=1, max_floors_by_gfa=1, max_floors_by_height=1,
         max_height_m=3.3, realized_height_m=3.3, effective_floor_to_floor_m=3.3,
         confidence="high", binding_constraint="gfa",
     )
@@ -348,8 +351,11 @@ def test_shrinking_is_not_used_when_enlarging_absorbs_the_area():
 def test_small_plot_ground_floor_is_residential_with_typical_mix():
     """User decision 2026-11-10: small plots (floor < 300 m2) have no
     commercial ground floor; it is residential with the typical-floor mix.
-    At 300 m2 and above the commercial-ground mix is kept and the program
-    warns that no commercial area is reserved yet."""
+    At 300 m2 and above the WHOLE ground floor is commercial: no flats, and
+    the full floor area is reported as its own (gross) commercial area.
+    336 m2 Casablanca floor, 3 levels: ground commercial + 2 residential
+    floors x 4 units = 8 units; parking = ceil(8 x 0.5) = 4 spaces x 25 m2
+    / 0.85 = 117.65 m2."""
     unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "casablanca")
     small = compute_massing_program(_casa_envelope(128.0, 4), unit_mix, "residential_affordable")
     ground, typical = _level(small, "ground_floor"), _level(small, "typical_floor")
@@ -357,12 +363,34 @@ def test_small_plot_ground_floor_is_residential_with_typical_mix():
     assert ground.units == typical.units, (ground.units, typical.units)
     assert any("no commercial ground floor" in l for l in small.limitations), small.limitations
 
+    assert all(l.commercial_area_m2 is None for l in small.levels)
+
     larger = compute_massing_program(_casa_envelope(336.0, 3), unit_mix, "residential_affordable")
     ground = _level(larger, "ground_floor")
-    assert ground.use == "commercial_plus_residential", ground.use
-    assert {u.typology for u in ground.units} == {"apartment_1BR", "studio"}, ground.units
-    assert any("NO commercial area is reserved" in l for l in larger.limitations), larger.limitations
-    _pass("test_small_plot_ground_floor_is_residential_with_typical_mix")
+    assert ground.use == "commercial", ground.use
+    assert ground.units is None and ground.gfa_m2 == 0.0, ground
+    assert ground.commercial_area_m2 == 336.0, ground.commercial_area_m2
+    assert larger.total_units == 8, larger.total_units
+    assert approx(_level(larger, "underground").gfa_m2, 117.65), _level(larger, "underground")
+
+    # exactly 300 m2 is NOT small: commercial ground floor
+    at_300 = compute_massing_program(_casa_envelope(300.0, 3), unit_mix, "residential_affordable")
+    assert _level(at_300, "ground_floor").commercial_area_m2 == 300.0
+    _pass("test_small_plot_ground_floor_is_residential_with_typical_mix",
+          "128 m2 -> residential ground; 336 m2 -> commercial ground, 8 units")
+
+
+def test_one_level_commercial_building_has_no_residential_program():
+    """A single-level building on a floor >= 300 m2 is only a commercial
+    ground floor: there is no residential program, reported as a clear error
+    (same mechanism as a footprint too small for any unit)."""
+    unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "casablanca")
+    try:
+        compute_massing_program(_casa_envelope(336.0, 1), unit_mix, "residential_affordable")
+        raise AssertionError("Expected MassingInfeasibleError, none was raised")
+    except MassingInfeasibleError as e:
+        assert "fully commercial ground floor" in str(e), str(e)
+        _pass("test_one_level_commercial_building_has_no_residential_program", e)
 
 
 if __name__ == "__main__":
@@ -372,6 +400,7 @@ if __name__ == "__main__":
         test_last_resort_shrinking_fits_two_studios_on_a_small_floor,
         test_shrinking_is_not_used_when_enlarging_absorbs_the_area,
         test_small_plot_ground_floor_is_residential_with_typical_mix,
+        test_one_level_commercial_building_has_no_residential_program,
         test_dar_sala_regression_typical_and_top_floors_match_real,
         test_sale_missing_circulation_pct_does_not_crash,
         test_rabat_affordable_loader_and_massing_no_crash,
