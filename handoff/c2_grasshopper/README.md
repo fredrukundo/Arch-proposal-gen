@@ -16,6 +16,7 @@ Grasshopper only; no Rhino.Compute yet.
 | `program_summary.md` | Per-floor table of units and unallocated area for each brief. Generated — do not edit. |
 | `RETURN_CONTRACT.md` | The file the definition must send back: every field, its unit, and the check it serves. |
 | `samples/CASA-MAA-002.result.sample.json` | Hand-made illustration of that return file. Not Grasshopper output, not a design. |
+| `QC_CHECKS.md` | The checks your returned file is run through, and how fail vs. warning is decided. |
 | `README.md` | This guide. |
 
 Regenerate everything with `python3 scripts/build_handoff_pack.py`. The briefs
@@ -136,4 +137,7 @@ One JSON file per run, the **Geometry Result** — see `RETURN_CONTRACT.md` for
 every field and `samples/CASA-MAA-002.result.sample.json` for the shape
 (an illustration rebuilt from the brief, not real output). Proposed schema 1.0, to be
 confirmed with the designer. Check a file with
-`python3 scripts/check_geometry_result.py <result.json> <plot_id>`.
+`python3 scripts/check_geometry_result.py <result.json> <plot_id>` (structure
+only), then run the design checks with
+`python3 scripts/run_floorplan_qc.py <result.json> <plot_id>` — see
+`QC_CHECKS.md`.
