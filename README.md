@@ -63,7 +63,13 @@ Run the tests:
 python3 tests/test_envelope.py
 python3 tests/test_massing.py
 python3 tests/test_design_brief.py
+python3 tests/test_geometry_result.py
 ```
+Phase C2 hand-off (for the Grasshopper designer): `handoff/c2_grasshopper/`
+holds sample briefs, a field guide and the proposed return contract
+(`dar_ai/geometry_result.py` — structural loader only, no design QC yet).
+Rebuild it with `python3 scripts/build_handoff_pack.py`.
+
 No pip install required — this deliberately runs anywhere.
 
 Generate a readable, boss-facing report for one plot:
