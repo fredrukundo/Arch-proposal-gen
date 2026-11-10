@@ -112,7 +112,9 @@ remaining known discrepancy).
       exact neighbourhood match, resolving max_levels from both the
       gabarit column AND any higher cap in its parenthetical note
 - [x] Validated against **all three** real Casablanca Maarif test plots
-      (188/423/1200 m² → R+4/R+3/R+3, all exact) and running cleanly
+      (188/423/1200 m² → 4/3/3 levels incl. ground, i.e. R+3/R+2/R+2 —
+      older docs wrote these as "R+4/R+3/R+3"; the match is on level
+      count against a second implementation, see `envelope.py`) and running cleanly
       across all 6 Salé neighbourhoods
 - [x] `scripts/generate_plot_report.py` — readable per-plot JSON output
       for non-technical stakeholders, confirmed correct
@@ -144,11 +146,19 @@ from `data/unit_mix/morocco/<city>.json`) and assigns each level a role
 (`ground_floor`/`typical_floor`/`top_floor`, plus an optional
 `underground` parking level) based on `max_levels`. Each level's gross
 GFA (Phase A's single `footprint_area_m2`, reused per level) is
-converted to net sellable area via `net = gross × efficiency_ratio`
-(deliberately `efficiency_ratio` only, not `circulation_allowance_pct`
-— see `massing.py`'s module docstring for why), then divided across
-typologies using a largest-remainder apportionment so unit counts always
-sum exactly. Underground parking is sized from the unit-mix table's
+converted to net sellable area via `net = gross × efficiency_ratio ×
+(1 − circulation_allowance_pct)` (revised 2026-11-10 by user decision; the
+allowance factor is skipped where a city's table has no number, e.g. Salé,
+so the Dar Sala regression is unchanged — see `massing.py`'s module
+docstring), then divided across typologies using a largest-remainder
+apportionment. Leftover net area is then used up: the largest unit of the
+level's mix that still fits is added, repeatedly, and units are enlarged
+up to the top of their size range; only if area would still be left, one
+more unit is fitted by shrinking units toward their minimum (with at most
+one swap of the largest unit for the next smaller type). Floors under 300 m² get a residential
+ground floor with the typical-floor mix (no commercial); larger plots keep
+the commercial-ground mix with a warning that no commercial area is
+reserved yet. Underground parking is sized from the unit-mix table's
 parking convention when present, and simply omitted (never invented)
 when it's marked `missing`.
 
@@ -217,6 +227,13 @@ identical to the program.
 - [x] `DesignBrief` schema v1.0 + `output/<plot_id>.brief.json`
 - [x] Rule library structure with provenance per value
 - [x] QC Layer 1 (`tests/test_design_brief.py`)
+- [x] Rule library v0.4 (2026-11-10): 30 rules — adds the stair-only core
+      `core_width_no_elevator_m` 2.5 m / `core_depth_no_elevator_m` 5.0 m
+      (`estimated`; Decree 2-14-499 §3.7.1.2 + a labelled flight-length
+      assumption). A brief's `core_width_m`/`core_depth_m` are resolved for
+      lift vs. no lift. Brief schema 1.1 adds `site.street_frontage_m`,
+      `front_to_back_m` and their buildable counterparts, and flags any
+      level where units + core exceed the floor area.
 - [x] Rule values v0.3: all 28 supplied with sources (3 `verified`,
       17 `configured`, 8 `estimated`). Height schedules resolved per
       building: `core.stair_count` (Decree 2-14-499) and
