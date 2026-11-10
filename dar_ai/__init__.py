@@ -45,6 +45,15 @@ from .geometry_result import (
     parse_geometry_result,
 )
 
+# --- QC Layer 2 (floor-plan checks on a Geometry Result) ---
+from .floorplan_qc import (
+    FLOORPLAN_QC_SCHEMA_VERSION,
+    QCFinding,
+    QCReport,
+    qc_report_to_dict,
+    run_floorplan_qc,
+)
+
 __all__ = [
     # Stage 2
     "BuildableEnvelope",
@@ -91,4 +100,10 @@ __all__ = [
     "geometry_result_to_dict",
     "load_geometry_result",
     "parse_geometry_result",
+    # QC Layer 2
+    "FLOORPLAN_QC_SCHEMA_VERSION",
+    "QCFinding",
+    "QCReport",
+    "qc_report_to_dict",
+    "run_floorplan_qc",
 ]
