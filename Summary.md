@@ -133,6 +133,37 @@ not assumptions.
       is defined.
     - On large plots the allowed floor area is fixed but its shape is not.
 
+15. **Tightened the apartment program after a review of the smallest test
+    plot** (November 10, 2026). Your review found that the numbers for
+    CASA-MAA-001 did not add up. Following your decisions:
+    - **Floor labels corrected.** "R+4" means ground floor plus 4 floors
+      (5 levels). The smallest plot has 4 levels, so it now reads R+3;
+      the other two read R+2. No floor count changed.
+    - **Sellable area is more cautious.** Both the efficiency ratio and
+      the circulation allowance are now deducted, leaving realistic room
+      for stairs, landings and walls.
+    - **Leftover area is used.** The software adds any apartment that
+      still fits, then enlarges apartments within their allowed size. As
+      a last resort only, when area would still be wasted, it fits one
+      more apartment by making apartments smaller within their allowed
+      size (never below the minimum).
+    - **Small plots have no shops.** Where the floor is under 300 m², the
+      ground floor is apartments only.
+    - **Street side stated.** The design brief now says which dimension
+      runs along the street and which runs front to back.
+    - **Stair core without a lift: 2.5 × 5.0 m.** The width and landings
+      come from the Moroccan fire-safety decree; the flight length is an
+      assumption for the architect to confirm.
+    - **New automatic check.** A brief is flagged if apartments plus the
+      stair core do not fit on a floor.
+
+    Results: plot 001 has 8 apartments (was 5) — two studios of about
+    42 m² per floor; plot 002 has 13 (same); plot 003 has 38 (was 42).
+    Dar Sala's validated numbers are unchanged. An all-studio small building was
+    accepted. Still open: larger plots
+    have no shop area defined; and the zone's "R+10" height cap may need
+    re-reading as 11 levels.
+
 ## How we got there
 
 The approach throughout: **never trust a formula until it's checked
