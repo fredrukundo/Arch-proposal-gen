@@ -104,8 +104,9 @@ def test_sample_values_trace_to_the_brief():
     file handed to the designer cannot drift from the brief it illustrates."""
     level = load_geometry_result(SAMPLE_PATH, BRIEF_002).levels[0]
     site, rules = BRIEF_002.site, BRIEF_002.rules
-    assert level.footprint.width_m == site.buildable_width_m
-    assert level.footprint.depth_m == site.buildable_depth_m
+    # the sample reports the floor plate as (along the street) x (front to back)
+    assert level.footprint.width_m == site.buildable_street_frontage_m
+    assert level.footprint.depth_m == site.buildable_front_to_back_m
     assert level.footprint.area_m2 == site.footprint_area_m2
     assert level.core.stair_count == rules["core"]["stair_count"].value
     assert level.core.elevator_present == rules["core"]["elevator_required"].value

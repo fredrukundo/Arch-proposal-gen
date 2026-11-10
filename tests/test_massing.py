@@ -254,8 +254,124 @@ def test_massing_infeasible_error_on_tiny_footprint():
         _pass("test_massing_infeasible_error_on_tiny_footprint")
 
 
+def _casa_envelope(footprint_m2: float, max_levels: int) -> BuildableEnvelope:
+    """Hand-built envelope with the footprint/levels Phase A gives the
+    Casablanca Maarif benchmark plots (128/4, 336/3, 960/3)."""
+    return BuildableEnvelope(
+        footprint_area_m2=footprint_m2, ces_footprint_m2=footprint_m2,
+        setback_footprint_m2=footprint_m2, footprint_source="setback",
+        buildable_width_m=1.0, buildable_depth_m=footprint_m2,
+        max_gfa_m2=footprint_m2 * max_levels, max_levels=max_levels,
+        max_floors_by_gfa=max_levels, max_floors_by_height=max_levels,
+        max_height_m=3.6 * max_levels, realized_height_m=3.6 * max_levels,
+        effective_floor_to_floor_m=3.6, confidence="high", binding_constraint="gfa",
+    )
+
+
+def _level(program, role):
+    return next(l for l in program.levels if l.level_role == role)
+
+
+def test_circulation_allowance_is_applied_with_efficiency():
+    """User decision 2026-11-10 ("Apply both"): net = gross x efficiency x
+    (1 - circulation allowance). Casablanca, 128 m2 floor (band <300 m2,
+    allowance 0.20), typical mix efficiency 0.35x0.80 + 0.35x0.82 + 0.30x0.82
+    = 0.813 -> 128 x 0.813 x 0.80 = 83.25 m2. 336 m2 floor (band 300-600,
+    0.16) -> 336 x 0.813 x 0.84 = 229.46 m2."""
+    unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "casablanca")
+    small = compute_massing_program(_casa_envelope(128.0, 4), unit_mix, "residential_affordable")
+    assert approx(_level(small, "typical_floor").net_sellable_area_m2, 83.25, rel=1e-4)
+    mid = compute_massing_program(_casa_envelope(336.0, 3), unit_mix, "residential_affordable")
+    assert approx(_level(mid, "typical_floor").net_sellable_area_m2, 229.46, rel=1e-4)
+    _pass("test_circulation_allowance_is_applied_with_efficiency",
+          "128 m2 -> 83.25 net; 336 m2 -> 229.46 net")
+
+
+def test_leftover_area_adds_units_then_enlarges_within_range():
+    """User decision 2026-11-10: "add units that fit, enlarge units within
+    their range". 336 m2 Casablanca typical floor, net 229.46: base count
+    floor(229.46 / 57.5) = 3 -> 1 studio + 1x1BR + 1x2BR = 175 m2; leftover
+    54.46 -> the largest unit that fits is a studio (42; a 1BR needs 58) ->
+    4 units, 217 m2; the last 12.46 m2 enlarges the units toward their max,
+    never beyond, and never past the net area."""
+    unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "casablanca")
+    program = compute_massing_program(_casa_envelope(336.0, 3), unit_mix, "residential_affordable")
+    level = _level(program, "typical_floor")
+    counts = {u.typology: u.count for u in level.units}
+    assert counts == {"apartment_1BR": 1, "apartment_2BR": 1, "studio": 2}, counts
+
+    ranges = {t.typology_id: t.net_area_m2 for t in unit_mix.typologies}
+    for u in level.units:
+        r = ranges[u.typology]
+        assert r.typical < u.avg_area_m2 <= r.max, (u, r)
+    allocated = sum(u.count * u.avg_area_m2 for u in level.units)
+    assert allocated <= level.net_sellable_area_m2 + 1e-6, (allocated, level.net_sellable_area_m2)
+    assert 0 <= level.unallocated_area_m2 < 0.1, level.unallocated_area_m2
+    _pass("test_leftover_area_adds_units_then_enlarges_within_range",
+          [(u.typology, u.count, u.avg_area_m2) for u in level.units])
+
+
+def test_last_resort_shrinking_fits_two_studios_on_a_small_floor():
+    """User decision 2026-11-10 ("allow shrinking"). 128 m2 Casablanca
+    floor, net 83.25: base = one 1BR (58); no unit fits the 25.25 left;
+    enlarging the 1BR to its max (65) would still leave 18.25 m2 unused, so
+    the last-resort shrink runs: 1BR(min 50) + studio(min 35) = 85 does not
+    fit; with the 1BR swapped for a studio, 2 x 35 = 70 fits. The two
+    studios are sized between min 35 and typical 42 to use the net area:
+    35 + 7 x (83.25 - 70) / (84 - 70) = 41.62 m2 each. 4 levels -> 8 units."""
+    unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "casablanca")
+    program = compute_massing_program(_casa_envelope(128.0, 4), unit_mix, "residential_affordable")
+    level = _level(program, "typical_floor")
+    assert [(u.typology, u.count, u.avg_area_m2) for u in level.units] == [("studio", 2, 41.62)], level.units
+    studio = next(t for t in unit_mix.typologies if t.typology_id == "studio").net_area_m2
+    assert studio.min <= 41.62 <= studio.typical
+    assert 0 <= level.unallocated_area_m2 < 0.1, level.unallocated_area_m2
+    assert program.total_units == 8, program.total_units
+    _pass("test_last_resort_shrinking_fits_two_studios_on_a_small_floor",
+          "2 x studio at 41.62 m2 per floor, 8 units")
+
+
+def test_shrinking_is_not_used_when_enlarging_absorbs_the_area():
+    """Shrinking is a LAST resort. On the 336 m2 floor the 4 units absorb
+    the leftover by enlarging, so no fifth minimum-size unit is squeezed in
+    (it would fit: 50 + 65 + 3 x 35 = 220 <= 229.46) and every unit stays
+    at or above its typical size."""
+    unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "casablanca")
+    program = compute_massing_program(_casa_envelope(336.0, 3), unit_mix, "residential_affordable")
+    level = _level(program, "typical_floor")
+    assert sum(u.count for u in level.units) == 4, level.units
+    ranges = {t.typology_id: t.net_area_m2 for t in unit_mix.typologies}
+    assert all(u.avg_area_m2 >= ranges[u.typology].typical for u in level.units), level.units
+    _pass("test_shrinking_is_not_used_when_enlarging_absorbs_the_area")
+
+
+def test_small_plot_ground_floor_is_residential_with_typical_mix():
+    """User decision 2026-11-10: small plots (floor < 300 m2) have no
+    commercial ground floor; it is residential with the typical-floor mix.
+    At 300 m2 and above the commercial-ground mix is kept and the program
+    warns that no commercial area is reserved yet."""
+    unit_mix = load_unit_mix_convention(UNIT_MIX_DIR, "casablanca")
+    small = compute_massing_program(_casa_envelope(128.0, 4), unit_mix, "residential_affordable")
+    ground, typical = _level(small, "ground_floor"), _level(small, "typical_floor")
+    assert ground.use == "residential", ground.use
+    assert ground.units == typical.units, (ground.units, typical.units)
+    assert any("no commercial ground floor" in l for l in small.limitations), small.limitations
+
+    larger = compute_massing_program(_casa_envelope(336.0, 3), unit_mix, "residential_affordable")
+    ground = _level(larger, "ground_floor")
+    assert ground.use == "commercial_plus_residential", ground.use
+    assert {u.typology for u in ground.units} == {"apartment_1BR", "studio"}, ground.units
+    assert any("NO commercial area is reserved" in l for l in larger.limitations), larger.limitations
+    _pass("test_small_plot_ground_floor_is_residential_with_typical_mix")
+
+
 if __name__ == "__main__":
     tests = [
+        test_circulation_allowance_is_applied_with_efficiency,
+        test_leftover_area_adds_units_then_enlarges_within_range,
+        test_last_resort_shrinking_fits_two_studios_on_a_small_floor,
+        test_shrinking_is_not_used_when_enlarging_absorbs_the_area,
+        test_small_plot_ground_floor_is_residential_with_typical_mix,
         test_dar_sala_regression_typical_and_top_floors_match_real,
         test_sale_missing_circulation_pct_does_not_crash,
         test_rabat_affordable_loader_and_massing_no_crash,

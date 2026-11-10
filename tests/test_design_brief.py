@@ -338,28 +338,29 @@ def test_loader_rejects_bad_height_schedules():
 def test_frontage_preference_must_rank_program_typologies():
     """The architect's first draft used '2br'/'1br' -- IDs no unit-mix table
     has -- which Grasshopper would silently ignore."""
-    _, brief = _program_and_brief("CASA-MAA-001")
+    _, brief = _program_and_brief("CASA-MAA-002")
     assert not any("frontage_preference" in r for r in brief.review.reasons), brief.review.reasons
 
-    _, draft = _brief_with_rules("CASA-MAA-001", {
+    _, draft = _brief_with_rules("CASA-MAA-002", {
         "unit_placement.frontage_preference": ["2br", "1br", "studio"],
     })
     reasons = " | ".join(draft.review.reasons)
-    assert "['apartment_1BR']" in reasons, reasons
+    assert "['apartment_1BR', 'apartment_2BR']" in reasons, reasons
     _pass("test_frontage_preference_must_rank_program_typologies")
 
 
 def test_rule_vs_site_feasibility_flags():
     """CASA-MAA-001's buildable rectangle is 8 x 16 m. A double-loaded corridor
     with 8 m-deep units needs 2 x 8 + 1.5 = 17.5 m > 16 m; a 9 x 9 m core can't
-    fit an 8 m side; min depth > max depth is a rule contradiction."""
+    fit an 8 m side; min depth > max depth is a rule contradiction. 001 has no
+    elevator, so its core size comes from the core_*_no_elevator_m rules."""
     _, brief = _brief_with_rules("CASA-MAA-001", {
         "circulation.corridor_typology": "double_loaded",
         "circulation.corridor_min_clear_width_m": 1.5,
         "unit_placement.unit_min_depth_m": 8,
         "unit_placement.unit_max_depth_m": 6,
-        "core.core_width_m": 9,
-        "core.core_depth_m": 9,
+        "core.core_width_no_elevator_m": 9,
+        "core.core_depth_no_elevator_m": 9,
     })
     reasons = " | ".join(brief.review.reasons)
     assert "needs 17.5 m" in reasons, reasons
@@ -370,12 +371,83 @@ def test_rule_vs_site_feasibility_flags():
         "circulation.corridor_typology": "single_loaded",
         "circulation.corridor_min_clear_width_m": 1.2,
         "unit_placement.unit_min_depth_m": 6,
-        "core.core_width_m": 4,
-        "core.core_depth_m": 6,
+        "core.core_width_no_elevator_m": 4,
+        "core.core_depth_no_elevator_m": 6,
     })
     ok_reasons = " | ".join(ok_brief.review.reasons)
     assert "needs" not in ok_reasons and "does not fit" not in ok_reasons, ok_reasons
     _pass("test_rule_vs_site_feasibility_flags")
+
+
+def test_core_size_resolves_for_lift_or_no_lift():
+    """CASA-MAA-001 (4 levels, no elevator): the brief's core_width_m /
+    core_depth_m are the stair-only values (2.5 x 5.0 m, Decree 2-14-499
+    §3.7.1.2 + a labelled flight-length assumption). With an elevator
+    (5+ levels) the with-lift core (5.5 x 5.8 m) is kept."""
+    from dar_ai.design_brief import _resolve_core_for_elevator, _resolve_height_schedules
+
+    program, brief = _program_and_brief("CASA-MAA-001")
+    core = brief.rules["core"]
+    assert core["elevator_required"].value is False
+    assert (core["core_width_m"].value, core["core_depth_m"].value) == (2.5, 5.0), core
+    assert core["core_width_m"].status == "estimated"
+    assert "2-14-499" in core["core_width_m"].source
+    assert "WITHOUT an elevator" in core["core_width_m"].notes
+    assert validate_design_brief(brief, program) == []
+
+    rules = load_arch_rules(ARCH_RULES_PATH).rules
+    tall = _resolve_core_for_elevator(_resolve_height_schedules(rules, 5))["core"]
+    assert tall["elevator_required"].value is True
+    assert (tall["core_width_m"].value, tall["core_depth_m"].value) == (5.5, 5.8), tall
+    _pass("test_core_size_resolves_for_lift_or_no_lift", "no lift -> 2.5 x 5.0 m; lift -> 5.5 x 5.8 m")
+
+
+def test_area_budget_flags_units_plus_core_over_floor():
+    """Units + core must not exceed the floor. The live rules pass on
+    CASA-MAA-001; a fixture core of 8 x 8 m (64 m2) on top of the level's
+    allocated unit area cannot fit the 128 m2 floor and must be flagged."""
+    program, brief = _program_and_brief("CASA-MAA-001")
+    assert not any("exceeds the" in r for r in brief.review.reasons), brief.review.reasons
+
+    program, big = _brief_with_rules("CASA-MAA-001", {
+        "core.core_width_no_elevator_m": 8,
+        "core.core_depth_no_elevator_m": 8,
+    })
+    allocated = program.levels[1].allocated_unit_area_m2
+    assert allocated + 64 > 128, allocated
+    flagged = [r for r in big.review.reasons if "exceeds the 128 m² floor" in r]
+    assert len(flagged) == program.building.above_ground_levels, big.review.reasons
+    _pass("test_area_budget_flags_units_plus_core_over_floor", flagged[0])
+
+
+def test_brief_states_street_orientation_explicitly():
+    """Phase A subtracts front/rear setbacks from width_m, so width_m is the
+    front-to-back dimension. The brief restates the same numbers under
+    explicit names; nothing is recomputed. CASA-MAA-001: 12 x 16 plot, 4 m
+    rear setback -> 16 m street frontage, 12 m front to back, building
+    16 m along the street x 8 m deep."""
+    program, brief = _program_and_brief("CASA-MAA-001")
+    site = brief.site
+    assert (site.street_frontage_m, site.front_to_back_m) == (16.0, 12.0), site
+    assert (site.buildable_street_frontage_m, site.buildable_front_to_back_m) == (16.0, 8.0), site
+    assert site.front_to_back_m - site.front_setback_m - site.rear_setback_m \
+        == site.buildable_front_to_back_m
+    assert site.street_frontage_m - 2 * site.side_setback_m == site.buildable_street_frontage_m
+    assert (site.street_frontage_m, site.front_to_back_m) == (site.depth_m, site.width_m)
+    _pass("test_brief_states_street_orientation_explicitly",
+          f"frontage {site.street_frontage_m:g} m, front-to-back {site.front_to_back_m:g} m")
+
+
+def test_report_labels_levels_as_r_plus_n_minus_1():
+    """R+N = ground + N upper floors = N+1 levels (user, 2026-11-10; Decree
+    2-14-499 §3.7.1.1 §2). CASA-MAA-001 has 4 levels -> 'R+3'."""
+    report, program = _report_mod.build_report("CASA-MAA-001")
+    built = report["what_you_can_build"]
+    assert built["max_floors"] == program.building.above_ground_levels == 4
+    assert built["max_floors_label"] == "R+3", built["max_floors_label"]
+    assert "4 levels incl. ground (R+3)" in built["explanation"], built["explanation"]
+    assert _report_mod.r_plus_label(5) == "R+4"
+    _pass("test_report_labels_levels_as_r_plus_n_minus_1", built["explanation"])
 
 
 if __name__ == "__main__":
@@ -396,6 +468,10 @@ if __name__ == "__main__":
         test_loader_rejects_bad_height_schedules,
         test_frontage_preference_must_rank_program_typologies,
         test_rule_vs_site_feasibility_flags,
+        test_core_size_resolves_for_lift_or_no_lift,
+        test_area_budget_flags_units_plus_core_over_floor,
+        test_brief_states_street_orientation_explicitly,
+        test_report_labels_levels_as_r_plus_n_minus_1,
     ]
 
     failures = []
