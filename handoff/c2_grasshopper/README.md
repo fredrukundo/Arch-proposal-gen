@@ -14,6 +14,8 @@ Grasshopper only; no Rhino.Compute yet.
 |---|---|
 | `briefs/CASA-MAA-00{1,2,3}.brief.json` | Sample Design Briefs (schema 1.0) for the three plots whose zoning result is verified against real Casablanca data. These are the definition's test inputs. |
 | `program_summary.md` | Per-floor table of units and unallocated area for each brief. Generated — do not edit. |
+| `RETURN_CONTRACT.md` | The file the definition must send back: every field, its unit, and the check it serves. |
+| `samples/CASA-MAA-002.result.sample.json` | Hand-made illustration of that return file. Not Grasshopper output, not a design. |
 | `README.md` | This guide. |
 
 Regenerate everything with `python3 scripts/build_handoff_pack.py`. The briefs
@@ -108,6 +110,8 @@ guessing; each needs an answer from the Daba.Dar team or the architect.
 
 ## What comes back from Grasshopper
 
-Not defined yet — that is the next bucket (a return contract: units placed,
-areas, core and corridor dimensions, travel distances, warnings), to be
-agreed with the designer.
+One JSON file per run, the **Geometry Result** — see `RETURN_CONTRACT.md` for
+every field and `samples/CASA-MAA-002.result.sample.json` for the shape
+(a hand-made illustration, not real output). Proposed schema 1.0, to be
+confirmed with the designer. Check a file with
+`python3 scripts/check_geometry_result.py <result.json> <plot_id>`.
