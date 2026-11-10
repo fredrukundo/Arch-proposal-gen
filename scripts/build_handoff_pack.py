@@ -39,7 +39,7 @@ def _fmt(x) -> str:
 def _units_text(units: list[dict], key: str) -> str:
     if not units:
         return "-"
-    return ", ".join(f"{u['count']} x {u[key]}" for u in units)
+    return ", ".join(f"{u['count']} x {u[key]} ({u['avg_area_m2']:g} m2)" for u in units)
 
 
 def plot_section(plot_id: str) -> str:
@@ -51,14 +51,17 @@ def plot_section(plot_id: str) -> str:
     lines = [
         f"## {plot_id}",
         "",
-        f"- Plot: {_fmt(site['width_m'])} x {_fmt(site['depth_m'])} m, {_fmt(site['area_m2'])} m2",
-        f"- Buildable rectangle (after setbacks): {_fmt(site['buildable_width_m'])} x "
-        f"{_fmt(site['buildable_depth_m'])} m",
+        f"- Plot: {_fmt(site['street_frontage_m'])} m street frontage x "
+        f"{_fmt(site['front_to_back_m'])} m front to back, {_fmt(site['area_m2'])} m2 (stated area)",
+        f"- Buildable rectangle (after setbacks): {_fmt(site['buildable_street_frontage_m'])} m "
+        f"along the street x {_fmt(site['buildable_front_to_back_m'])} m front to back",
         f"- Footprint: {_fmt(site['footprint_area_m2'])} m2, governed by `{site['footprint_source']}`",
         f"- Above-ground levels (incl. ground): {bld['above_ground_levels']}, "
         f"floor-to-floor {_fmt(bld['floor_to_floor_m'])} m, underground: {bld['has_underground']}",
         f"- Core rules resolved for this height: stairs = {core['stair_count']['value']}, "
-        f"elevator required = {core['elevator_required']['value']}",
+        f"elevator required = {core['elevator_required']['value']}, core "
+        f"{_fmt(core['core_width_m']['value'])} x {_fmt(core['core_depth_m']['value'])} m "
+        f"({core['core_width_m']['status']})",
         f"- Total units: {program['total_units']} ({_units_by_typology(program)})",
         f"- Phase A validation: `{prov['phase_a_validation']}`; unit-mix readiness: "
         f"`{prov['unit_mix_readiness']}`",
@@ -84,6 +87,109 @@ def _units_by_typology(program: dict) -> str:
     return ", ".join(f"{n} x {t}" for t, n in program["units_by_typology"].items())
 
 
+# --- Illustrative Geometry Result sample --------------------------------------
+# A hand-specified ILLUSTRATION of the return file's format, rebuilt from the
+# brief so it can never drift from it. It is NOT Grasshopper output and NOT a
+# design. Everything not copied from the brief is one of the placeholders
+# below, which have no design meaning.
+SAMPLE_PLOT = "CASA-MAA-002"
+SAMPLE_PLACEHOLDER_TRAVEL_DISTANCE_M = 5.0
+SAMPLE_PLACEHOLDER_UNIT_DEPTH_M = 7.0
+SAMPLE_PLACEHOLDER_KITCHEN_WIDTH_M = 1.8
+SAMPLE_PLACEHOLDER_BATHROOM_WIDTH_M = 1.5
+# The room list per typology is still an open question; these lists only
+# make the sample show what room entries look like.
+SAMPLE_PLACEHOLDER_ROOMS = {
+    "studio": ["living", "kitchen", "bathroom"],
+    "apartment_1BR": ["living", "bedroom", "kitchen", "bathroom"],
+    "apartment_2BR": ["living", "bedroom", "bedroom", "kitchen", "bathroom"],
+}
+
+
+def build_sample_result(plot_id: str) -> dict:
+    brief = _load(OUTPUT_DIR / f"{plot_id}.brief.json")
+    rules = {f: {k: v["value"] for k, v in fam.items()} for f, fam in brief["rules"].items()}
+    room_rules = rules["room_rules"]
+    window_ratio = rules["daylight_openings"]["min_window_to_floor_area_ratio"]
+
+    def room(room_type: str) -> dict:
+        if room_type == "bedroom":
+            area, width, facade = room_rules["bedroom_min_area_m2"], room_rules["bedroom_min_width_m"], True
+        elif room_type == "living":
+            area, width, facade = room_rules["living_min_area_m2"], room_rules["living_min_width_m"], True
+        elif room_type == "kitchen":
+            area, width, facade = room_rules["kitchen_min_area_m2"], SAMPLE_PLACEHOLDER_KITCHEN_WIDTH_M, False
+        else:
+            area, width, facade = room_rules["bathroom_min_area_m2"], SAMPLE_PLACEHOLDER_BATHROOM_WIDTH_M, False
+        return {
+            "room_type": room_type, "area_m2": area, "min_width_m": width,
+            "has_facade_opening": facade,
+            "window_area_m2": round(area * window_ratio, 2) if facade else 0,
+        }
+
+    level = next(l for l in brief["levels"] if l["level_role"] == "typical_floor")
+    units = []
+    for req in level["units"]:
+        for _ in range(req["count"]):
+            units.append({
+                "unit_id": f"L{level['level']}-U{len(units) + 1:02d}",
+                "typology_id": req["typology_id"],
+                "net_area_m2": req["target_net_area_m2"],
+                "connected_to_circulation": True,
+                "travel_distance_to_stair_m": SAMPLE_PLACEHOLDER_TRAVEL_DISTANCE_M,
+                "depth_from_facade_m": SAMPLE_PLACEHOLDER_UNIT_DEPTH_M,
+                "rooms": [room(t) for t in SAMPLE_PLACEHOLDER_ROOMS[req["typology_id"]]],
+            })
+
+    site = brief["site"]
+    frontage, front_to_back = site["buildable_street_frontage_m"], site["buildable_front_to_back_m"]
+    return {
+        "_sample_notes": [
+            "ILLUSTRATION of the Geometry Result format, built by scripts/build_handoff_pack.py. "
+            "NOT Grasshopper output and NOT a design.",
+            "It only shows the shape of the file the definition must return for one level.",
+            f"Copied from the brief ({plot_id}, level {level['level']}): footprint size, unit "
+            "count/types and target net areas, stair count, elevator flag, core size, corridor "
+            "typology and minimum width, room areas/widths (set to the brief's rule MINIMUMS "
+            "where a rule exists) and window areas (room area x the brief's window ratio).",
+            "PLACEHOLDERS with no design meaning: travel_distance_to_stair_m, "
+            "depth_from_facade_m, kitchen and bathroom min_width_m, which rooms each unit type "
+            "contains (the room list per typology is still an open question), and the single "
+            "example outline.",
+            "Room areas therefore do NOT add up to the unit net area. A real result must "
+            "report what was actually drawn.",
+            "Outlines are optional; only the footprint outline is shown, as a format example "
+            "(x along the street, y front to back). The coordinate origin is not fixed yet.",
+        ],
+        "schema_version": "1.0",
+        "brief_id": brief["brief_id"],
+        "brief_schema_version": brief["schema_version"],
+        "is_illustrative_sample": True,
+        "generator": {"name": "illustrative sample (no Grasshopper definition exists yet)", "version": "0"},
+        "generated_at": "2026-11-10T00:00:00+00:00",
+        "levels": [{
+            "level": level["level"],
+            "level_role": level["level_role"],
+            "footprint": {
+                "width_m": frontage, "depth_m": front_to_back, "area_m2": site["footprint_area_m2"],
+                "outline": [[0, 0], [frontage, 0], [frontage, front_to_back], [0, front_to_back]],
+            },
+            "core": {
+                "stair_count": rules["core"]["stair_count"],
+                "elevator_present": rules["core"]["elevator_required"],
+                "width_m": rules["core"]["core_width_m"],
+                "depth_m": rules["core"]["core_depth_m"],
+                "components_fit_inside_core": True,
+            },
+            "circulation": {
+                "corridor_typology": rules["circulation"]["corridor_typology"],
+                "min_clear_width_m": rules["circulation"]["corridor_min_clear_width_m"],
+            },
+            "units": units, "overlaps": [], "unplaced_units": [], "warnings": [],
+        }],
+    }
+
+
 def main() -> int:
     plots = sys.argv[1:] or DEFAULT_PLOTS
     briefs_dir = PACK_DIR / "briefs"
@@ -106,8 +212,10 @@ def main() -> int:
         "and `.brief.json` -- do not hand-edit. Every number is copied from the Development "
         "Program / Design Brief; only the last column (unallocated / net) is derived here.",
         "",
-        "Net m2 = gross x efficiency ratio (Phase B). Unallocated = net area Phase B could "
-        "not fill with whole units of the city's unit mix.",
+        "Net m2 = gross x efficiency ratio x (1 - circulation allowance) (Phase B). Units "
+        "are listed with their target net area after enlarging within their range. "
+        "Unallocated = net area Phase B could not use even after adding units that fit and "
+        "enlarging units to their maximum.",
         "",
         *[plot_section(p) for p in plots],
     ]
@@ -115,6 +223,16 @@ def main() -> int:
     out.write_text("\n".join(summary), encoding="utf-8")
     print(f"Written: {out}")
     print(f"Briefs copied to: {briefs_dir}")
+
+    if SAMPLE_PLOT in plots:
+        samples_dir = PACK_DIR / "samples"
+        samples_dir.mkdir(exist_ok=True)
+        sample_path = samples_dir / f"{SAMPLE_PLOT}.result.sample.json"
+        sample_path.write_text(
+            json.dumps(build_sample_result(SAMPLE_PLOT), indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        print(f"Written: {sample_path}")
     return 0
 
 

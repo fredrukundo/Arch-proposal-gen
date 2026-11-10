@@ -81,19 +81,33 @@ def find_plot(plot_id: str) -> dict:
     )
 
 
+def r_plus_label(levels_incl_ground: int) -> str:
+    """Moroccan "R+N" label for a count of above-ground levels INCLUDING the
+    ground floor: R+N = ground floor + N upper floors = N+1 levels (user
+    confirmation 2026-11-10; same reading as Decree 2-14-499 §3.7.1.1 §2,
+    "plus de 4 étages sur rez-de-chaussée (à partir de R+5)"). So 4 levels
+    is R+3. Before 2026-11-10 this report mislabelled N levels as "R+N"."""
+    return f"R+{levels_incl_ground - 1}"
+
+
+def _levels_text(levels_incl_ground: int) -> str:
+    return f"{levels_incl_ground} levels incl. ground ({r_plus_label(levels_incl_ground)})"
+
+
 def describe_binding_constraint(env, cos_calc: float, ces_calc: float) -> str:
     if env.binding_constraint == "gfa":
         return (
             f"COS {cos_calc} limits total floor area to {env.max_gfa_m2:g}m². "
             f"With a {env.footprint_area_m2:g}m² footprint ({env.footprint_source}-bound), "
-            f"only R+{env.max_floors_by_gfa} is achievable. The zone technically "
-            f"allows up to R+{env.max_floors_by_height}, but the floor-area limit "
-            f"is reached first."
+            f"only {_levels_text(env.max_floors_by_gfa)} are achievable. The zone's "
+            f"height/floor-count cap as digitized ({env.max_floors_by_height} levels) is "
+            f"higher, but the floor-area limit is reached first."
         )
     return (
-        f"The zone's height/floor-count cap of R+{env.max_floors_by_height} is "
-        f"reached before the COS {cos_calc} floor-area allowance ({env.max_gfa_m2:g}m²) "
-        f"is used up (that would support up to R+{env.max_floors_by_gfa})."
+        f"The zone's height/floor-count cap as digitized ({env.max_floors_by_height} "
+        f"levels) is reached before the COS {cos_calc} floor-area allowance "
+        f"({env.max_gfa_m2:g}m²) is used up (that would support "
+        f"{_levels_text(env.max_floors_by_gfa)})."
     )
 
 
@@ -214,7 +228,8 @@ def build_report(plot_id: str):
             "setback_footprint_sqm": env.setback_footprint_m2,
             "max_gfa_sqm": env.max_gfa_m2,
             "max_floors": env.max_levels,
-            "max_floors_label": f"R+{env.max_levels}",
+            "max_floors_label": r_plus_label(env.max_levels),
+            "max_floors_note": "max_floors counts above-ground levels INCLUDING the ground floor; R+N = N+1 levels.",
             "realized_height_m": env.realized_height_m,
             "zone_height_cap_m": env.max_height_m,
             "binding_constraint": env.binding_constraint,
