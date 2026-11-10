@@ -55,7 +55,7 @@ comments say "Stage 2/3" for Phase A/B.
 | C3 | Ground/Level 1 and top-floor variants | NOT built |
 | D1 | Stacked 3D building | NOT built |
 | D2 | Plan / section / elevation / isometric | NOT built |
-| E | Design QC (Layers 2-3) | NOT built |
+| E | Design QC (Layers 2-3) | Layer 2 BUILT 2026-11-10 (`dar_ai/floorplan_qc.py`), tested on fixtures only — no real Grasshopper output exists yet. Layer 3 NOT built |
 | F | Application integration (Next.js / NestJS / PostgreSQL) | NOT built |
 | G | AI layer (request interpretation + narrative) | NOT built — deliberately last |
 
@@ -197,10 +197,21 @@ The user makes all git commits themselves — do not commit or push.
 |---|---|---|
 | 1 | Designer hand-off pack: sample briefs for CASA-MAA-001/002/003, field guide, per-floor program summary (`handoff/c2_grasshopper/`, rebuilt by `scripts/build_handoff_pack.py`) | DONE 2026-11-10 |
 | 2 | Return contract ("Geometry Result", schema 1.0): `dar_ai/geometry_result.py`, `handoff/c2_grasshopper/RETURN_CONTRACT.md`, hand-made labelled sample, `scripts/check_geometry_result.py`, `tests/test_geometry_result.py` | BUILT 2026-11-10 — a PROPOSAL until the designer confirms the fields |
-| 3 | QC Layer 2: floor-plan checks on a loaded Geometry Result vs. the brief | NOT built |
+| 3 | QC Layer 2: `dar_ai/floorplan_qc.py` (`run_floorplan_qc`), `scripts/run_floorplan_qc.py` → `output/<plot_id>.qc.json`, `tests/test_floorplan_qc.py`, `handoff/c2_grasshopper/QC_CHECKS.md` | BUILT 2026-11-10 — exercised on fixtures only (the illustrative sample damaged one way per test); never yet run on real Grasshopper output |
 | 4 | QC Layer 3 + proposal assembly | NOT built |
 | 5 | Export for the financial team | NOT built |
 | 6 | Data-trust decisions (Salé mix, 8 estimated rules, Discrepancy #2) | waiting on the user/architects |
+
+QC Layer 2 severity policy (user decision 2026-11-10): a finding inherits
+the firmness of what it was checked against — contradiction of the program/
+envelope, or a broken `verified`/`configured` rule → `fail`; a broken
+`estimated` rule, or a deviation from the brief that breaks no rule (extra
+stair, unrequired elevator) → `warning`. Never hard-code severity per check
+and never add a design tolerance (only rounding: 0.01 m / 0.01 m²) without
+the user. Not covered and listed in every report's `not_checked`: doors,
+wet-area adjacency/stacking, required rooms per typology, re-measuring
+outlines. An illustrative sample's QC report is flagged and is not written
+to `output/`.
 
 The Geometry Result loader is STRUCTURAL ONLY (well-formed for this brief?).
 It must not judge the design — a result reporting a dropped unit or a narrow
@@ -298,7 +309,8 @@ never treat it as evidence about a design.
   tests even if one fails, reporting a summary at the end. Run with:
   `python3 tests/test_envelope.py`, `python3 tests/test_massing.py`,
   `python3 tests/test_design_brief.py`,
-  `python3 tests/test_geometry_result.py`.
+  `python3 tests/test_geometry_result.py`,
+  `python3 tests/test_floorplan_qc.py`.
 - `handoff/c2_grasshopper/briefs/` and `program_summary.md` are generated
   by `scripts/build_handoff_pack.py` — never hand-edit them. Bump
   `GEOMETRY_RESULT_SCHEMA_VERSION` on any breaking return-contract change.
@@ -341,9 +353,10 @@ Per the updated MVP doc §12, in order:
    infrastructure"), reading `output/<plot_id>.brief.json`. The `.gh`
    definition can't be designed or tested in this environment (no Rhino
    here). Python-side work done here so far: sample briefs + field guide
-   (Bucket 1) and the proposed return contract (Bucket 2). Next, if asked:
-   Bucket 3, QC Layer 2 checks on the Geometry Result — best planned once
-   the designer has confirmed the contract fields. A Rhino.Compute client is
+   (Bucket 1), the proposed return contract (Bucket 2) and QC Layer 2
+   (Bucket 3). Next, if asked: Bucket 4 (QC Layer 3 + proposal assembly) —
+   but the contract and the checks still need the designer's confirmation
+   and a first real result. A Rhino.Compute client is
    explicitly later (doc §8 step 5) — don't start it unprompted.
 3. Use a verified Phase A benchmark (CASA-MAA-001/002/003) for the first
    end-to-end demo, not Dar Sala (doc §13).
