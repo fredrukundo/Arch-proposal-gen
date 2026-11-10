@@ -35,6 +35,16 @@ from .design_brief import (
     validate_design_brief,
 )
 
+# --- Geometry Result (Grasshopper -> Python return contract) ---
+from .geometry_result import (
+    GEOMETRY_RESULT_SCHEMA_VERSION,
+    GeometryResult,
+    GeometryResultError,
+    geometry_result_to_dict,
+    load_geometry_result,
+    parse_geometry_result,
+)
+
 __all__ = [
     # Stage 2
     "BuildableEnvelope",
@@ -74,4 +84,11 @@ __all__ = [
     "design_brief_to_dict",
     "load_arch_rules",
     "validate_design_brief",
+    # Geometry Result (return contract)
+    "GEOMETRY_RESULT_SCHEMA_VERSION",
+    "GeometryResult",
+    "GeometryResultError",
+    "geometry_result_to_dict",
+    "load_geometry_result",
+    "parse_geometry_result",
 ]
