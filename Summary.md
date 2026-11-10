@@ -157,11 +157,17 @@ not assumptions.
     - **New automatic check.** A brief is flagged if apartments plus the
       stair core do not fit on a floor.
 
+    - **Larger plots have a commercial ground floor.** Where the floor
+      is 300 m² or more, the whole ground floor is commercial, has no
+      apartments, and is listed as its own area so the financial team
+      can price it.
+
     Results: plot 001 has 8 apartments (was 5) — two studios of about
-    42 m² per floor; plot 002 has 13 (same); plot 003 has 38 (was 42).
+    42 m² per floor; plot 002 has 8 (was 13) above a 336 m² commercial
+    ground floor; plot 003 has 24 (was 42) above a 960 m² one.
     Dar Sala's validated numbers are unchanged. An all-studio small building was
-    accepted. Still open: larger plots
-    have no shop area defined; and the zone's "R+10" height cap may need
+    accepted. Still open: how much of the
+    commercial floor the building entrance and stairs take; and the zone's "R+10" height cap may need
     re-reading as 11 levels.
 
 ## How we got there
