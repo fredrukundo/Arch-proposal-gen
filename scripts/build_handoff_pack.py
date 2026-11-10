@@ -74,6 +74,13 @@ def plot_section(plot_id: str) -> str:
     for lvl in program["levels"]:
         net, unalloc = lvl["net_sellable_area_m2"], lvl["unallocated_net_area_m2"]
         pct = "-" if not net or unalloc is None else f"{100 * unalloc / net:.0f}%"
+        if lvl.get("commercial_gross_area_m2"):
+            lines.append(
+                f"| {lvl['level']} | {lvl['level_role']} | {_fmt(lvl['gross_floor_area_m2'])} | - | "
+                f"none: fully commercial, {_fmt(lvl['commercial_gross_area_m2'])} m2 gross "
+                f"(incl. stair core and entrance) | - | - | - |"
+            )
+            continue
         lines.append(
             f"| {lvl['level']} | {lvl['level_role']} | {_fmt(lvl['gross_floor_area_m2'])} | "
             f"{_fmt(net)} | {_units_text(lvl['units'], 'typology')} | "

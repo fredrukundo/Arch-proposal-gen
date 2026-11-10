@@ -131,6 +131,12 @@ def describe_massing_program(massing) -> str:
         f"{massing.total_units} units across {len(massing.levels)} levels "
         f"({massing.total_gfa_m2:g}m² total GFA)."
     ]
+    commercial = [l for l in massing.levels if l.commercial_area_m2]
+    if commercial:
+        parts.append(
+            f"The ground floor is fully commercial ({commercial[0].commercial_area_m2:g}m² "
+            f"gross, including the stair core and entrance for the flats above) and has no flats."
+        )
     if massing.penthouse_strategy != "none":
         parts.append("Top floor uses a penthouse / green-roof strategy.")
     if massing.overall_readiness != "available_structured":
