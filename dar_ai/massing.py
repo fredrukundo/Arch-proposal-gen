@@ -7,7 +7,34 @@ city's UnitMixConvention (data/unit_mix/morocco/<city>.json) and a
 project_intention string, and produces a MassingProgram: how many units of
 which typology sit on each level.
 
-CORE FORMULA DECISION — net sellable area per level:
+CORE FORMULA — net sellable area per level (REVISED 2026-11-10):
+
+    net_sellable = gross x weighted_efficiency_ratio x (1 - circulation_allowance_pct)
+
+where circulation_allowance_pct is the value of the city's footprint-size
+band, and the last factor is OMITTED when the city's table has no number for
+that band (e.g. sale.json -- so the Dar Sala regression below is unchanged).
+
+WHY IT CHANGED. Until 2026-11-10 only efficiency_ratio was applied (history
+below). The user's review of CASA-MAA-001 showed that on small floors this
+leaves too little non-sellable area: 128 m2 x 0.81 left 24 m2 per floor for
+stair, landing and ALL walls, less than the core alone. The user decided to
+apply BOTH factors ("Apply both") knowing the two fields overlap in
+definition; it is the conservative choice for a go/no-go report. Do not
+revert to efficiency-only, or switch to another combination, without the
+user. All non-Sale tables are company estimates, so this is an estimate
+stacked on an estimate -- unit counts stay "indicative".
+
+AFTER THE BASE COUNT (also 2026-11-10): leftover net area is used up by
+_fill_and_enlarge -- add the largest unit of the level's mix that still
+fits, repeat, then enlarge units up to their max. Small plots (floor <
+SMALL_PLOT_NO_COMMERCIAL_MAX_FOOTPRINT_M2) get a residential ground floor
+with the typical-floor mix instead of the commercial-ground mix. Neither
+step changes Dar Sala's typical/top floors (leftover 0.25 m2 / 27 m2, unit
+sizes fixed).
+
+HISTORY — the original "efficiency_ratio only" derivation, still the reason
+the Dar Sala numbers reconcile:
 
     net_sellable_level_gfa_m2 = gross_level_gfa_m2 x weighted_efficiency_ratio
 
@@ -55,6 +82,11 @@ from .massing_schemas import (
     UnitMixConvention,
 )
 from .schemas import BuildableEnvelope, DataReadiness
+
+# Floors smaller than this have no commercial ground floor (user decision
+# 2026-11-10; the value is the existing 300 m2 boundary of the unit-mix
+# tables' smallest circulation band, chosen by the user, not a regulation).
+SMALL_PLOT_NO_COMMERCIAL_MAX_FOOTPRINT_M2 = 300.0
 
 _READINESS_RANK: dict[DataReadiness, int] = {
     "missing": 0,
@@ -125,10 +157,128 @@ def _apportion_units(total_units: int, shares: list[tuple[str, float]]) -> dict[
     return bases
 
 
+def _fill_and_enlarge(
+    counts: dict[str, int],
+    net_sellable_m2: float,
+    typology_ids: list[str],
+    typologies_by_id: dict,
+) -> tuple[list[UnitAllocation], float]:
+    """Uses up net area the base apportionment left over (user decision
+    2026-11-10: "add units that fit, enlarge units within their range").
+
+    1. FILL: while a unit of this level's mix still fits the leftover at its
+       typical area, add the LARGEST one that fits.
+    2. ENLARGE: spread what is still left across all units, growing each
+       typology from its typical area toward (never beyond) its max, in
+       proportion to each typology's headroom.
+
+    3. SHRINK -- LAST RESORT ONLY (user decision 2026-11-10, "allow
+       shrinking", prompted by CASA-MAA-001's one-flat floors). Tried only
+       when area is STILL left after every unit is at its max, i.e. when
+       enlarging cannot absorb the leftover. One attempt, never repeated:
+       add one unit of the mix's smallest typology with all units shrunk
+       toward (never below) their min; if that does not fit, retry once
+       with the largest unit swapped for the next smaller typology of the
+       mix. Accepted only if the units fit at their minimum sizes. Units
+       are then sized evenly between min and typical to use the net area.
+       It is deliberately NOT applied when enlarging already uses the
+       area: otherwise every floor would be repacked with minimum-size
+       units. Dar Sala is untouched (its sizes are fixed; nothing fits).
+
+    Never adds a typology that is not in the level's mix. Returns
+    (units, allocated_area_m2).
+    """
+    area_range = {tid: typologies_by_id[tid].net_area_m2 for tid in typology_ids}
+
+    def total(cs: dict[str, int], attr: str) -> float:
+        return sum(c * getattr(area_range[tid], attr) for tid, c in cs.items())
+
+    counts = {tid: c for tid, c in counts.items() if c > 0}
+
+    # 1. FILL
+    while True:
+        spare = net_sellable_m2 - total(counts, "typical")
+        fits = [tid for tid in typology_ids if area_range[tid].typical <= spare + 1e-9]
+        if not fits:
+            break
+        tid = max(fits, key=lambda t: (area_range[t].typical, t))
+        counts[tid] = counts.get(tid, 0) + 1
+
+    # 3. SHRINK (decided before sizing; see docstring for why it is last resort)
+    leftover = net_sellable_m2 - total(counts, "typical")
+    total_headroom = total(counts, "max") - total(counts, "typical")
+    if counts and leftover > total_headroom + 1e-9:
+        squeezed = _squeeze_one_more_unit(counts, net_sellable_m2, typology_ids, area_range)
+        if squeezed is not None:
+            counts = squeezed
+
+    # 2. ENLARGE (or, after a successful shrink, size between min and typical)
+    typical_total = total(counts, "typical")
+    min_total = total(counts, "min")
+    if typical_total > net_sellable_m2 + 1e-9 and min_total <= net_sellable_m2 + 1e-9 \
+            and typical_total > min_total:
+        f = (net_sellable_m2 - min_total) / (typical_total - min_total)
+        size = lambda r: r.min + (r.typical - r.min) * f  # noqa: E731
+    elif typical_total > net_sellable_m2 + 1e-9:
+        # Base apportionment overshot the net area and the units cannot shrink
+        # enough (pre-existing behaviour, e.g. Dar Sala's ground floor with
+        # fixed unit sizes): keep typical sizes; unallocated goes negative.
+        size = lambda r: r.typical  # noqa: E731
+    else:
+        headroom = total(counts, "max") - typical_total
+        spare = net_sellable_m2 - typical_total
+        g = min(1.0, spare / headroom) if headroom > 0 and spare > 0 else 0.0
+        size = lambda r: r.typical + (r.max - r.typical) * g  # noqa: E731
+
+    units: list[UnitAllocation] = []
+    allocated = 0.0
+    for tid in sorted(counts):
+        r = area_range[tid]
+        # floor to 2 decimals so the units can never exceed the net area
+        area = max(r.min, math.floor(size(r) * 100 + 1e-6) / 100)
+        if area == int(area) and isinstance(r.typical, int):
+            area = int(area)
+        units.append(UnitAllocation(typology=tid, count=counts[tid], avg_area_m2=area))
+        allocated += counts[tid] * area
+    return units, allocated
+
+
+def _squeeze_one_more_unit(
+    counts: dict[str, int], net_sellable_m2: float, typology_ids: list[str], area_range: dict
+) -> dict[str, int] | None:
+    """One more unit at minimum sizes, with at most one swap. See _fill_and_enlarge."""
+    def fits(cs: dict[str, int]) -> bool:
+        return sum(c * area_range[t].min for t, c in cs.items()) <= net_sellable_m2 + 1e-9
+
+    smallest = min(typology_ids, key=lambda t: (area_range[t].min, t))
+
+    def plus_smallest(cs: dict[str, int]) -> dict[str, int]:
+        return {**cs, smallest: cs.get(smallest, 0) + 1}
+
+    candidate = plus_smallest(counts)
+    if fits(candidate):
+        return candidate
+
+    by_size = sorted(typology_ids, key=lambda t: (area_range[t].typical, t))
+    largest = max(counts, key=lambda t: (area_range[t].typical, t))
+    position = by_size.index(largest)
+    if position == 0:
+        return None
+    smaller = by_size[position - 1]
+    swapped = dict(counts)
+    swapped[largest] -= 1
+    if swapped[largest] == 0:
+        del swapped[largest]
+    swapped[smaller] = swapped.get(smaller, 0) + 1
+    candidate = plus_smallest(swapped)
+    return candidate if fits(candidate) else None
+
+
 def _compute_level_units(
     gross_gfa_m2: float,
     shares: list[tuple[str, float]],
     typologies_by_id: dict,
+    circulation_allowance_pct: float | None = None,
 ) -> tuple[list[UnitAllocation], float, float]:
     total_share = sum(s for _, s in shares)
     if total_share <= 0:
@@ -139,6 +289,8 @@ def _compute_level_units(
         s * typologies_by_id[tid].efficiency_ratio for tid, s in normalized
     )
     net_sellable_m2 = gross_gfa_m2 * weighted_efficiency
+    if circulation_allowance_pct is not None:
+        net_sellable_m2 *= 1 - circulation_allowance_pct
 
     weighted_avg_typical = sum(
         s * typologies_by_id[tid].net_area_m2.typical for tid, s in normalized
@@ -163,15 +315,9 @@ def _compute_level_units(
         return [], net_sellable_m2, 0.0
 
     counts = _apportion_units(total_units, normalized)
-    units = []
-    allocated_gfa_m2 = 0.0
-    for tid in sorted(counts):
-        count = counts[tid]
-        if count <= 0:
-            continue
-        typical = typologies_by_id[tid].net_area_m2.typical
-        units.append(UnitAllocation(typology=tid, count=count, avg_area_m2=typical))
-        allocated_gfa_m2 += count * typical
+    units, allocated_gfa_m2 = _fill_and_enlarge(
+        counts, net_sellable_m2, [tid for tid, _ in normalized], typologies_by_id
+    )
     return units, net_sellable_m2, allocated_gfa_m2
 
 
@@ -216,7 +362,23 @@ def compute_massing_program(
     readiness_seen: list[DataReadiness] = []
     limitations: list[str] = []
 
-    if has_typical:
+    # Circulation allowance for this footprint's size band (None when the
+    # city's table has no band or no number -- then nothing is deducted).
+    circ_band = _circulation_band_for_footprint(
+        unit_mix.circulation_allowances, envelope.footprint_area_m2
+    )
+    circulation_pct = circ_band.circulation_allowance_pct if circ_band is not None else None
+
+    # Small plots have no commercial ground floor (user decision 2026-11-10):
+    # the ground floor is residential and takes the typical-floor mix.
+    ground_conv = level_use_by_role.get("ground_floor")
+    ground_is_commercial = ground_conv is not None and "commercial" in ground_conv.default_use.lower()
+    small_plot_residential_ground = (
+        ground_is_commercial
+        and envelope.footprint_area_m2 < SMALL_PLOT_NO_COMMERCIAL_MAX_FOOTPRINT_M2
+    )
+
+    if has_typical or small_plot_residential_ground:
         typical_shares, typology_mix_source, typical_readiness = _typical_floor_shares(
             unit_mix, project_intention
         )
@@ -230,6 +392,19 @@ def compute_massing_program(
     else:
         typical_shares, typology_mix_source = [], "city_unit_mix_conventions"
 
+    if small_plot_residential_ground:
+        limitations.append(
+            f"Small plot (floor {envelope.footprint_area_m2:g} m2 < "
+            f"{SMALL_PLOT_NO_COMMERCIAL_MAX_FOOTPRINT_M2:g} m2): no commercial ground floor "
+            f"-- ground floor is residential with the typical-floor unit mix"
+        )
+    elif ground_is_commercial:
+        limitations.append(
+            f"Ground floor is labelled '{ground_conv.default_use}' but NO commercial area is "
+            f"reserved -- its size is not defined yet, so the whole net area is allocated to "
+            f"residential units"
+        )
+
     levels: list[LevelProgram] = []
     total_above_ground_units = 0
 
@@ -237,6 +412,9 @@ def compute_massing_program(
         if role == "typical_floor":
             shares = typical_shares
             conv = level_use_by_role.get(role)
+        elif role == "ground_floor" and small_plot_residential_ground:
+            shares = typical_shares
+            conv = None
         else:
             conv = level_use_by_role.get(role)
             if conv is None:
@@ -253,10 +431,13 @@ def compute_massing_program(
 
         gross_gfa_m2 = envelope.footprint_area_m2
         units, net_sellable_m2, allocated_gfa_m2 = _compute_level_units(
-            gross_gfa_m2, shares, typologies_by_id
+            gross_gfa_m2, shares, typologies_by_id, circulation_pct
         )
 
-        use_str = conv.default_use if conv is not None else role
+        if role == "ground_floor" and small_plot_residential_ground:
+            use_str = "residential"
+        else:
+            use_str = conv.default_use if conv is not None else role
         levels.append(
             LevelProgram(
                 level=level_index,
@@ -289,21 +470,19 @@ def compute_massing_program(
 
     levels.sort(key=lambda l: l.level)
 
-    circ_band = _circulation_band_for_footprint(
-        unit_mix.circulation_allowances, envelope.footprint_area_m2
-    )
     if circ_band is None:
         limitations.append(
             f"No circulation_allowance band covers footprint_area_m2="
-            f"{envelope.footprint_area_m2} for city='{unit_mix.city}'"
+            f"{envelope.footprint_area_m2} for city='{unit_mix.city}' -- no circulation "
+            f"deduction applied (efficiency ratio only)"
         )
     else:
         readiness_seen.append(circ_band.readiness)
         if circ_band.circulation_allowance_pct is None:
             limitations.append(
                 f"circulation_allowance_pct missing for the matching footprint band in "
-                f"city='{unit_mix.city}' (not applied to unit-count math in this version "
-                f"regardless -- see module docstring)"
+                f"city='{unit_mix.city}' -- no circulation deduction applied (efficiency "
+                f"ratio only; see module docstring)"
             )
 
     top_floor_conv = level_use_by_role.get("top_floor")

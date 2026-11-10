@@ -35,8 +35,25 @@ VERIFIED against CASA-MAA-001 (Maarif, 188 sqm, width=12 depth=16):
     realized_height             = 4 x 3.6 = 14.4 -> matches the other implementation's
                                     reported 14.0 (floor()'d)
 
+NOTE ON "R+N" LABELS (added 2026-11-10 -- no formula changed): max_levels
+counts above-ground levels INCLUDING the ground floor. The user confirmed
+R+N = ground + N upper floors = N+1 levels, so max_levels=4 is "R+3", not
+"R+4". Wherever this docstring, tests/test_envelope.py or older docs say a
+benchmark "matches R+4 / R+3 / R+3", read it as a match on LEVEL COUNT
+(4 / 3 / 3) against the second implementation's output -- i.e. R+3 / R+2 /
+R+2 in the correct notation. The user also clarified that the Casablanca
+test plots are older buildings that do not follow current zoning, so these
+are cross-implementation checks, not comparisons with surveyed buildings.
+One open consequence, NOT acted on: the zone cap is digitized from "R+10
+zone" as max_levels=10; read literally R+10 is 11 levels (36 m / 11 =
+3.27 m per floor instead of 3.6). It does not change the floor count of
+any GFA-bound plot, but it would change floor-to-floor height -- needs the
+user/zoning source before touching config_loader.py.
+
 NOTE ON AXIS ASSIGNMENT: front/rear setbacks reduce width_m, side
-setbacks reduce depth_m (both sides). This was reverse-engineered from a
+setbacks reduce depth_m (both sides). In other words width_m is the
+FRONT-TO-BACK dimension and depth_m runs ALONG THE STREET; the Design Brief
+restates them as front_to_back_m / street_frontage_m (schema 1.1). This was reverse-engineered from a
 second implementation's verified output, not derived from first
 principles -- it may not generalize to every plot orientation. Revisit
 if a future test plot's numbers don't reconcile under this assignment.

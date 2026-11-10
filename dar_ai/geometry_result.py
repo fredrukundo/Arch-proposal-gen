@@ -34,10 +34,11 @@ pass/fail verdict -- Python decides that, against the brief.
 
 `outline` fields (closed polygons as [[x, y], ...] in metres, last point not
 repeated) are OPTIONAL in schema 1.0. They let Python re-measure areas and
-overlaps independently later; a result without them is still valid. The
-coordinate frame (origin, which axis is the street edge) is NOT yet defined
--- it depends on the open "which plot edge is the street" question in
-handoff/c2_grasshopper/README.md.
+overlaps independently later; a result without them is still valid. Axes:
+x along the street, y from front to back (the brief's street_frontage_m /
+front_to_back_m, schema 1.1); footprint.width_m is the size along the
+street and depth_m the size front to back. The origin corner is not fixed
+yet.
 
 Top-level/nested keys starting with "_" are free-form comments and ignored.
 Any other unknown key is rejected, so a misspelt field fails loudly instead

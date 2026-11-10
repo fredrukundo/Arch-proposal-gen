@@ -21,7 +21,10 @@ from typing import Any, Literal
 from .massing_schemas import LevelRole, NetAreaRange
 from .schemas import DataReadiness
 
-DESIGN_BRIEF_SCHEMA_VERSION = "1.0"
+# 1.1 (2026-11-10): site gains explicit street-frontage / front-to-back
+# fields; core_width_m / core_depth_m are resolved for lift vs. no lift; two
+# new core rules (core_*_no_elevator_m).
+DESIGN_BRIEF_SCHEMA_VERSION = "1.1"
 
 RuleStatus = Literal["verified", "configured", "estimated", "requires_review"]
 RULE_STATUSES: tuple[str, ...] = ("verified", "configured", "estimated", "requires_review")
@@ -57,6 +60,11 @@ RULE_SPECS: dict[str, dict[str, RuleKind]] = {
         "elevator_required": "boolean",
         "core_width_m": "positive_number",
         "core_depth_m": "positive_number",
+        # Stair-only core, used when elevator_required resolves to false. In a
+        # BRIEF, core_width_m / core_depth_m always hold the size for THIS
+        # building (build_design_brief swaps these in when there is no lift).
+        "core_width_no_elevator_m": "positive_number",
+        "core_depth_no_elevator_m": "positive_number",
     },
     "circulation": {
         "corridor_typology": ("choice", ("point_access", "single_loaded", "double_loaded")),
@@ -144,6 +152,17 @@ class BriefSite:
     buildable_depth_m: float
     footprint_area_m2: float     # GOVERNING footprint (Phase A) -- may be smaller than the rectangle
     footprint_source: Literal["ces", "setback"]
+    # ORIENTATION, stated explicitly (schema 1.1). Phase A subtracts the
+    # front and rear setbacks from `width_m` and the side setbacks from
+    # `depth_m` (envelope.py), so in this model `width_m` is the dimension
+    # PERPENDICULAR to the street (front to back) and `depth_m` runs ALONG
+    # the street. These four fields restate the same numbers under
+    # unambiguous names -- nothing is recomputed. Use these, not width/depth,
+    # to orient the plan.
+    street_frontage_m: float = 0.0              # = depth_m
+    front_to_back_m: float = 0.0                # = width_m
+    buildable_street_frontage_m: float = 0.0    # = buildable_depth_m
+    buildable_front_to_back_m: float = 0.0      # = buildable_width_m
 
 
 @dataclass(frozen=True)

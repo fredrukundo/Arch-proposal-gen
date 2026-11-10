@@ -140,6 +140,54 @@ def _resolve_height_schedules(
     return resolved
 
 
+def _resolve_core_for_elevator(
+    rules: dict[str, dict[str, RuleValue]]
+) -> dict[str, dict[str, RuleValue]]:
+    """When this building has no elevator, core_width_m / core_depth_m take the
+    stair-only values (core_*_no_elevator_m), so a brief's core size is always
+    the one for THIS building. Call after height schedules are resolved."""
+    core = rules["core"]
+    if core["elevator_required"].value is not False:
+        return rules
+    core = dict(core)
+    for target, source in (
+        ("core_width_m", "core_width_no_elevator_m"),
+        ("core_depth_m", "core_depth_no_elevator_m"),
+    ):
+        src = core[source]
+        note = (
+            f"Resolved for a building WITHOUT an elevator: taken from core.{source} "
+            f"(the with-elevator value was {core[target].value!r})."
+        )
+        core[target] = dataclasses.replace(
+            src, notes=f"{src.notes} {note}" if src.notes else note
+        )
+    return {**rules, "core": core}
+
+
+def _area_budget_reasons(program: DevelopmentProgram, rules: dict[str, dict[str, RuleValue]]) -> list[str]:
+    """Flags any above-ground level whose allocated unit area plus the core
+    area exceeds the level's gross floor area -- a NECESSARY condition only
+    (walls, landings and corridors need room too), so a flag is a real
+    conflict between the unit program and the core rule, never an opinion."""
+    core_w, core_d = rules["core"]["core_width_m"].value, rules["core"]["core_depth_m"].value
+    if core_w is None or core_d is None:
+        return []
+    core_area = core_w * core_d
+    reasons = []
+    for lvl in program.levels:
+        if lvl.allocated_unit_area_m2 is None:
+            continue
+        needed = lvl.allocated_unit_area_m2 + core_area
+        if needed > lvl.gross_floor_area_m2 + 1e-9:
+            reasons.append(
+                f"Level {lvl.level}: units ({lvl.allocated_unit_area_m2:g} m²) + core "
+                f"({core_w:g} x {core_d:g} m = {core_area:g} m²) = {needed:g} m² exceeds the "
+                f"{lvl.gross_floor_area_m2:g} m² floor, before walls and circulation."
+            )
+    return reasons
+
+
 def load_arch_rules(path: str | Path) -> ArchRuleLibrary:
     path = Path(path)
     with path.open(encoding="utf-8") as f:
@@ -263,6 +311,7 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
     ]
 
     brief_rules = _resolve_height_schedules(rules.rules, program.building.above_ground_levels)
+    brief_rules = _resolve_core_for_elevator(brief_rules)
 
     rules_requiring_review = [
         f"{family}.{name}"
@@ -295,6 +344,7 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
     reasons.extend(
         _rule_feasibility_reasons(brief_rules, env.buildable_width_m, env.buildable_depth_m)
     )
+    reasons.extend(_area_budget_reasons(program, brief_rules))
     frontage = brief_rules["unit_placement"]["frontage_preference"].value
     if frontage is not None:
         unranked = [t.typology_id for t in program.typologies if t.typology_id not in frontage]
@@ -324,6 +374,10 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
             buildable_depth_m=env.buildable_depth_m,
             footprint_area_m2=env.footprint_area_m2,
             footprint_source=env.footprint_source,
+            street_frontage_m=program.plot.depth_m,
+            front_to_back_m=program.plot.width_m,
+            buildable_street_frontage_m=env.buildable_depth_m,
+            buildable_front_to_back_m=env.buildable_width_m,
         ),
         building=BriefBuilding(
             above_ground_levels=program.building.above_ground_levels,
