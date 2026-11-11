@@ -125,8 +125,24 @@ come from the user, their architects, or a cited regulation, each with a
   section). No cost/revenue/GDV logic in this repo; at most a clean export.
 - **"Renovate an old building" means demolish and rebuild.** The plot is
   treated as empty; no keep-and-extend logic.
-- **A computational designer builds the Grasshopper definition** in local
-  Rhino (as the MVP doc says). This repo builds only the Python side.
+- **(REVERSED 2026-11-11) No designer is hired.** The earlier decision ("a
+  computational designer builds the Grasshopper definition; this repo builds
+  only the Python side") no longer holds. The user's goal is a tool/agent
+  that generates the typical floor plan automatically, with an architect
+  only verifying the final result. User decisions 2026-11-11: the layout
+  logic is written in Python in this repo; Rhino/Grasshopper (Rhino 9 is
+  installed on the user's PC, not yet tested from here) is called
+  automatically to draw, and later for 3D. First deliverable is page 3 of
+  the Dar Sala deck: Floor Plan (Level 1) + the LEVELS DETAILS table in
+  exactly that table's format; the rest of page 3 and other pages later.
+  Room lists per unit type are to be read from the Dar Sala plan and
+  approved by the user before use (`estimated`). This deviates from the MVP
+  doc §8 (layout logic in Grasshopper) — flagged to and chosen by the user.
+  Text below that says "built by a computational designer" / "hand-off
+  pack for the designer" pre-dates this; the brief, the Geometry Result
+  contract and QC Layer 2 stay in use as the generator's input, output and
+  check. An AI model must not draw plans freely: rule-based code draws, QC
+  checks, the agent orchestrates.
 - **CASA-MAA-002 is the first Grasshopper test plot** (14 × 24 m footprint =
   buildable rectangle, 4 units per typical floor); 001 and 003 follow.
 
@@ -201,6 +217,203 @@ The user makes all git commits themselves — do not commit or push.
 | 4 | QC Layer 3 + proposal assembly | NOT built |
 | 5 | Export for the financial team | NOT built |
 | 6 | Data-trust decisions (Salé mix, 8 estimated rules, Discrepancy #2) | waiting on the user/architects |
+| 7 | Page-3 LEVELS DETAILS table: `dar_ai/levels_details.py` (`build_levels_details`, presentation only), written by `scripts/generate_plot_report.py` as `output/<plot_id>.levels_details.html` / `.json`; `scripts/build_dar_sala_reference_table.py` (comparison with the deck's page 3 on the hand-built Dar Sala fixture); `tests/test_levels_details.py` | BUILT 2026-11-11 |
+| 8 | Rhino connection test: `scripts/rhino_smoke_test.py [--test draw|grasshopper]` starts Rhino with `rhino/draw_test.py` / `rhino/grasshopper_test.py` (scripts that run INSIDE Rhino), results in `output/rhino_test/` | BUILT + PASSED 2026-11-11 on the user's PC |
+| 9 | Room lists per unit type: `unit_room_programs` in `data/arch_rules/affordable_midrise.json` (rule library v0.5), carried into the brief as `unit_modules[].room_program` (brief schema 1.3); reading of the Dar Sala plan in `docs/room_lists/README.md` | BUILT 2026-11-11 |
+| 10 | Floor-plan generator step 1 — block plan: `dar_ai/floorplan_generator.py` (`generate_geometry_result`), `dar_ai/floorplan_drawing.py` (SVG + the job handed to Rhino), `dar_ai/rhino_runner.py`, `rhino/draw_plan.py`, `scripts/generate_floorplan.py <plot> [--rhino]` → `output/<plot>.geometry.json` / `.qc.json` / `.plan.svg` (+ `.plan.pdf/.dxf/.3dm`), `tests/test_floorplan_generator.py` | BUILT 2026-11-11 — CASA-MAA-002 and 001 placed and pass QC Layer 2 (first real, non-fixture QC runs); 003 reported as not placeable |
+| 11 | Floor-plan generator step 2 — rooms: `dar_ai/room_layout.py` (`layout_unit_rooms`), rooms + windows in the Geometry Result and both drawings, QC check `unit.required_rooms` + new room minimums | BUILT 2026-11-11 (Checkpoint A: rooms, partitions, windows; Checkpoint B: doors with a reachability check, dimension chains) |
+| 12 | Architectural Proposal sheet (page 3 of the deck): `dar_ai/proposal_sheet.py` (`render_proposal_sheet_svg`, presentation only), `scripts/generate_proposal_sheet.py <plot> [--title ...]` → `output/<plot>.proposal.svg` / `.pdf` / `.png`, `tests/test_proposal_sheet.py` | BUILT 2026-11-11 |
+
+Bucket 7 notes: the table reproduces the deck's layout (identical consecutive
+levels merged as "(Level 1)x4", units "1x4", gross "(440.50)x4"; no total
+row). Levels merge on content, not `level_role`. A commercial ground floor is
+one "Commercial" line (no units; Total = the commercial gross area); unit
+names are the city table's `label`s — both accepted by the user 2026-11-11.
+On the Dar Sala fixture the typical and top rows match page 3 exactly; the 7
+remaining cell differences are known and pinned by a test, NOT to be tuned
+away: the three floor-area cells (model uses one footprint per level and a
+rule-based parking area; the architect drew 411.02 / 336.20 / 538.40) and the
+ground-floor unit count (model 2 Apart.A + 3 studios vs. the deck's 1 + 2 —
+`sale.json`'s documented ground-floor source conflict).
+`output/DAR-SALA-REFERENCE.levels_details.html` is a labelled reference
+comparison, not a zoning result.
+
+Bucket 8 findings (2026-11-11, Rhino 9.0.26300 on the user's PC):
+- One command opens Rhino, runs a script, saves a .3dm, exports PDF + DXF and
+  closes: ~15 s, no clicks. Works via
+  `Rhino.exe /nosplash /notemplate /runscript="-_RunPythonScript <path>"`.
+  The `/runscript` value must NOT contain inner double quotes (the script then
+  silently never runs and Rhino stays open) — so script paths with spaces are
+  not supported yet. Parameters go through a job JSON whose path is in the
+  `DARAI_RHINO_JOB` environment variable.
+- Grasshopper can be driven the same way: load it, open a `.gh`, set inputs
+  from the brief, solve, read outputs (18 s). The test definition is trivial
+  (two numbers multiplied) and built in code — it is NOT a design tool.
+- NOT headless: a Rhino window opens for each run. `RhinoCode.exe` only talks
+  to an already-open Rhino with its script server started. Fine on this PC;
+  a server (Rhino.Compute / Rhino.Inside) is a later topic.
+- **Licence: this Rhino is an EVALUATION copy ("85 Days Remaining" on
+  2026-11-11, i.e. until about 2027-02-04).** After that the Rhino step stops
+  working unless a licence is bought. Told the user. This is one reason the
+  layout logic stays in Python and Rhino is only the drawing step.
+- Scripts in `rhino/` run under Rhino's IronPython 2 (also written to be
+  valid Python 3): no f-strings or type hints there. They must contain no
+  layout logic and compute nothing the brief does not already state.
+- The Rhino tests are not part of the regular test suites (they need Rhino
+  and open a window).
+
+Bucket 9 notes (room lists, user decisions 2026-11-11, all `estimated`):
+- `studio`: 1 `main_room` (living + sleeping), open kitchen counter
+  (`kitchen`, `enclosed: false`), 1 bathroom — Dar Sala Studio A as read.
+- `apartment_1BR`: living, 1 bedroom, separate kitchen, 1 bathroom, 1
+  separate `toilet` — Dar Sala Appart Type A (the user chose it over a
+  reduced list, knowing Type A is 72.80 m2 vs. 50-65 m2 here). Its two points
+  the drawing left unclear (kitchen form; what the two wet rooms are) were
+  settled in Bucket 11 by Dar.AI at the user's request — see Bucket 11 notes.
+- `apartment_2BR`: living, 2 bedrooms, separate kitchen, 1 bathroom, 1
+  separate `toilet` — the user's decision on a Dar.AI suggestion, NOT read
+  from a drawing (Dar Sala Type B's list is for 100-110 m2).
+- No balconies for now (no balcony rule or size exists).
+- The room lists say WHICH rooms, not their sizes. `main_room`, `toilet` and
+  an open kitchen counter have no minimum in `room_rules`; do not invent one.
+- The plan has no room names: the reading comes from furniture symbols and is
+  documented, with crops, in `docs/room_lists/README.md`.
+- Typologies without a room list (Sale's `apartment_A`/`apartment_B`/
+  `penthouse`) get `room_program: null` and a review reason.
+- The loader rejects a rule file without `unit_room_programs`, an empty room
+  list, a missing source, an unknown room kind or a bad count.
+
+Bucket 10 notes (block floor plan, 2026-11-11):
+- **The user delegated the layout decisions** ("as an expert architect
+  designer in Morocco, make the right decision"). They are Dar.AI design
+  assumptions, NOT architect-confirmed, written out in the module docstring
+  of `dar_ai/floorplan_generator.py`: landing-access template only (one core,
+  max 2 units on the street side + 2 behind); side walls always blind; larger
+  units on the street (`frontage_preference`); a unit block = its net area =
+  the brief's `target_net_area_m2`; the street row's depth is solved so it
+  fills the frontage, rear units sit against the side walls, and everything
+  the program does not use is gathered in ONE central zone beside the stair
+  and reported as "unassigned common area" (never hidden, never given to a
+  unit); landing depth = `corridor_min_clear_width_m`. Future design choices
+  of this kind: decide, label `estimated`, proceed (business/scope/data-trust
+  decisions still go to the user).
+- **New rule `walls.unit_separating_wall_thickness_m` = 0.20 m** (rule
+  library v0.6, 31 rules, brief schema 1.4), `estimated`: a Dar.AI assumption
+  from general Moroccan practice, not a regulation, architect to confirm.
+  `interior_wall_thickness_m` (0.10) is for partitions INSIDE a dwelling only.
+- `DOOR_CONTACT_MIN_M = 1.0` is a generator heuristic (a unit must share 1 m
+  of wall with the landing), not a brief rule. Doors are assumed at the middle
+  of that wall; travel distance is measured from there.
+- The generator NEVER changes the program. If the template cannot place it,
+  units go to `unplaced_units` (QC fails) and nothing is drawn. Do not add
+  shrinking/stretching of units or of the plate to make a plan "work".
+- Results: CASA-MAA-002 — 2BR 13.17 x 6.02 and 1BR 10.13 x 6.02 on the
+  street, two studios 6.12 x 7.28 at the rear; landing 15.20 m2, core 12.50,
+  walls 27.57, **unassigned 51.31 m2 of 336** (15%). CASA-MAA-001 — two
+  street-to-rear studios either side of the core, unassigned 11.91 m2 of 128.
+  CASA-MAA-003 — not placeable (CES footprint has no shape; 12 units per
+  floor). The unassigned area suggests Phase B's efficiency x circulation
+  stacking is conservative for landing-access buildings; reported to the
+  user, Phase B NOT changed.
+- Drawing: Python SVG and Rhino draw the SAME shape list
+  (`floorplan_drawing.plan_shapes`). `rhino/draw_plan.py` only draws what the
+  job lists. Rhino drawing of plot 002: ~10 s.
+- QC Layer 2 measures what the generator REPORTS; the tests re-check the
+  geometry independently (overlap, containment, wall gaps). Extra drawing
+  data sits under the `_layout` key (outside the contract).
+- Not done: corridor layouts; CES-shaped plates; ground floor; more than 4
+  units per landing; stair flights.
+
+Bucket 11 notes (rooms, Checkpoint A, 2026-11-11) — design decisions again
+delegated to Dar.AI by the user and approved in the plan; all `estimated`,
+none architect-confirmed:
+- **1BR room list settled**: separate closed kitchen; the two wet rooms are
+  one bathroom + one separate WC. No open points remain in any room list.
+- **Rule library v0.7, 40 rules, brief schema 1.5.** New `room_rules`:
+  `kitchen_min_width_m` 1.8, `bathroom_min_width_m` 1.5, `toilet_min_area_m2`
+  1.26, `toilet_min_width_m` 0.9, `main_room_min_area_m2` 21 and
+  `main_room_min_width_m` 3.0 (derived: living + bedroom minimums),
+  `hall_min_width_m` 1.0, `internal_door_width_m` 0.9; new
+  `daylight_openings.window_height_m` 1.4.
+- **Two room templates** (module docstring of `dar_ai/room_layout.py`):
+  "apartment" (entered through the wall opposite the facade: living room
+  full depth at the entrance; night zone = bedrooms on the facade / hall /
+  service band with kitchen, bathroom, WC) and "studio" (main room on the
+  facade; bathroom + open "kitchen / entry" zone at the entrance end). A
+  unit fitting neither gets NO rooms and a warning — never improvised rooms
+  or rooms below a minimum.
+- Spare width is shared between bedrooms and living room in proportion to
+  their minimum widths (changed from the plan's "leftover to the living room
+  first", which left 9 m2 bedrooms beside a 42 m2 living room — told to the
+  user at the checkpoint). Spare service length goes to the kitchen.
+- Rooms + partitions = the unit block exactly; the program's net area is
+  never touched.
+- An open kitchen zone is reported as room type `kitchen_open` (no minimum
+  exists for it); a separate kitchen as `kitchen`. Halls are reported as
+  `hall`.
+- Windows: one per living room / bedroom / main room, on the facade, sized
+  to the 1/6 ratio at `window_height_m`. Kitchens, bathrooms and WCs sit
+  inside the plan with no window; the generator warns that they need a shaft
+  or mechanical ventilation (not a QC finding: the brief only requires
+  openings for bedrooms and living rooms).
+- QC: `unit.required_rooms` (severity = the room list's status) replaces the
+  old "required rooms not checked" note; new minimums added to
+  `_ROOM_MINIMUMS`. The illustrative sample now takes its rooms from the
+  brief's room lists.
+- CASA-MAA-002 result (QC 0 fail / 0 warning): 2BR — living 26.06, bedrooms
+  2 x 13.05, kitchen 10.55, bathroom 3.20, WC 1.62, hall 8.74; 1BR — living
+  28.02, bedroom 16.25, kitchen 4.50, bathroom 3.20, WC 1.62, hall 5.38;
+  studios — main room 32.94, kitchen/entry 8.07, bathroom 3.20.
+- Checkpoint B: doors (`PlacedDoor` in `room_layout.py`) — one entrance per
+  unit where the block layout assumed it, opening into the living room (or a
+  studio's kitchen/entry zone); one door per bedroom, kitchen, bathroom and
+  WC onto the hall, swinging into the room; the hall opens onto the living
+  room without a door; a studio's main room and kitchen zone are open to each
+  other. Width = `internal_door_width_m`, narrower only where the wall is
+  shorter (the 0.90 m-wide WC gets a 0.80 m door, with a warning).
+  `DOOR_INSET_M` 0.10 / `DOOR_MIN_SIDE_M` 0.05 are drawing heuristics, not
+  rules. `unreachable_rooms()` is run on every unit; a unit with a cut-off
+  room gets no rooms and a warning.
+- Doors live under `_layout` (the return contract has no door fields), so QC
+  Layer 2 still lists doors as not checked; reachability is enforced by the
+  generator and its tests, not by QC.
+- Dimension chains (`floorplan_drawing.plan_dimensions`): room widths along
+  the street and rear walls, depths along both sides, and overall sizes;
+  segments under 0.6 m (walls) get a tick, no number. Clear dimensions,
+  inside faces of walls.
+- CASA-MAA-002: 17 doors (4 entrances, 11 internal, 2 hall openings), QC 0
+  fail / 0 warning, Rhino drawing ~9 s.
+- Still not drawn/checked: wet-area stacking, furniture, stair flights.
+
+Bucket 12 notes (proposal sheet, 2026-11-11):
+- One landscape sheet, 1587 x 1123 (the deck's page size), green header and
+  footer like page 3. Panels: Site Plan, Key Figures, Section (schematic),
+  Floor Plan, LEVELS DETAILS, Room Schedule, Floor Area Schedule, Status.
+- **Presentation only.** Every number is read from the program, brief,
+  levels table, layout or QC report; `sheet_facts()`, `status_lines()` and
+  `room_schedule()` are the testable sources of the text. The plan is drawn
+  by `floorplan_drawing.plan_svg_elements`, the SAME code as the standalone
+  plan (refactored out of `render_floor_plan_svg`, output unchanged).
+- **The Status panel is mandatory** and must stay: check result, a
+  PRELIMINARY / estimates / not-for-permit statement, the unassigned area,
+  unventilated wet rooms, the levels table's notes (incl. Discrepancy #2 on
+  Tabriquet plots) and what is missing. Do not remove it to make the sheet
+  look cleaner — the go/no-go decision needs visible uncertainty.
+- `MISSING_PANELS` (isometric view, facade views, interior views, concept
+  text) are NAMED on the sheet, never shown as empty boxes or stand-in
+  images. They need the 3D model (D1), rendering, or the narrative (G).
+- The section is schematic: storey heights to scale from the program's
+  floor-to-floor height, width fixed, the underground level dashed and
+  labelled "depth not defined" (the program has its area, not its depth).
+- The Site Plan replaces the deck's aerial view; Key Figures replaces its
+  concept paragraph (calculated facts only — no narrative text yet).
+- A plot whose floor cannot be laid out still gets a sheet: red Status,
+  "Floor plan not generated for this plot" with the reasons, numbers intact.
+- PDF and PNG come from a hidden Edge/Chrome (`--headless --print-to-pdf`);
+  without a browser only the SVG is written. Rhino is not needed for the
+  sheet. Footer contacts are copied from the deck; the logo is text
+  ("Daba.Dar") until the user supplies an image file. Default title is
+  "<plot_id> — Residential Building" (`--title` overrides).
 
 QC Layer 2 severity policy (user decision 2026-11-10): a finding inherits
 the firmness of what it was checked against — contradiction of the program/
@@ -222,7 +435,10 @@ never treat it as evidence about a design.
 **Still open (do not resolve by guessing; listed in
 `handoff/c2_grasshopper/README.md`):**
 
-1. The room list per unit typology (the brief has room minimums only).
+1. (Settled 2026-11-11, Buckets 9 and 11) Room lists exist for `studio`,
+   `apartment_1BR`, `apartment_2BR`, with no open points. Still open: room
+   lists for Sale's typologies, and architect confirmation of every
+   `estimated` list, room minimum and layout assumption.
 2. (Settled 2026-11-10) Commercial area on larger plots: whole ground floor.
    Still undefined: how much of that floor the residential entrance/core
    takes, and any parking rule for the commercial space.
@@ -310,7 +526,10 @@ never treat it as evidence about a design.
   `python3 tests/test_envelope.py`, `python3 tests/test_massing.py`,
   `python3 tests/test_design_brief.py`,
   `python3 tests/test_geometry_result.py`,
-  `python3 tests/test_floorplan_qc.py`.
+  `python3 tests/test_floorplan_qc.py`,
+  `python3 tests/test_levels_details.py`,
+  `python3 tests/test_floorplan_generator.py`,
+  `python3 tests/test_proposal_sheet.py`.
 - `handoff/c2_grasshopper/briefs/` and `program_summary.md` are generated
   by `scripts/build_handoff_pack.py` — never hand-edit them. Bump
   `GEOMETRY_RESULT_SCHEMA_VERSION` on any breaking return-contract change.
