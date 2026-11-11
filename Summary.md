@@ -221,6 +221,22 @@ investigate, not something to quietly force into agreement.
 | `dar_ai/floorplan_qc.py` | Checks a returned floor plan against the design brief and lists failures and warnings. |
 | `scripts/run_floorplan_qc.py` | One command to run those checks on a returned file and save the report. |
 | `tests/test_floorplan_qc.py` | Automated checks that each kind of broken floor plan is caught with the right severity. |
+| `dar_ai/levels_details.py` | Arranges the unit program into the "Levels Details" table shown on page 3 of the Dar Sala deck. It only rearranges numbers; it calculates nothing new. |
+| `output/<plot>.levels_details.html` | That table for one plot, ready to open in a browser or print. |
+| `scripts/build_dar_sala_reference_table.py` | Builds the table for the real Dar Sala building size and lists every cell that differs from the architect's table. |
+| `tests/test_levels_details.py` | Automated checks that the table matches the page-3 layout and the program's numbers. |
+| `dar_ai/floorplan_generator.py` | Places the stair, the landing and one measured block per apartment on a floor, by fixed rules from the design brief. It never changes the apartment program; if it cannot place it, it says so. |
+| `dar_ai/room_layout.py` | Divides each apartment block into its rooms (living room, bedrooms, hall, kitchen, bathroom, WC) with internal walls and windows, following the room lists. If an apartment cannot be divided properly it is left undivided with a warning. |
+| `dar_ai/floorplan_drawing.py`, `rhino/draw_plan.py` | Draw that plan: once as a picture made by the program itself, once by Rhino (PDF, DXF and Rhino file). |
+| `scripts/generate_floorplan.py` | One command: generate the floor plan of a plot, check it, and draw it. |
+| `output/<plot>.plan.svg` / `.plan.pdf` | The generated floor plan of a plot. |
+| `tests/test_floorplan_generator.py` | Automated checks that the generated plan has the right apartments and sizes, nothing overlaps, and impossible cases are reported instead of drawn. |
+| `dar_ai/proposal_sheet.py`, `scripts/generate_proposal_sheet.py` | Put everything on one page in the Daba.Dar look, like page 3 of the Dar Sala deck: floor plan, Levels Details table, site plan, section, key figures and a status box saying what is estimated or missing. |
+| `output/<plot>.proposal.pdf` | That page for one plot — the file to show. |
+| `docs/room_lists/` | The reading of the architect's Dar Sala floor plan: which rooms each apartment type contains, with images, and the decisions taken. |
+| `scripts/rhino_smoke_test.py` | One command that opens Rhino, has it draw and export a test outline (or run a small Grasshopper file), and closes it. Proves the program can drive Rhino without anyone clicking. |
+| `rhino/` | The small scripts that run inside Rhino for that test. |
+| `output/rhino_test/` | The files Rhino produced in the test (drawing, PDF, DXF, Grasshopper file) and the test reports. |
 
 ## What's next
 
