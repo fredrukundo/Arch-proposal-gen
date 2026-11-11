@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "plot_id": "CASA-MAA-001",
+  "rows": [
+    {
+      "levels": [
+        -1
+      ],
+      "repeat": 1,
+      "level_label": "Level -1",
+      "use": "parking",
+      "lines": [
+        {
+          "space_typology": "Parking",
+          "typology_id": null,
+          "units_per_level": null,
+          "average_area_m2": null,
+          "total_area_m2": null,
+          "units_text": ""
+        }
+      ],
+      "gross_floor_area_per_level_m2": 117.65,
+      "gross_floor_area_text": "117.65"
+    },
+    {
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "repeat": 4,
+      "level_label": "(Level 0)x4",
+      "use": "residential",
+      "lines": [
+        {
+          "space_typology": "Studio",
+          "typology_id": "studio",
+          "units_per_level": 2,
+          "average_area_m2": 41.62,
+          "total_area_m2": 332.96,
+          "units_text": "2x4"
+        }
+      ],
+      "gross_floor_area_per_level_m2": 128.0,
+      "gross_floor_area_text": "(128.00)x4"
+    }
+  ],
+  "total_units": 8,
+  "notes": [
+    "Unit sizes and unit mix are 'estimated' inputs; unit counts are indicative.",
+    "Total Gross Floor Area uses one floor size for every above-ground level (the buildable footprint) and a rule-based parking area."
+  ],
+  "column_headers": [
+    "Levels",
+    "Space Typology",
+    "Units",
+    "Average Surface / Unit",
+    "Total",
+    "Total Gross Floor Area (m²)"
+  ]
+}
