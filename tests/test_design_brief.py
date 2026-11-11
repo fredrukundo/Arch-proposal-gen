@@ -474,6 +474,102 @@ def test_report_labels_levels_as_r_plus_n_minus_1():
     _pass("test_report_labels_levels_as_r_plus_n_minus_1", built["explanation"])
 
 
+def test_room_lists_are_carried_into_the_brief_unchanged():
+    """Each unit module states its rooms exactly as the rule library has
+    them (user decisions 2026-11-11, docs/room_lists/README.md)."""
+    rules = load_arch_rules(ARCH_RULES_PATH)
+    _, brief = _program_and_brief("CASA-MAA-002")
+    got = {
+        m.typology_id: [(r.room_type, r.count, r.enclosed) for r in m.room_program.rooms]
+        for m in brief.unit_modules
+    }
+    assert got == {
+        "studio": [("main_room", 1, None), ("kitchen", 1, False), ("bathroom", 1, None)],
+        "apartment_1BR": [("living", 1, None), ("bedroom", 1, None), ("kitchen", 1, True),
+                          ("bathroom", 1, None), ("toilet", 1, None)],
+        "apartment_2BR": [("living", 1, None), ("bedroom", 2, None), ("kitchen", 1, True),
+                          ("bathroom", 1, None), ("toilet", 1, None)],
+    }, got
+    for m in brief.unit_modules:
+        assert m.room_program == rules.unit_room_programs[m.typology_id], m.typology_id
+        assert m.room_program.status == "estimated" and m.room_program.source, m.typology_id
+    as_dict = design_brief_to_dict(brief)
+    assert as_dict["unit_modules"][0]["room_program"]["rooms"], as_dict["unit_modules"][0]
+    _pass("test_room_lists_are_carried_into_the_brief_unchanged")
+
+
+def test_room_list_open_points_route_the_brief_to_review():
+    """An undecided kitchen form or an open point in a room list must appear
+    as a review reason, never be silently settled. (The real lists have had
+    none since the 1BR points were decided on 2026-11-11, so this mutates a
+    copy of the rule file.)"""
+    _, brief = _program_and_brief("CASA-MAA-002")
+    assert not any("Room list" in r for r in brief.review.reasons), brief.review.reasons
+
+    def mutate(raw):
+        one_br = raw["unit_room_programs"]["apartment_1BR"]
+        next(r for r in one_br["rooms"] if r["room_type"] == "kitchen")["enclosed"] = None
+        one_br["open_points"] = ["the two wet rooms need confirming."]
+
+    path = _write_rules(mutate)
+    try:
+        _, program = _report_mod.build_report("CASA-MAA-002")
+        flagged = build_design_brief(program, load_arch_rules(path))
+        _, studio_program = _report_mod.build_report("CASA-MAA-001")
+        studio_brief = build_design_brief(studio_program, load_arch_rules(path))
+    finally:
+        path.unlink()
+    reasons = flagged.review.reasons
+    assert any("apartment_1BR" in r and "kitchen form" in r for r in reasons), reasons
+    assert any("apartment_1BR" in r and "two wet rooms" in r for r in reasons), reasons
+    assert not any("Room list for 'studio'" in r for r in reasons), reasons
+    # A program without the 1BR (CASA-MAA-001 is all studios) carries no such reason.
+    assert not any("Room list" in r for r in studio_brief.review.reasons), studio_brief.review.reasons
+    _pass("test_room_list_open_points_route_the_brief_to_review")
+
+
+def test_typology_without_room_list_is_flagged():
+    """Sale's typology ids (apartment_A, ...) have no room list in this rule
+    set: the module carries room_program=None and the brief says so."""
+    _, brief = _program_and_brief("SALE-BAB-002")
+    missing = [m.typology_id for m in brief.unit_modules if m.room_program is None]
+    assert missing, [m.typology_id for m in brief.unit_modules]
+    for typology_id in missing:
+        assert any(f"No room list for typology_id '{typology_id}'" in r for r in brief.review.reasons), (
+            typology_id, brief.review.reasons
+        )
+    _pass("test_typology_without_room_list_is_flagged", f"flagged: {missing}")
+
+
+def test_loader_rejects_bad_room_lists():
+    def expect_rejected(mutate, fragment):
+        path = _write_rules(mutate)
+        try:
+            load_arch_rules(path)
+        except ArchRulesError as e:
+            assert fragment in str(e), (fragment, str(e))
+        else:
+            raise AssertionError(f"loader accepted a rule file that should fail: {fragment}")
+        finally:
+            path.unlink()
+
+    def studio(raw):
+        return raw["unit_room_programs"]["studio"]
+
+    expect_rejected(lambda raw: raw.pop("unit_room_programs"), "unit_room_programs")
+    expect_rejected(lambda raw: studio(raw).update(rooms=[]), "non-empty room list")
+    expect_rejected(lambda raw: studio(raw).update(source=""), "no source")
+    expect_rejected(lambda raw: studio(raw).update(status="requires_review"), "status=")
+    expect_rejected(lambda raw: studio(raw)["rooms"][0].update(room_type="ballroom"), "unknown room_type")
+    expect_rejected(lambda raw: studio(raw)["rooms"][0].update(count=0), "whole number >= 1")
+    expect_rejected(lambda raw: studio(raw)["rooms"][0].update(count=1.5), "whole number >= 1")
+    expect_rejected(lambda raw: studio(raw)["rooms"][0].update(enclosed=True), "kitchen only")
+    expect_rejected(
+        lambda raw: studio(raw)["rooms"].append({"room_type": "bathroom", "count": 1}), "listed twice"
+    )
+    _pass("test_loader_rejects_bad_room_lists")
+
+
 if __name__ == "__main__":
     tests = [
         test_program_packages_phase_ab_without_recompute,
@@ -497,6 +593,10 @@ if __name__ == "__main__":
         test_brief_states_street_orientation_explicitly,
         test_report_labels_levels_as_r_plus_n_minus_1,
         test_commercial_ground_floor_is_carried_to_program_and_brief,
+        test_room_lists_are_carried_into_the_brief_unchanged,
+        test_room_list_open_points_route_the_brief_to_review,
+        test_typology_without_room_list_is_flagged,
+        test_loader_rejects_bad_room_lists,
     ]
 
     failures = []

@@ -116,11 +116,56 @@ def test_sample_passes_every_check_and_is_flagged_illustrative():
     assert any("ILLUSTRATIVE SAMPLE" in r for r in report.review_reasons)
     # what this version cannot check is stated, never silently skipped
     joined = " | ".join(report.not_checked)
-    assert "Doors and wet-area" in joined and "room list per typology" in joined, joined
+    assert "Doors and wet-area" in joined and "Doors inside units" in joined, joined
     assert "[-1, 0, 2]" in joined, joined
     json.dumps(qc_report_to_dict(report))  # report is serialisable
     _pass("test_sample_passes_every_check_and_is_flagged_illustrative",
           f"{len(report.not_checked)} not-checked notes")
+
+
+def test_unit_missing_a_required_room_is_flagged():
+    """Each unit must contain the rooms its type's room list requires. The
+    lists are `estimated`, so a missing room is a warning (severity follows
+    the list's status, like every other check)."""
+    def drop_toilet(d):
+        unit = next(u for u in _lvl(d)["units"] if u["typology_id"] == "apartment_2BR")
+        unit["rooms"] = [r for r in unit["rooms"] if r["room_type"] != "toilet"]
+
+    f = _only(_qc(drop_toilet), "unit.required_rooms", "warning")
+    assert "1 x toilet, 0 drawn" in f.message, f.message
+    assert f.rule == "unit_room_programs.apartment_2BR" and f.rule_status == "estimated", f
+
+    # an open kitchen does not satisfy a room list that asks for a separate one
+    def open_kitchen(d):
+        unit = next(u for u in _lvl(d)["units"] if u["typology_id"] == "apartment_1BR")
+        for r in unit["rooms"]:
+            if r["room_type"] == "kitchen":
+                r["room_type"] = "kitchen_open"
+
+    f = _only(_qc(open_kitchen), "unit.required_rooms", "warning")
+    assert "kitchen (separate)" in f.message, f.message
+    _pass("test_unit_missing_a_required_room_is_flagged")
+
+
+def test_new_room_minimums_are_checked():
+    """Bucket 11 minimums (kitchen/bathroom width, WC, studio main room) are
+    `estimated` rules -> warnings."""
+    def narrow(room_type, width):
+        def mutate(d):
+            unit = next(u for u in _lvl(d)["units"]
+                        if any(r["room_type"] == room_type for r in u["rooms"]))
+            next(r for r in unit["rooms"] if r["room_type"] == room_type)["min_width_m"] = width
+        return mutate
+
+    for room_type, width, rule in (
+        ("kitchen", 1.5, "room_rules.kitchen_min_width_m"),
+        ("bathroom", 1.2, "room_rules.bathroom_min_width_m"),
+        ("toilet", 0.8, "room_rules.toilet_min_width_m"),
+        ("main_room", 2.5, "room_rules.main_room_min_width_m"),
+    ):
+        f = _only(_qc(narrow(room_type, width)), "room.min_width", "warning")
+        assert f.rule == rule and f.measured == width, (room_type, f)
+    _pass("test_new_room_minimums_are_checked")
 
 
 def test_program_mismatches_fail():
@@ -276,6 +321,8 @@ def test_generator_warnings_and_missing_rooms_are_surfaced():
 if __name__ == "__main__":
     tests = [
         test_sample_passes_every_check_and_is_flagged_illustrative,
+        test_unit_missing_a_required_room_is_flagged,
+        test_new_room_minimums_are_checked,
         test_program_mismatches_fail,
         test_envelope_overruns_fail,
         test_core_checks,
