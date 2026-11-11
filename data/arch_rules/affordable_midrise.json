@@ -1,8 +1,8 @@
 {
   "_schema_ref": "dar_ai/design_brief_schemas.py (REQUIRED_RULES, RuleValue)",
-  "_how_to_fill": "Each rule has value, status and source. Verified=grounded regulation; configured=architectural design policy; estimated=labelled assumption; requires_review=null pending architect decision. Non-review rules have non-null value and non-empty source.",
+  "_how_to_fill": "Each rule has value, status and source. Verified=grounded regulation; configured=architectural design policy; estimated=labelled assumption; requires_review=null pending architect decision. Non-review rules have non-null value and non-empty source. unit_room_programs: per typology_id, which rooms a unit contains (not sizes); each needs a status (verified/configured/estimated), a source and a non-empty rooms list; open_points list what the source left unclear and route briefs to review.",
   "rule_set_id": "affordable_midrise_residential",
-  "version": "0.4",
+  "version": "0.7",
   "typology": "Affordable mid-rise residential (MVP single typology)",
   "applies_to_project_intentions": [
     "residential_affordable"
@@ -201,6 +201,62 @@
         "status": "configured",
         "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
         "notes": "Clear bathroom area including WC where applicable. Bathroom with WC/shower target; design larger accessible bathrooms separately."
+      },
+      "kitchen_min_width_m": {
+        "value": 1.8,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: a single-run worktop (0.60 m) with a 1.20 m clear passage.",
+        "notes": "Smallest clear dimension of a separate (enclosed) kitchen. Architect to confirm."
+      },
+      "bathroom_min_width_m": {
+        "value": 1.5,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: room for a basin, WC and shower in a row or an L.",
+        "notes": "Smallest clear dimension of a bathroom. Architect to confirm."
+      },
+      "toilet_min_area_m2": {
+        "value": 1.26,
+        "unit": "m2",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: 0.90 m x 1.40 m clear, a common compact separate-WC size.",
+        "notes": "Separate WC without shower. Architect to confirm; an accessible WC needs more."
+      },
+      "toilet_min_width_m": {
+        "value": 0.9,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: 0.90 m x 1.40 m clear, a common compact separate-WC size.",
+        "notes": "Smallest clear dimension of a separate WC. Architect to confirm."
+      },
+      "main_room_min_area_m2": {
+        "value": 21.0,
+        "unit": "m2",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: derived from this rule set: living_min_area_m2 (12) + bedroom_min_area_m2 (9), because a studio's main room is used for both.",
+        "notes": "A studio's single living + sleeping room. Derived, not independently sourced."
+      },
+      "main_room_min_width_m": {
+        "value": 3.0,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: equal to living_min_width_m of this rule set.",
+        "notes": "Smallest clear dimension of a studio's main room. Derived, not independently sourced."
+      },
+      "hall_min_width_m": {
+        "value": 1.0,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: a clear internal hall of 1.00 m, usual in compact Moroccan apartments.",
+        "notes": "Clear width of the hall/corridor INSIDE a dwelling. Not the common corridor (circulation.corridor_min_clear_width_m). Accessible units need more; architect to confirm."
+      },
+      "internal_door_width_m": {
+        "value": 0.9,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: a 0.90 m door leaf opening.",
+        "notes": "Opening width of doors inside a dwelling and of the entrance door, for drawing. Architect to confirm."
       }
     },
     "wet_areas": {
@@ -236,6 +292,13 @@
         "status": "estimated",
         "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "notes": "Concept design glazing / floor ratio; not a legal Moroccan national minimum. 1/6 conceptual window-to-floor ratio; NOT a verified nationwide Moroccan glazing prescription. Verify local regulation and whether it uses glazing, gross opening, operable or clear area. RTCM applies separately."
+      },
+      "window_height_m": {
+        "value": 1.4,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: a 1.40 m glazed height, used only to turn the required window AREA into a width.",
+        "notes": "Assumed glazed height when a window is sized to min_window_to_floor_area_ratio. Architect to confirm."
       }
     },
     "accessibility": {
@@ -268,7 +331,100 @@
         "status": "estimated",
         "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "notes": "Concept partition thickness; fire/acoustic partitions may differ. Assumed nominal 10 cm partition; structural and compartmentation walls require separate rules."
+      },
+      "unit_separating_wall_thickness_m": {
+        "value": 0.2,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision') -- NOT from a regulation and NOT confirmed by an architect. Basis: common Moroccan residential practice of a 20 cm masonry wall (hollow block, or a double partition with a gap) between two dwellings and around the stair, for sound and fire separation; a 10 cm partition is used only inside a dwelling.",
+        "notes": "Wall between two dwellings, and between a dwelling and the common parts (stair core, landing). Architect to confirm the thickness and build-up. Added because the 0.10 m interior_wall_thickness_m is not acceptable between dwellings."
       }
+    }
+  },
+  "unit_room_programs": {
+    "studio": {
+      "status": "estimated",
+      "source": "MVP/DAR SALA - Residential Green Building - July 2026.pdf, page 3, 'Floor Plan (Level 1)' -- rooms inferred from furniture/fixture symbols (the plan has no room names); reading in docs/room_lists/README.md. Dar Sala 'Studio A' (44.15 m2) list adopted unchanged for this rule set by the user, 2026-11-11.",
+      "notes": "No balcony (user decision 2026-11-11: no balconies in the first floor plans; no balcony rule or size exists).",
+      "rooms": [
+        {
+          "room_type": "main_room",
+          "count": 1,
+          "notes": "One undivided room for living, dining and sleeping. No minimum area or width for this room kind exists in room_rules."
+        },
+        {
+          "room_type": "kitchen",
+          "count": 1,
+          "enclosed": false,
+          "notes": "Open counter inside the main room, not a separate room. room_rules.kitchen_min_area_m2 is written for a separate kitchen; no rule exists for an open counter."
+        },
+        {
+          "room_type": "bathroom",
+          "count": 1
+        }
+      ],
+      "open_points": []
+    },
+    "apartment_1BR": {
+      "status": "estimated",
+      "source": "MVP/DAR SALA - Residential Green Building - July 2026.pdf, page 3, 'Floor Plan (Level 1)', 'Appart Type A' (72.80 m2) -- rooms inferred from furniture/fixture symbols; reading in docs/room_lists/README.md. The user chose the Type A list (2026-11-11). Its two points the drawing left unclear were then decided by Dar.AI at the user's request ('as an expert architect designer in Morocco, make the right decision'; plan approved 2026-11-11): a separate closed kitchen, and the two wet rooms read as one bathroom + one separate WC. Not confirmed by an architect.",
+      "notes": "Type A is 72.80 m2; this rule set's one-bedroom is 50-65 m2, so rooms will be tighter than in the reference. The balcony of Type A is not carried over (user decision 2026-11-11: no balconies for now).",
+      "rooms": [
+        {
+          "room_type": "living",
+          "count": 1
+        },
+        {
+          "room_type": "bedroom",
+          "count": 1
+        },
+        {
+          "room_type": "kitchen",
+          "count": 1,
+          "enclosed": true,
+          "notes": "Separate closed kitchen: a Dar.AI decision (the reference drawing is unclear). Closed kitchens are the usual preference in Moroccan homes, and room_rules.kitchen_min_area_m2 is written for one."
+        },
+        {
+          "room_type": "bathroom",
+          "count": 1
+        },
+        {
+          "room_type": "toilet",
+          "count": 1,
+          "notes": "The reference shows two small wet rooms; read here as one bathroom + one separate WC (a Dar.AI decision: two full bathrooms are excessive at 50-65 m2)."
+        }
+      ],
+      "open_points": []
+    },
+    "apartment_2BR": {
+      "status": "estimated",
+      "source": "User decision 2026-11-11 (a Dar.AI suggestion the user accepted; NOT read from a drawing): the Dar Sala 'Appart Type B' list (two bedrooms each with a bathroom, a third wet room, a kitchen; 100.60-110 m2) was judged too large for this rule set's 65-85 m2 two-bedroom, so a reduced list is used. Reference reading in docs/room_lists/README.md.",
+      "notes": "No balcony (user decision 2026-11-11). The separate kitchen follows the reference's right-wing Type B, where a kitchen room with hob and sink is clearly drawn.",
+      "rooms": [
+        {
+          "room_type": "living",
+          "count": 1
+        },
+        {
+          "room_type": "bedroom",
+          "count": 2
+        },
+        {
+          "room_type": "kitchen",
+          "count": 1,
+          "enclosed": true
+        },
+        {
+          "room_type": "bathroom",
+          "count": 1
+        },
+        {
+          "room_type": "toilet",
+          "count": 1,
+          "notes": "Separate WC without shower. No minimum area for this room kind exists in room_rules."
+        }
+      ],
+      "open_points": []
     }
   }
 }
