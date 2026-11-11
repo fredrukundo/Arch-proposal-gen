@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "CASA-MAA-002",
+  "brief_schema_version": "1.5",
+  "result_schema_version": "1.0",
+  "generator": "dar_ai.floorplan_generator (landing-access template, blocks + rooms) (version 0.3)",
+  "is_illustrative_sample": false,
+  "levels_checked": [
+    1
+  ],
+  "findings": [],
+  "generator_warnings": [
+    "Level 1: Unassigned common area: 51.31 m² of the 336.00 m² floor belongs to no unit, core or landing (the unit program uses 229.43 m²). It is gathered beside the stair; its use (light well, shared space, larger landing) is for the architect to decide.",
+    "Level 1: Entrance doors are assumed at the middle of each unit's wall on the landing. Stair flights are not drawn.",
+    "Level 1: Side walls are treated as blind party walls; daylight comes from the street and the rear.",
+    "Level 1: Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
+    "Level 1: L1-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U03 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U04 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed."
+  ],
+  "not_checked": [
+    "Brief level(s) [-1, 0, 2] are not in this result -- not checked.",
+    "Doors and wet-area adjacency/stacking: no fields in the return contract (schema 1.0).",
+    "Doors inside units, and whether every room can be reached: not checked.",
+    "Measurements are taken as reported by the generator; outlines are not re-measured."
+  ],
+  "fail_count": 0,
+  "warning_count": 0,
+  "passed": true,
+  "requires_architect_review": true,
+  "review_reasons": [
+    "The generator reported 10 warning(s).",
+    "The Design Brief itself is flagged for architect review."
+  ]
+}

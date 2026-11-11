@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "plot_id": "CASA-MAA-002",
+  "rows": [
+    {
+      "levels": [
+        -1
+      ],
+      "repeat": 1,
+      "level_label": "Level -1",
+      "use": "parking",
+      "lines": [
+        {
+          "space_typology": "Parking",
+          "typology_id": null,
+          "units_per_level": null,
+          "average_area_m2": null,
+          "total_area_m2": null,
+          "units_text": ""
+        }
+      ],
+      "gross_floor_area_per_level_m2": 117.65,
+      "gross_floor_area_text": "117.65"
+    },
+    {
+      "levels": [
+        0
+      ],
+      "repeat": 1,
+      "level_label": "Level 0",
+      "use": "commercial",
+      "lines": [
+        {
+          "space_typology": "Commercial",
+          "typology_id": null,
+          "units_per_level": null,
+          "average_area_m2": null,
+          "total_area_m2": 336.0,
+          "units_text": ""
+        }
+      ],
+      "gross_floor_area_per_level_m2": 336.0,
+      "gross_floor_area_text": "336.00"
+    },
+    {
+      "levels": [
+        1,
+        2
+      ],
+      "repeat": 2,
+      "level_label": "(Level 1)x2",
+      "use": "residential",
+      "lines": [
+        {
+          "space_typology": "Apartment 1BR",
+          "typology_id": "apartment_1BR",
+          "units_per_level": 1,
+          "average_area_m2": 61,
+          "total_area_m2": 122,
+          "units_text": "1x2"
+        },
+        {
+          "space_typology": "Apartment 2BR",
+          "typology_id": "apartment_2BR",
+          "units_per_level": 1,
+          "average_area_m2": 79.29,
+          "total_area_m2": 158.58,
+          "units_text": "1x2"
+        },
+        {
+          "space_typology": "Studio",
+          "typology_id": "studio",
+          "units_per_level": 2,
+          "average_area_m2": 44.57,
+          "total_area_m2": 178.28,
+          "units_text": "2x2"
+        }
+      ],
+      "gross_floor_area_per_level_m2": 336.0,
+      "gross_floor_area_text": "(336.00)x2"
+    }
+  ],
+  "total_units": 8,
+  "notes": [
+    "Unit sizes and unit mix are 'estimated' inputs; unit counts are indicative.",
+    "Total Gross Floor Area uses one floor size for every above-ground level (the buildable footprint) and a rule-based parking area.",
+    "The commercial area is the whole ground floor, gross: it includes the stair core and entrance serving the flats above."
+  ],
+  "column_headers": [
+    "Levels",
+    "Space Typology",
+    "Units",
+    "Average Surface / Unit",
+    "Total",
+    "Total Gross Floor Area (m²)"
+  ]
+}
