@@ -102,15 +102,10 @@ def _units_by_typology(program: dict) -> str:
 SAMPLE_PLOT = "CASA-MAA-002"
 SAMPLE_PLACEHOLDER_TRAVEL_DISTANCE_M = 5.0
 SAMPLE_PLACEHOLDER_UNIT_DEPTH_M = 7.0
-SAMPLE_PLACEHOLDER_KITCHEN_WIDTH_M = 1.8
-SAMPLE_PLACEHOLDER_BATHROOM_WIDTH_M = 1.5
-# The room list per typology is still an open question; these lists only
-# make the sample show what room entries look like.
-SAMPLE_PLACEHOLDER_ROOMS = {
-    "studio": ["living", "kitchen", "bathroom"],
-    "apartment_1BR": ["living", "bedroom", "kitchen", "bathroom"],
-    "apartment_2BR": ["living", "bedroom", "bedroom", "kitchen", "bathroom"],
-}
+# Which rooms each unit contains is copied from the brief's room lists
+# (unit_modules[].room_program); each room is given the brief's MINIMUM size
+# for its kind. An open kitchen zone ("kitchen_open") has no minimum in the
+# rule library, so it borrows the separate-kitchen minimums as a placeholder.
 
 
 def build_sample_result(plot_id: str) -> dict:
@@ -119,15 +114,25 @@ def build_sample_result(plot_id: str) -> dict:
     room_rules = rules["room_rules"]
     window_ratio = rules["daylight_openings"]["min_window_to_floor_area_ratio"]
 
+    room_programs = {
+        m["typology_id"]: m["room_program"]["rooms"] for m in brief["unit_modules"]
+    }
+
+    def rooms_of(typology_id: str) -> list[str]:
+        """Result room types for one unit, from the brief's room list."""
+        names = []
+        for entry in room_programs[typology_id]:
+            name = entry["room_type"]
+            if name == "kitchen" and entry.get("enclosed") is False:
+                name = "kitchen_open"
+            names.extend([name] * entry["count"])
+        return names
+
     def room(room_type: str) -> dict:
-        if room_type == "bedroom":
-            area, width, facade = room_rules["bedroom_min_area_m2"], room_rules["bedroom_min_width_m"], True
-        elif room_type == "living":
-            area, width, facade = room_rules["living_min_area_m2"], room_rules["living_min_width_m"], True
-        elif room_type == "kitchen":
-            area, width, facade = room_rules["kitchen_min_area_m2"], SAMPLE_PLACEHOLDER_KITCHEN_WIDTH_M, False
-        else:
-            area, width, facade = room_rules["bathroom_min_area_m2"], SAMPLE_PLACEHOLDER_BATHROOM_WIDTH_M, False
+        rule_name = "kitchen" if room_type == "kitchen_open" else room_type
+        area = room_rules[f"{rule_name}_min_area_m2"]
+        width = room_rules[f"{rule_name}_min_width_m"]
+        facade = room_type in ("bedroom", "living", "main_room")
         return {
             "room_type": room_type, "area_m2": area, "min_width_m": width,
             "has_facade_opening": facade,
@@ -145,7 +150,7 @@ def build_sample_result(plot_id: str) -> dict:
                 "connected_to_circulation": True,
                 "travel_distance_to_stair_m": SAMPLE_PLACEHOLDER_TRAVEL_DISTANCE_M,
                 "depth_from_facade_m": SAMPLE_PLACEHOLDER_UNIT_DEPTH_M,
-                "rooms": [room(t) for t in SAMPLE_PLACEHOLDER_ROOMS[req["typology_id"]]],
+                "rooms": [room(t) for t in rooms_of(req["typology_id"])],
             })
 
     site = brief["site"]
@@ -159,10 +164,11 @@ def build_sample_result(plot_id: str) -> dict:
             "count/types and target net areas, stair count, elevator flag, core size, corridor "
             "typology and minimum width, room areas/widths (set to the brief's rule MINIMUMS "
             "where a rule exists) and window areas (room area x the brief's window ratio).",
+            "Which rooms each unit contains is copied from the brief's room lists "
+            "(unit_modules[].room_program).",
             "PLACEHOLDERS with no design meaning: travel_distance_to_stair_m, "
-            "depth_from_facade_m, kitchen and bathroom min_width_m, which rooms each unit type "
-            "contains (the room list per typology is still an open question), and the single "
-            "example outline.",
+            "depth_from_facade_m, the size of the open kitchen zone (no rule exists for it), "
+            "and the single example outline.",
             "Room areas therefore do NOT add up to the unit net area. A real result must "
             "report what was actually drawn.",
             "Outlines are optional; only the footprint outline is shown, as a format example "

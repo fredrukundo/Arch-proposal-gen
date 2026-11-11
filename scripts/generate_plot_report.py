@@ -13,6 +13,10 @@ Also writes the two machine-readable contracts built from the same run:
                                    data/arch_rules/affordable_midrise.json rules;
                                    dar_ai/design_brief.py), QC Layer 1 checked
 
+And the page-3 "LEVELS DETAILS" table arranged from the same program
+(dar_ai/levels_details.py -- presentation only, nothing recomputed):
+  output/<plot_id>.levels_details.html / .levels_details.json
+
 Usage:
     python3 scripts/generate_plot_report.py CASA-MAA-001
 
@@ -54,6 +58,11 @@ from dar_ai.development_program import (
     PlotInfo,
     build_development_program,
     development_program_to_dict,
+)
+from dar_ai.levels_details import (
+    build_levels_details,
+    levels_details_to_dict,
+    render_levels_details_html,
 )
 
 PLOTS_DIR = ROOT / "data" / "plots" / "morocco"
@@ -282,11 +291,17 @@ def main():
     write_json(out_path, report)
     write_json(OUTPUT_DIR / f"{plot_id}.program.json", development_program_to_dict(program))
     write_json(OUTPUT_DIR / f"{plot_id}.brief.json", design_brief_to_dict(brief))
+    levels_table = build_levels_details(program)
+    write_json(OUTPUT_DIR / f"{plot_id}.levels_details.json", levels_details_to_dict(levels_table))
+    (OUTPUT_DIR / f"{plot_id}.levels_details.html").write_text(
+        render_levels_details_html(levels_table), encoding="utf-8"
+    )
 
     print(json.dumps(report, indent=2, ensure_ascii=False))
     print(f"Written: {out_path}")
     print(f"Written: {OUTPUT_DIR / f'{plot_id}.program.json'}")
     print(f"Written: {OUTPUT_DIR / f'{plot_id}.brief.json'}")
+    print(f"Written: {OUTPUT_DIR / f'{plot_id}.levels_details.html'} (+ .json)")
     if brief.review.requires_architect_review:
         print("Design Brief flagged for architect review:\n  - "
               + "\n  - ".join(brief.review.reasons))
