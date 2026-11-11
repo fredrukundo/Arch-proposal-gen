@@ -44,6 +44,8 @@ from .design_brief_schemas import (
     DESIGN_BRIEF_SCHEMA_VERSION,
     HEIGHT_SCHEDULE_KEY,
     REQUIRED_RULES,
+    ROOM_PROGRAM_STATUSES,
+    ROOM_TYPES,
     RULE_SPECS,
     RULE_STATUSES,
     ArchRuleLibrary,
@@ -55,7 +57,9 @@ from .design_brief_schemas import (
     BriefUnitModule,
     BriefUnitRequirement,
     DesignBrief,
+    RoomRequirement,
     RuleValue,
+    UnitRoomProgram,
 )
 from .development_program import DevelopmentProgram
 
@@ -188,12 +192,96 @@ def _area_budget_reasons(program: DevelopmentProgram, rules: dict[str, dict[str,
     return reasons
 
 
+def _load_unit_room_programs(path: Path, raw) -> dict[str, UnitRoomProgram]:
+    """Strict loader for the rule library's `unit_room_programs` block."""
+    if not isinstance(raw, dict):
+        raise ArchRulesError(f"{path}: 'unit_room_programs' must be an object keyed by typology_id")
+    programs: dict[str, UnitRoomProgram] = {}
+    for typology_id, entry in raw.items():
+        where = f"{path}: unit_room_programs.{typology_id}"
+        if not isinstance(entry, dict):
+            raise ArchRulesError(f"{where} must be an object")
+        status = entry.get("status")
+        if status not in ROOM_PROGRAM_STATUSES:
+            raise ArchRulesError(
+                f"{where} has status={status!r}; expected one of {ROOM_PROGRAM_STATUSES}"
+            )
+        source = entry.get("source")
+        if not isinstance(source, str) or not source.strip():
+            raise ArchRulesError(f"{where} has no source")
+        rooms_raw = entry.get("rooms")
+        if not isinstance(rooms_raw, list) or not rooms_raw:
+            raise ArchRulesError(f"{where} has no rooms -- a unit type needs a non-empty room list")
+        rooms: list[RoomRequirement] = []
+        seen: set[str] = set()
+        for r in rooms_raw:
+            if not isinstance(r, dict):
+                raise ArchRulesError(f"{where}: each room must be an object")
+            room_type = r.get("room_type")
+            if room_type not in ROOM_TYPES:
+                raise ArchRulesError(
+                    f"{where}: unknown room_type {room_type!r}; expected one of {ROOM_TYPES}"
+                )
+            if room_type in seen:
+                raise ArchRulesError(f"{where}: room_type '{room_type}' listed twice -- use count")
+            seen.add(room_type)
+            count = r.get("count")
+            if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+                raise ArchRulesError(
+                    f"{where}: room '{room_type}' count={count!r} must be a whole number >= 1"
+                )
+            enclosed = r.get("enclosed")
+            if room_type == "kitchen":
+                if enclosed is not None and not isinstance(enclosed, bool):
+                    raise ArchRulesError(f"{where}: kitchen 'enclosed' must be true, false or null")
+            elif enclosed is not None:
+                raise ArchRulesError(
+                    f"{where}: 'enclosed' applies to the kitchen only, not '{room_type}'"
+                )
+            rooms.append(RoomRequirement(
+                room_type=room_type, count=count, enclosed=enclosed, notes=r.get("notes"),
+            ))
+        open_points = entry.get("open_points", [])
+        if not isinstance(open_points, list) or not all(
+            isinstance(o, str) and o.strip() for o in open_points
+        ):
+            raise ArchRulesError(f"{where}: open_points must be a list of non-empty text")
+        programs[typology_id] = UnitRoomProgram(
+            typology_id=typology_id, rooms=rooms, status=status, source=source,
+            notes=entry.get("notes"), open_points=list(open_points),
+        )
+    return programs
+
+
+def _room_program_reasons(
+    program: DevelopmentProgram, room_programs: dict[str, UnitRoomProgram]
+) -> list[str]:
+    """Review reasons about the room lists of THIS program's typologies."""
+    reasons: list[str] = []
+    for t in program.typologies:
+        rp = room_programs.get(t.typology_id)
+        if rp is None:
+            reasons.append(
+                f"No room list for typology_id '{t.typology_id}' in the rule set's "
+                f"unit_room_programs -- its rooms cannot be drawn."
+            )
+            continue
+        if any(r.room_type == "kitchen" and r.enclosed is None for r in rp.rooms):
+            reasons.append(
+                f"Room list for '{t.typology_id}': kitchen form (open counter or "
+                f"separate room) is not decided."
+            )
+        reasons.extend(f"Room list for '{t.typology_id}': {point}" for point in rp.open_points)
+    return reasons
+
+
 def load_arch_rules(path: str | Path) -> ArchRuleLibrary:
     path = Path(path)
     with path.open(encoding="utf-8") as f:
         raw = json.load(f)
 
-    for key in ("rule_set_id", "version", "typology", "applies_to_project_intentions", "rules"):
+    for key in ("rule_set_id", "version", "typology", "applies_to_project_intentions", "rules",
+                "unit_room_programs"):
         if key not in raw:
             raise ArchRulesError(f"{path}: missing top-level key '{key}'")
 
@@ -244,6 +332,7 @@ def load_arch_rules(path: str | Path) -> ArchRuleLibrary:
         applies_to_project_intentions=list(raw["applies_to_project_intentions"]),
         rules=rules,
         source_file=path.name,
+        unit_room_programs=_load_unit_room_programs(path, raw["unit_room_programs"]),
     )
 
 
@@ -354,6 +443,7 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
                 f"frontage_preference {frontage} does not rank this program's "
                 f"typology_id(s) {unranked} -- the IDs must match the unit-mix table."
             )
+    reasons.extend(_room_program_reasons(program, rules.unit_room_programs))
     if program.provenance.warnings:
         reasons.append(
             f"Development Program carries {len(program.provenance.warnings)} warning(s) "
@@ -396,6 +486,7 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
                 label=t.label,
                 net_area_range_m2=t.net_area_m2,
                 readiness=t.readiness,
+                room_program=rules.unit_room_programs.get(t.typology_id),
             )
             for t in program.typologies
         ],

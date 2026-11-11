@@ -25,7 +25,11 @@ from .schemas import DataReadiness
 # fields; core_width_m / core_depth_m are resolved for lift vs. no lift; two
 # new core rules (core_*_no_elevator_m).
 # 1.2 (2026-11-10): BriefLevel.commercial_gross_area_m2 (fully commercial ground floors).
-DESIGN_BRIEF_SCHEMA_VERSION = "1.2"
+# 1.3 (2026-11-11): BriefUnitModule.room_program (which rooms a unit type contains).
+# 1.4 (2026-11-11): new rule walls.unit_separating_wall_thickness_m.
+# 1.5 (2026-11-11): room-layout rules (hall, toilet, bathroom/kitchen widths,
+# studio main room, internal door width, window height).
+DESIGN_BRIEF_SCHEMA_VERSION = "1.5"
 
 RuleStatus = Literal["verified", "configured", "estimated", "requires_review"]
 RULE_STATUSES: tuple[str, ...] = ("verified", "configured", "estimated", "requires_review")
@@ -89,6 +93,16 @@ RULE_SPECS: dict[str, dict[str, RuleKind]] = {
         "living_min_width_m": "positive_number",
         "kitchen_min_area_m2": "positive_number",
         "bathroom_min_area_m2": "positive_number",
+        # Added for the room layout (Bucket 11). kitchen_* apply to a separate
+        # (enclosed) kitchen; main_room_* to a studio's living + sleeping room.
+        "kitchen_min_width_m": "positive_number",
+        "bathroom_min_width_m": "positive_number",
+        "toilet_min_area_m2": "positive_number",
+        "toilet_min_width_m": "positive_number",
+        "main_room_min_area_m2": "positive_number",
+        "main_room_min_width_m": "positive_number",
+        "hall_min_width_m": "positive_number",
+        "internal_door_width_m": "positive_number",
     },
     "wet_areas": {
         "stack_wet_areas_vertically": "boolean",
@@ -97,6 +111,8 @@ RULE_SPECS: dict[str, dict[str, RuleKind]] = {
     "daylight_openings": {
         "rooms_requiring_facade_opening": "string_list",
         "min_window_to_floor_area_ratio": "ratio",
+        # Glazed height assumed when a window is sized to the ratio above.
+        "window_height_m": "positive_number",
     },
     "accessibility": {
         "accessible_common_areas": "boolean",
@@ -105,12 +121,25 @@ RULE_SPECS: dict[str, dict[str, RuleKind]] = {
     "walls": {
         "exterior_wall_thickness_m": "positive_number",
         "interior_wall_thickness_m": "positive_number",
+        # Wall between two dwellings, and between a dwelling and the common
+        # parts (stair core, landing). interior_wall_thickness_m is for
+        # partitions INSIDE a dwelling only.
+        "unit_separating_wall_thickness_m": "positive_number",
     },
 }
 
 REQUIRED_RULES: dict[str, tuple[str, ...]] = {
     family: tuple(specs) for family, specs in RULE_SPECS.items()
 }
+
+
+# Room kinds a unit room program may list. "main_room" is a studio's single
+# living + sleeping room. "toilet" is a separate WC without shower. The
+# existing room_rules minimums cover bedroom, living, kitchen (as a separate
+# room) and bathroom only -- main_room, toilet and an open kitchen counter
+# have NO minimum in the rule library, and none is invented here.
+ROOM_TYPES: tuple[str, ...] = ("main_room", "living", "bedroom", "kitchen", "bathroom", "toilet")
+ROOM_PROGRAM_STATUSES: tuple[str, ...] = ("verified", "configured", "estimated")
 
 
 # --- Rule library (input side) -----------------------------------------------
@@ -126,6 +155,31 @@ class RuleValue:
 
 
 @dataclass(frozen=True)
+class RoomRequirement:
+    """One kind of room a unit type contains, and how many."""
+    room_type: str              # one of ROOM_TYPES
+    count: int                  # >= 1
+    # Kitchen only: True = its own enclosed room; False = an open counter
+    # inside the living/main room (not a separate room); None = not decided.
+    enclosed: bool | None = None
+    notes: str | None = None
+
+
+@dataclass(frozen=True)
+class UnitRoomProgram:
+    """Which rooms one unit typology contains (NOT their sizes -- only the
+    room_rules minimums apply to sizes). Keyed by typology_id in the rule
+    library's `unit_room_programs`. `open_points` are things the source left
+    unclear; each one routes a brief using this typology to architect review."""
+    typology_id: str
+    rooms: list[RoomRequirement]
+    status: RuleStatus          # verified / configured / estimated (never requires_review)
+    source: str
+    notes: str | None = None
+    open_points: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
 class ArchRuleLibrary:
     """Loaded contents of one data/arch_rules/<rule_set>.json file."""
 
@@ -135,6 +189,7 @@ class ArchRuleLibrary:
     applies_to_project_intentions: list[str]
     rules: dict[str, dict[str, RuleValue]]
     source_file: str
+    unit_room_programs: dict[str, UnitRoomProgram] = field(default_factory=dict)
 
 
 # --- Design Brief (output side) ----------------------------------------------
@@ -206,6 +261,10 @@ class BriefUnitModule:
     label: str
     net_area_range_m2: NetAreaRange
     readiness: DataReadiness
+    # The rooms this unit type contains, copied from the rule library. None
+    # when the rule set has no room list for this typology_id (the brief is
+    # then flagged for review; rooms cannot be drawn for it).
+    room_program: UnitRoomProgram | None = None
 
 
 @dataclass(frozen=True)

@@ -54,6 +54,27 @@ from .floorplan_qc import (
     run_floorplan_qc,
 )
 
+# --- LEVELS DETAILS table (page 3 of the reference deck; presentation only) ---
+from .levels_details import (
+    LEVELS_DETAILS_SCHEMA_VERSION,
+    LevelsDetails,
+    build_levels_details,
+    levels_details_to_dict,
+    render_levels_details_html,
+    render_levels_details_text,
+)
+
+# --- Floor-plan generator, step 1: block plan from a Design Brief ---
+from .floorplan_generator import (
+    FloorLayout,
+    generate_floor_layout,
+    generate_geometry_result,
+)
+from .floorplan_drawing import build_rhino_job, render_floor_plan_svg
+
+# --- Architectural Proposal sheet (page 3 of the reference deck) ---
+from .proposal_sheet import render_proposal_sheet_svg
+
 __all__ = [
     # Stage 2
     "BuildableEnvelope",
@@ -106,4 +127,19 @@ __all__ = [
     "QCReport",
     "qc_report_to_dict",
     "run_floorplan_qc",
+    # Levels Details table
+    "LEVELS_DETAILS_SCHEMA_VERSION",
+    "LevelsDetails",
+    "build_levels_details",
+    "levels_details_to_dict",
+    "render_levels_details_html",
+    "render_levels_details_text",
+    # Floor-plan generator
+    "FloorLayout",
+    "generate_floor_layout",
+    "generate_geometry_result",
+    "build_rhino_job",
+    "render_floor_plan_svg",
+    # Proposal sheet
+    "render_proposal_sheet_svg",
 ]

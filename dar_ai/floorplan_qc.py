@@ -64,9 +64,29 @@ _ROOM_MINIMUMS: dict[str, list[tuple[str, str, str]]] = {
                 ("bedroom_min_width_m", "min_width_m", "room.min_width")],
     "living": [("living_min_area_m2", "area_m2", "room.min_area"),
                ("living_min_width_m", "min_width_m", "room.min_width")],
-    "kitchen": [("kitchen_min_area_m2", "area_m2", "room.min_area")],
-    "bathroom": [("bathroom_min_area_m2", "area_m2", "room.min_area")],
+    # kitchen = a separate (enclosed) kitchen; an open kitchen zone is reported
+    # as "kitchen_open" and has no minimum in the rule library.
+    "kitchen": [("kitchen_min_area_m2", "area_m2", "room.min_area"),
+                ("kitchen_min_width_m", "min_width_m", "room.min_width")],
+    "bathroom": [("bathroom_min_area_m2", "area_m2", "room.min_area"),
+                 ("bathroom_min_width_m", "min_width_m", "room.min_width")],
+    "toilet": [("toilet_min_area_m2", "area_m2", "room.min_area"),
+               ("toilet_min_width_m", "min_width_m", "room.min_width")],
+    "main_room": [("main_room_min_area_m2", "area_m2", "room.min_area"),
+                  ("main_room_min_width_m", "min_width_m", "room.min_width")],
+    "hall": [("hall_min_width_m", "min_width_m", "room.min_width")],
 }
+
+
+def _drawn_room_type(room_type: str, enclosed: bool | None) -> tuple[str, ...]:
+    """Room types in a result that satisfy one room-list entry of the brief."""
+    if room_type != "kitchen":
+        return (room_type,)
+    if enclosed is True:
+        return ("kitchen",)
+    if enclosed is False:
+        return ("kitchen_open",)
+    return ("kitchen", "kitchen_open")
 
 
 @dataclass(frozen=True)
@@ -294,6 +314,34 @@ class _Checker:
 
             if not u.rooms:
                 without_rooms += 1
+            elif module is None or module.room_program is None:
+                self.not_checked.append(
+                    f"Level {lvl.level} {u.unit_id}: no room list for '{u.typology_id}' in the "
+                    f"brief -- required rooms not checked."
+                )
+            else:
+                # the unit must contain the rooms its type's room list requires
+                program = module.room_program
+                drawn_types: dict[str, int] = {}
+                for room in u.rooms:
+                    drawn_types[room.room_type] = drawn_types.get(room.room_type, 0) + 1
+                missing = []
+                for req in program.rooms:
+                    have = sum(drawn_types.get(t, 0) for t in _drawn_room_type(req.room_type, req.enclosed))
+                    if have < req.count:
+                        form = {True: " (separate)", False: " (open)"}.get(req.enclosed, "")
+                        missing.append(f"{req.count} x {req.room_type}{form}, {have} drawn")
+                if missing:
+                    self.findings.append(QCFinding(
+                        severity=_severity_for(program.status), check="unit.required_rooms",
+                        level=lvl.level, subject=u.unit_id,
+                        message=f"{u.typology_id} is missing rooms its room list requires: "
+                                f"{'; '.join(missing)}.",
+                        measured=drawn_types,
+                        required={r.room_type: r.count for r in program.rooms},
+                        rule=f"unit_room_programs.{u.typology_id}",
+                        rule_status=program.status, rule_source=program.source,
+                    ))
             counters: dict[str, int] = {}
             for room in u.rooms:
                 counters[room.room_type] = counters.get(room.room_type, 0) + 1
@@ -366,8 +414,7 @@ def run_floorplan_qc(result: GeometryResult, brief: DesignBrief) -> QCReport:
         not_checked.append(f"Brief level(s) {missing} are not in this result -- not checked.")
     not_checked += [
         "Doors and wet-area adjacency/stacking: no fields in the return contract (schema 1.0).",
-        "Required rooms per unit type: the room list per typology is not defined; only "
-        "reported rooms are checked.",
+        "Doors inside units, and whether every room can be reached: not checked.",
         "Measurements are taken as reported by the generator; outlines are not re-measured.",
     ]
 
