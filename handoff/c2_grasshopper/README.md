@@ -43,13 +43,13 @@ working assumption).
 
 | GH group | Brief fields it reads |
 |---|---|
-| 01 INPUTS | Whole file. Check `schema_version == "1.2"`. |
+| 01 INPUTS | Whole file. Check `schema_version == "1.5"`. |
 | 02 ENVELOPE | `site.street_frontage_m`, `site.front_to_back_m`, `site.front_setback_m`, `site.rear_setback_m`, `site.side_setback_m`, `site.buildable_street_frontage_m`, `site.buildable_front_to_back_m`, `site.footprint_area_m2`, `site.footprint_source` (ignore the older `width_m`/`depth_m` names — see "Orientation" below) |
 | 03 CORE | `rules.core.stair_count`, `stair_type`, `elevator_required`, `core_width_m`, `core_depth_m` (already the right size for this building — stair-only when there is no lift; ignore `core_*_no_elevator_m`) |
 | 04 CIRCULATION | `rules.circulation.corridor_typology`, `corridor_min_clear_width_m`, `max_travel_distance_m`; `rules.entrances.primary_entrance_side`, `unit_access` |
 | 05 UNIT ALLOCATION | `levels[].units[]` → `typology_id`, `count`, `target_net_area_m2`, `net_area_range_m2`; `unit_modules[]` |
 | 06 UNIT PLACEMENT | `rules.unit_placement.frontage_preference`, `permissible_rotations_deg`, `unit_min_depth_m`, `unit_max_depth_m` |
-| 07 ROOMS | `rules.room_rules.*` (bedroom/living/kitchen/bathroom minimums); `rules.wet_areas.*` |
+| 07 ROOMS | `unit_modules[].room_program.rooms[]` (which rooms each unit type contains: `room_type`, `count`, and for the kitchen `enclosed`); `rules.room_rules.*` (bedroom/living/kitchen/bathroom minimums); `rules.wet_areas.*` |
 | 08 OPENINGS | `rules.daylight_openings.rooms_requiring_facade_opening`, `min_window_to_floor_area_ratio`; `rules.walls.*` |
 | 09 FLOORS | `levels[].level`, `level_role`, `use`, `commercial_gross_area_m2`, `repeats_typical_floor`; `building.typical_levels`, `typical_floor_repeat_count`, `top_floor_condition`, `floor_to_floor_m`, `above_ground_levels`, `has_underground` |
 | 10 MODEL + DRAWINGS | (C3/D1/D2 — not part of the first milestone) |
@@ -117,9 +117,13 @@ guessing; each needs an answer from the Daba.Dar team or the architect.
 
 **Still open:**
 
-1. **Rooms per unit type.** The brief gives minimum room sizes but not the
-   room list for each typology (e.g. what a `studio`, `apartment_1BR`,
-   `apartment_2BR` must contain). Group 07 needs this.
+1. **Rooms per unit type — mostly settled (2026-11-11).** Each unit type
+   in the brief now lists its rooms (`unit_modules[].room_program`, all
+   `estimated`; see `docs/room_lists/README.md`). Still open: for
+   `apartment_1BR`, whether the kitchen is an open counter or a separate
+   room (`enclosed: null`) and whether its two wet rooms are two bathrooms
+   or a bathroom plus a toilet. The main room, the toilet and an open
+   kitchen counter have no minimum size.
 2. **Inside the commercial ground floor.** How much of it the residential
    entrance and stair take is not defined. Not needed for the typical
    floor, but needed for C3.

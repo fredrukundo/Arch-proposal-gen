@@ -45,7 +45,8 @@ design tolerance.
 | `unit.travel_distance` | Door-to-stair distance ≤ maximum | `max_travel_distance_m` | by rule status |
 | `unit.depth_min` / `unit.depth_max` | Unit depth from façade within limits | `unit_min_depth_m`, `unit_max_depth_m` | by rule status |
 | `unit.area_range` | Unit area inside its typology's range | `unit_modules[].net_area_range_m2` | warning while the unit-mix data is `estimated`, else fail |
-| `room.min_area` / `room.min_width` | Bedroom, living, kitchen, bathroom minimums | `rules.room_rules.*` | by rule status |
+| `unit.required_rooms` | The unit contains every room its type's room list requires (a separate kitchen is reported as `kitchen`, an open one as `kitchen_open`) | `unit_modules[].room_program` | by the room list's status |
+| `room.min_area` / `room.min_width` | Bedroom, living, kitchen, bathroom, WC (`toilet`), studio `main_room` and `hall` minimums | `rules.room_rules.*` | by rule status |
 | `room.facade_opening` | Rooms that need one have a façade opening | `rooms_requiring_facade_opening` | by rule status |
 | `room.window_ratio` | Window area ÷ room area ≥ ratio | `min_window_to_floor_area_ratio` | by rule status |
 | `overlap` | No overlap above rounding | – | fail |
@@ -58,8 +59,7 @@ unit depths and window ratio are `estimated`.
 ## Not checked yet
 
 - Doors and wet-area adjacency/stacking (no fields in the return contract).
-- Whether each unit has the rooms it should (the room list per typology is
-  not defined) — only the rooms you report are checked.
+- Doors inside units, and whether every room can be reached.
 - Your measurements are taken as reported; outlines are not re-measured.
 - Levels you did not return.
 
