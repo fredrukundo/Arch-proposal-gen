@@ -65,6 +65,9 @@ python3 tests/test_massing.py
 python3 tests/test_design_brief.py
 python3 tests/test_geometry_result.py
 python3 tests/test_floorplan_qc.py
+python3 tests/test_levels_details.py
+python3 tests/test_floorplan_generator.py
+python3 tests/test_proposal_sheet.py
 ```
 Phase C2 hand-off (for the Grasshopper designer): `handoff/c2_grasshopper/`
 holds sample briefs, a field guide and the proposed return contract
@@ -80,6 +83,58 @@ rounding. Run with
 `python3 scripts/run_floorplan_qc.py <result.json> <plot_id>`, which writes
 `output/<plot_id>.qc.json`. No Grasshopper output exists yet, so it is
 tested on fixtures only.
+
+LEVELS DETAILS table (`dar_ai/levels_details.py`): `build_levels_details(program)`
+arranges a Development Program into the per-level table of the reference
+deck's page 3 (same columns; identical consecutive levels merged as
+"(Level 1)x4"). Presentation only — nothing is recomputed.
+`scripts/generate_plot_report.py` writes it as
+`output/<plot_id>.levels_details.html` and `.json`.
+`python3 scripts/build_dar_sala_reference_table.py` builds the same table
+for the hand-built Dar Sala fixture and prints every cell that differs from
+the architect's page-3 table (a reference comparison, not a zoning result).
+
+Block floor plan (`dar_ai/floorplan_generator.py`, since 2026-11-11):
+`python3 scripts/generate_floorplan.py <PLOT_ID> [--rhino]` places the stair
+core, the landing and one measured block per unit on the typical floor, by
+fixed rules from the Design Brief (no AI model draws), then loads the result
+as a Geometry Result, runs QC Layer 2 on it and draws it:
+`output/<plot_id>.geometry.json`, `.qc.json`, `.plan.svg`, and with `--rhino`
+also `.plan.pdf` / `.dxf` / `.3dm` drawn by Rhino. It covers landing-access
+floors with up to four units; anything else is reported as "not placed" and
+fails QC rather than being drawn. Floor area the unit program does not use
+is shown as "unassigned common area". Each unit is then divided into the
+rooms of its room list (`dar_ai/room_layout.py`: living room, bedrooms, hall,
+kitchen, bathroom, WC; or a studio's main room, open kitchen zone and
+bathroom), with partitions and one window per daylit room; a unit that fits
+no room template gets no rooms and a warning. The layout decisions are Dar.AI
+assumptions awaiting architect confirmation (see the module docstrings).
+Doors (entrance and internal, with a check that every room can be reached
+from the landing) and dimension chains are drawn.
+
+Architectural Proposal sheet (`dar_ai/proposal_sheet.py`, since 2026-11-11):
+`python3 scripts/generate_proposal_sheet.py <PLOT_ID> [--title "Name"]`
+assembles one landscape page in the look of the reference deck's page 3 —
+site plan, key figures, schematic section, the floor plan, the LEVELS
+DETAILS table, a room schedule and a status panel — as
+`output/<plot_id>.proposal.svg`, `.pdf` and `.png` (PDF/PNG via a hidden
+Edge or Chrome). Presentation only: every number comes from the earlier
+steps. Renders, isometric and interior views are not produced; the sheet
+names them as missing.
+
+Direction since 2026-11-11: no Grasshopper designer is hired. The floor-plan
+layout logic will be written in Python here and Rhino called automatically
+to draw; the brief, the Geometry Result contract and QC Layer 2 stay as the
+generator's input, output and check (see CLAUDE.md, Buckets 7-12).
+
+Rhino connection test (needs Rhino 8/9 installed; opens a Rhino window for
+about 15 s; not part of the regular tests):
+`python3 scripts/rhino_smoke_test.py` makes Rhino draw a plot's buildable
+floor outline from its brief, save a `.3dm` and export PDF + DXF;
+`python3 scripts/rhino_smoke_test.py --test grasshopper` makes Rhino load
+Grasshopper, open a `.gh`, feed it the brief's numbers and read the result
+back. Results go to `output/rhino_test/`. The scripts that run inside Rhino
+are in `rhino/`. Both passed on 2026-11-11 (Rhino 9 evaluation copy).
 
 No pip install required — this deliberately runs anywhere.
 
@@ -240,6 +295,20 @@ identical to the program.
 - [x] `DesignBrief` schema v1.0 + `output/<plot_id>.brief.json`
 - [x] Rule library structure with provenance per value
 - [x] QC Layer 1 (`tests/test_design_brief.py`)
+- [x] Rule library v0.7 (2026-11-11): 40 rules — room-layout assumptions
+      (hall width, WC size, kitchen and bathroom widths, studio main room,
+      internal door width, window height), all `estimated`; the one-bedroom
+      room list settled (separate kitchen, bathroom + WC). Brief schema 1.5.
+- [x] Rule library v0.6 (2026-11-11): 31 rules — adds
+      `walls.unit_separating_wall_thickness_m` 0.20 m (`estimated`; a Dar.AI
+      assumption for the wall between dwellings, architect to confirm).
+      Brief schema 1.4.
+- [x] Rule library v0.5 (2026-11-11): adds `unit_room_programs` — which
+      rooms each unit type contains (`studio`, `apartment_1BR`,
+      `apartment_2BR`; all `estimated`; read from the Dar Sala plan or
+      decided by the user — see `docs/room_lists/README.md`). Carried into
+      the brief as `unit_modules[].room_program` (brief schema 1.3). Two
+      points on the one-bedroom are undecided and flagged in the brief.
 - [x] Rule library v0.4 (2026-11-10): 30 rules — adds the stair-only core
       `core_width_no_elevator_m` 2.5 m / `core_depth_no_elevator_m` 5.0 m
       (`estimated`; Decree 2-14-499 §3.7.1.2 + a labelled flight-length
