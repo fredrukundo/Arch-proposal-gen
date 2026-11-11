@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "CASA-MAA-003",
+  "brief_schema_version": "1.5",
+  "is_illustrative_sample": false,
+  "generator": {
+    "name": "dar_ai.floorplan_generator (landing-access template, blocks + rooms)",
+    "version": "0.3"
+  },
+  "generated_at": "2026-11-11T13:33:34+00:00",
+  "levels": [
+    {
+      "level": 1,
+      "level_role": "typical_floor",
+      "footprint": {
+        "width_m": 40.0,
+        "depth_m": 26.0,
+        "area_m2": 960.0
+      },
+      "core": {
+        "stair_count": 0,
+        "elevator_present": false,
+        "width_m": 0,
+        "depth_m": 0,
+        "components_fit_inside_core": true
+      },
+      "circulation": {
+        "corridor_typology": "none_drawn",
+        "min_clear_width_m": 0
+      },
+      "units": [],
+      "overlaps": [],
+      "unplaced_units": [
+        {
+          "typology_id": "apartment_1BR",
+          "count": 4,
+          "reason": "the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- no floor plate to lay out 12 units on the floor; one landing serves at most 4 in this template"
+        },
+        {
+          "typology_id": "apartment_2BR",
+          "count": 3,
+          "reason": "the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- no floor plate to lay out 12 units on the floor; one landing serves at most 4 in this template"
+        },
+        {
+          "typology_id": "studio",
+          "count": 5,
+          "reason": "the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- no floor plate to lay out 12 units on the floor; one landing serves at most 4 in this template"
+        }
+      ],
+      "warnings": [
+        "Nothing was drawn for this level: the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- no floor plate to lay out 12 units on the floor; one landing serves at most 4 in this template"
+      ],
+      "_layout": {
+        "placed": false,
+        "reasons": [
+          "the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- no floor plate to lay out",
+          "12 units on the floor; one landing serves at most 4 in this template"
+        ]
+      }
+    }
+  ]
+}
