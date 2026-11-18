@@ -1,0 +1,12 @@
+{
+  "plot_id": "CASA-MAA-003",
+  "built": false,
+  "width_m": 0.0,
+  "depth_m": 0.0,
+  "levels": [],
+  "reasons": [
+    "the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- there is no floor plate to stack"
+  ],
+  "notes": [],
+  "height_m": 0.0
+}

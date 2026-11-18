@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-003",
-  "brief_schema_version": "1.5",
+  "brief_schema_version": "1.6",
   "is_illustrative_sample": false,
   "generator": {
     "name": "dar_ai.floorplan_generator (landing-access template, blocks + rooms)",
     "version": "0.3"
   },
-  "generated_at": "2026-11-11T13:33:34+00:00",
+  "generated_at": "2026-11-13T15:21:00+00:00",
   "levels": [
     {
       "level": 1,
