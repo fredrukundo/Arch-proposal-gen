@@ -2,7 +2,7 @@
   "_schema_ref": "dar_ai/design_brief_schemas.py (REQUIRED_RULES, RuleValue)",
   "_how_to_fill": "Each rule has value, status and source. Verified=grounded regulation; configured=architectural design policy; estimated=labelled assumption; requires_review=null pending architect decision. Non-review rules have non-null value and non-empty source. unit_room_programs: per typology_id, which rooms a unit contains (not sizes); each needs a status (verified/configured/estimated), a source and a non-empty rooms list; open_points list what the source left unclear and route briefs to review.",
   "rule_set_id": "affordable_midrise_residential",
-  "version": "0.7",
+  "version": "0.8",
   "typology": "Affordable mid-rise residential (MVP single typology)",
   "applies_to_project_intentions": [
     "residential_affordable"
@@ -299,6 +299,13 @@
         "status": "estimated",
         "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: a 1.40 m glazed height, used only to turn the required window AREA into a width.",
         "notes": "Assumed glazed height when a window is sized to min_window_to_floor_area_ratio. Architect to confirm."
+      },
+      "window_sill_height_m": {
+        "value": 0.9,
+        "unit": "m",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-13, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-13 -- NOT from a regulation and NOT confirmed by an architect. Basis: a 0.90 m sill, a common height for a habitable-room window.",
+        "notes": "Height of the window sill above the finished floor. Used only to place windows in the 3D model and elevations. Architect to confirm."
       }
     },
     "accessibility": {
