@@ -19,7 +19,7 @@ Exit code: 0 = generated and no failed check, 1 = a check failed (including
 "could not be placed"), 2 = --rhino was asked and Rhino did not complete.
 
 Usage:
-    python3 scripts/generate_floorplan.py <PLOT_ID> [--rhino]
+    python3 scripts/generate_floorplan.py <PLOT_ID> [--rhino] [--keep-job]
 """
 
 import importlib.util
@@ -137,7 +137,15 @@ def main() -> int:
         except RhinoRunError as e:
             print(f"Rhino: {e}")
             return 2
-        (OUTPUT_DIR / "rhino_job.json").unlink(missing_ok=True)
+        # The job file is what was handed to Rhino. It is temporary; --keep-job
+        # keeps a copy so you can read exactly what Rhino was told to draw.
+        job_file = OUTPUT_DIR / "rhino_job.json"
+        if "--keep-job" in sys.argv[1:] and job_file.exists():
+            kept = OUTPUT_DIR / f"{plot_id}.plan.rhino_job.json"
+            kept.unlink(missing_ok=True)
+            job_file.rename(kept)
+            print(f"Kept the Rhino job file: {kept}")
+        job_file.unlink(missing_ok=True)
         inside = run["inside_rhino"]
         ok = bool(inside and inside.get("all_ok"))
         print(f"Rhino: closed by itself={run['rhino_closed_by_itself']} after {run['seconds']}s, "

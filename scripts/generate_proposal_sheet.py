@@ -3,9 +3,10 @@ Dar.AI -- the "Architectural Proposal" sheet for one plot (the equivalent of
 page 3 of the reference deck).
 
 Runs the whole chain for the plot (zoning envelope, unit program, design
-brief, LEVELS DETAILS table, floor plan, floor-plan checks) and lays the
-results out on one landscape sheet: floor plan, LEVELS DETAILS, schematic
-section, site plan, key figures, room schedule and a status panel.
+brief, LEVELS DETAILS table, floor plan, floor-plan checks, 3D massing model)
+and lays the results out on one landscape sheet: floor plan, LEVELS DETAILS,
+isometric view, schematic section, site plan, key figures, room schedule and
+a status panel.
 
 Writes into output/:
   <plot_id>.proposal.svg   the sheet (open in a web browser)
@@ -37,6 +38,7 @@ from dar_ai import (
     parse_geometry_result,
     run_floorplan_qc,
 )
+from dar_ai.building_model import build_building_model
 from dar_ai.floorplan_generator import generate_geometry_result
 from dar_ai.proposal_sheet import SHEET_H, SHEET_W, render_proposal_sheet_svg
 
@@ -62,7 +64,8 @@ def build_sheet(plot_id: str, title: str | None = None):
     levels = build_levels_details(program)
     result, layouts = generate_geometry_result(brief)
     qc = run_floorplan_qc(parse_geometry_result(result, brief), brief)
-    svg = render_proposal_sheet_svg(program, brief, levels, layouts[0], qc, title)
+    model = build_building_model(brief, layouts[0])
+    svg = render_proposal_sheet_svg(program, brief, levels, layouts[0], qc, title, model)
     return svg, qc, layouts[0]
 
 
