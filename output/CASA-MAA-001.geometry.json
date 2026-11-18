@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-001",
-  "brief_schema_version": "1.5",
+  "brief_schema_version": "1.6",
   "is_illustrative_sample": false,
   "generator": {
     "name": "dar_ai.floorplan_generator (landing-access template, blocks + rooms)",
     "version": "0.3"
   },
-  "generated_at": "2026-11-11T03:28:06+00:00",
+  "generated_at": "2026-11-13T15:20:27+00:00",
   "levels": [
     {
       "level": 1,
@@ -102,8 +102,8 @@
               "room_type": "kitchen_open",
               "area_m2": 6.98,
               "min_width_m": 1.9,
-              "has_facade_opening": false,
-              "window_area_m2": 0.0,
+              "has_facade_opening": true,
+              "window_area_m2": 1.16,
               "outline": [
                 [
                   2.128,
@@ -205,8 +205,8 @@
               "room_type": "kitchen_open",
               "area_m2": 6.98,
               "min_width_m": 1.9,
-              "has_facade_opening": false,
-              "window_area_m2": 0.0,
+              "has_facade_opening": true,
+              "window_area_m2": 1.16,
               "outline": [
                 [
                   10.201,
@@ -279,8 +279,8 @@
         "Entrance doors are assumed at the middle of each unit's wall on the landing. Stair flights are not drawn.",
         "Side walls are treated as blind party walls; daylight comes from the street and the rear.",
         "Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
-        "L1-U01 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.",
-        "L1-U02 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed."
+        "L1-U01 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+        "L1-U02 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed."
       ],
       "_layout": {
         "placed": true,
@@ -371,6 +371,16 @@
                   4.875,
                   7.75
                 ]
+              ],
+              [
+                [
+                  3.548,
+                  0.25
+                ],
+                [
+                  4.379,
+                  0.25
+                ]
               ]
             ],
             "doors": [
@@ -459,6 +469,16 @@
                 [
                   14.825,
                   7.75
+                ]
+              ],
+              [
+                [
+                  11.621,
+                  0.25
+                ],
+                [
+                  12.452,
+                  0.25
                 ]
               ]
             ],
@@ -629,8 +649,8 @@
               "room_type": "kitchen_open",
               "area_m2": 6.98,
               "min_width_m": 1.9,
-              "has_facade_opening": false,
-              "window_area_m2": 0.0,
+              "has_facade_opening": true,
+              "window_area_m2": 1.16,
               "outline": [
                 [
                   2.128,
@@ -732,8 +752,8 @@
               "room_type": "kitchen_open",
               "area_m2": 6.98,
               "min_width_m": 1.9,
-              "has_facade_opening": false,
-              "window_area_m2": 0.0,
+              "has_facade_opening": true,
+              "window_area_m2": 1.16,
               "outline": [
                 [
                   10.201,
@@ -806,8 +826,8 @@
         "Entrance doors are assumed at the middle of each unit's wall on the landing. Stair flights are not drawn.",
         "Side walls are treated as blind party walls; daylight comes from the street and the rear.",
         "Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
-        "L2-U01 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.",
-        "L2-U02 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed."
+        "L2-U01 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+        "L2-U02 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed."
       ],
       "_layout": {
         "placed": true,
@@ -898,6 +918,16 @@
                   4.875,
                   7.75
                 ]
+              ],
+              [
+                [
+                  3.548,
+                  0.25
+                ],
+                [
+                  4.379,
+                  0.25
+                ]
               ]
             ],
             "doors": [
@@ -986,6 +1016,16 @@
                 [
                   14.825,
                   7.75
+                ]
+              ],
+              [
+                [
+                  11.621,
+                  0.25
+                ],
+                [
+                  12.452,
+                  0.25
                 ]
               ]
             ],

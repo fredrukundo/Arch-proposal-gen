@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-001",
-  "brief_schema_version": "1.5",
+  "brief_schema_version": "1.6",
   "result_schema_version": "1.0",
   "generator": "dar_ai.floorplan_generator (landing-access template, blocks + rooms) (version 0.3)",
   "is_illustrative_sample": false,
@@ -15,14 +15,14 @@
     "Level 1: Entrance doors are assumed at the middle of each unit's wall on the landing. Stair flights are not drawn.",
     "Level 1: Side walls are treated as blind party walls; daylight comes from the street and the rear.",
     "Level 1: Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
-    "Level 1: L1-U01 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 1: L1-U02 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U01 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U02 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
     "Level 2: Unassigned common area: 11.91 m² of the 128.00 m² floor belongs to no unit, core or landing (the unit program uses 83.24 m²). It is gathered beside the stair; its use (light well, shared space, larger landing) is for the architect to decide.",
     "Level 2: Entrance doors are assumed at the middle of each unit's wall on the landing. Stair flights are not drawn.",
     "Level 2: Side walls are treated as blind party walls; daylight comes from the street and the rear.",
     "Level 2: Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
-    "Level 2: L2-U01 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 2: L2-U02 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed."
+    "Level 2: L2-U01 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 2: L2-U02 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed."
   ],
   "not_checked": [
     "Brief level(s) [-1, 0, 3] are not in this result -- not checked.",
