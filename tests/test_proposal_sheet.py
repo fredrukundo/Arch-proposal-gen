@@ -25,6 +25,7 @@ from dar_ai import (
     parse_geometry_result,
     run_floorplan_qc,
 )
+from dar_ai.building_model import build_building_model
 from dar_ai.floorplan_generator import generate_geometry_result
 from dar_ai.proposal_sheet import (
     MISSING_PANELS,
@@ -69,7 +70,8 @@ def _sheet(plot_id: str, title: str | None = None):
     levels = build_levels_details(program)
     result, layouts = generate_geometry_result(brief)
     qc = run_floorplan_qc(parse_geometry_result(result, brief), brief)
-    svg = render_proposal_sheet_svg(program, brief, levels, layouts[0], qc, title)
+    model = build_building_model(brief, layouts[0])
+    svg = render_proposal_sheet_svg(program, brief, levels, layouts[0], qc, title, model)
     return svg, program, brief, levels, layouts[0], qc
 
 
@@ -87,7 +89,8 @@ def test_sheet_is_one_well_formed_landscape_page():
     texts = _texts(svg)
     assert "Architectural Proposal" in texts and "CASA-MAA-002 — Residential Building" in texts
     for caption in ("Site Plan", "Key Figures", "Section (schematic)", "Floor Plan ( Level 1)",
-                    "LEVELS DETAILS"):
+                    "LEVELS DETAILS", "Isometric View (massing model)", "Elevations",
+                    "Street elevation", "Rear elevation"):
         assert caption in texts, caption
     assert "Daba.Dar" in texts
     svg2, *_ = _sheet("CASA-MAA-002", title="Résidence Maârif")
@@ -160,24 +163,29 @@ def test_plan_and_room_schedule_match_the_generated_layout():
 
 
 def test_status_panel_states_checks_uncertainty_and_what_is_missing():
-    svg, program, _, levels, layout, qc = _sheet("CASA-MAA-002")
-    lines = status_lines(program, layout, qc, levels)
+    svg, program, brief, levels, layout, qc = _sheet("CASA-MAA-002")
+    lines = status_lines(program, layout, qc, levels, build_building_model(brief, layout))
     assert lines[0] == "Floor-plan checks: PASSED (0 fail, 0 warning).", lines[0]
     assert lines[1].startswith("PRELIMINARY.") and "not for permit" in lines[1], lines[1]
     assert any("51.31 m² of the 336.00 m² floor (15%)" in l for l in lines), lines
     assert any("no window" in l for l in lines), lines
     assert lines[-1] == "Not yet included on this sheet: " + ", ".join(MISSING_PANELS) + ".", lines[-1]
+    assert "isometric view" not in lines[-1] and any("massing model" in l for l in lines), lines
+    # without a 3D model, the isometric view is named as missing
+    without = status_lines(program, layout, qc, levels)
+    assert without[-1].startswith(
+        "Not yet included on this sheet: isometric view, elevations, "), without[-1]
+    assert "rendered views (façade and interior)" in lines[-1], lines[-1]
     joined = " ".join(_texts(svg))
     assert "Status — read before using this sheet" in joined
-    assert "PRELIMINARY" in joined and "Not yet included on this sheet" in joined
-    assert "isometric view" in joined and "interior views" in joined
+    assert "PRELIMINARY" in joined and "rendered views" in joined
     _pass("test_status_panel_states_checks_uncertainty_and_what_is_missing")
 
 
 def test_plot_without_a_floor_plan_gets_a_sheet_that_says_so():
     """CASA-MAA-003 cannot be laid out. Its sheet must still be produced, with
     the numbers, and must say plainly that there is no floor plan."""
-    svg, program, _, levels, layout, qc = _sheet("CASA-MAA-003")
+    svg, program, brief, levels, layout, qc = _sheet("CASA-MAA-003")
     ET.fromstring(svg)
     assert not layout.placed and not qc.passed
     texts = _texts(svg)
@@ -188,6 +196,11 @@ def test_plot_without_a_floor_plan_gets_a_sheet_that_says_so():
     assert any(l.startswith("The floor plan could NOT be generated") for l in lines), lines
     assert "(960.00)x2" in texts and "LEVELS DETAILS" in texts   # the table is still there
     assert "L1-U01" not in texts, "no unit may be drawn when nothing was placed"
+    # CES-governed footprint: no floor plate, so no 3D model either -- and the sheet says so
+    model = build_building_model(brief, layout)
+    assert not model.built and "3D model not built for this plot" in texts
+    assert "isometric view, elevations" in status_lines(program, layout, qc, levels, model)[-1]
+    assert any("not drawn (no 3D model)" in t for t in texts)
     _pass("test_plot_without_a_floor_plan_gets_a_sheet_that_says_so")
 
 
