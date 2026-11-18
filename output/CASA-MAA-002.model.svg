@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="708" viewBox="0 0 900 708" font-family="Arial, Helvetica, sans-serif">
+<rect width="900" height="708" fill="#ffffff"/>
+<text x="30" y="34" font-size="18" fill="#0c4a2c">CASA-MAA-002 — isometric view (massing model)</text>
+<polygon points="104.4,383.8 468.5,594.0 741.6,436.3 377.5,226.1" fill="#f1f4f1" stroke="#9aa8a0" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="104.4,383.8 468.5,594.0 468.5,530.9 104.4,320.7" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="468.5,594.0 680.9,471.4 680.9,408.3 468.5,530.9" fill="#b3c6b8" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="687.9" y="442.9" font-size="10" text-anchor="start" fill="#55635b">Level 0 · commercial</text>
+<polygon points="104.4,320.7 468.5,530.9 468.5,467.9 104.4,257.7" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="468.5,530.9 680.9,408.3 680.9,345.3 468.5,467.9" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="251.6,390.0 298.7,417.1 298.7,392.6 251.6,365.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="129.2,319.3 152.8,332.9 152.8,308.4 129.2,294.8" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="196.3,358.0 219.8,371.6 219.8,347.1 196.3,333.5" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="321.0,430.0 371.6,459.2 371.6,434.7 321.0,405.5" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="409.3,481.0 438.6,497.9 438.6,473.4 409.3,456.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="687.9" y="379.8" font-size="10" text-anchor="start" fill="#55635b">Level 1 · homes</text>
+<polygon points="104.4,257.7 468.5,467.9 468.5,404.8 104.4,194.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="468.5,467.9 680.9,345.3 680.9,282.2 468.5,404.8" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="251.6,326.9 298.7,354.1 298.7,329.6 251.6,302.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="129.2,256.2 152.8,269.8 152.8,245.3 129.2,231.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="196.3,294.9 219.8,308.5 219.8,284.0 196.3,270.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="321.0,367.0 371.6,396.2 371.6,371.7 321.0,342.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="409.3,417.9 438.6,434.8 438.6,410.3 409.3,393.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="687.9" y="316.7" font-size="10" text-anchor="start" fill="#55635b">Level 2 · homes</text>
+<polygon points="104.4,194.6 468.5,404.8 680.9,282.2 316.8,72.0" fill="#eef3ef" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="95.4" y1="383.8" x2="95.4" y2="194.6" stroke="#55635b" stroke-width="0.7"/>
+<text x="90.4" y="292.2" font-size="10" text-anchor="end" fill="#55635b">10.8 m</text>
+<text x="278.5" y="504.9" font-size="10" text-anchor="end" fill="#55635b">24 m</text>
+<text x="582.7" y="547.7" font-size="10" text-anchor="start" fill="#55635b">14 m</text>
+<text x="213.9" y="487.4" font-size="11" text-anchor="end" fill="#0c4a2c" font-weight="bold">STREET</text>
+<rect x="30" y="630" width="14" height="10" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="50" y="640" font-size="11" fill="#55635b">floor with a generated plan</text>
+<rect x="245" y="630" width="14" height="10" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="265" y="640" font-size="11" fill="#55635b">commercial floor (no layout)</text>
+<rect x="460" y="630" width="14" height="10" fill="#fbf6e3" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="480" y="640" font-size="11" fill="#55635b">floor without a layout</text>
+<rect x="675" y="630" width="14" height="10" fill="#cfe3f5" stroke="#2f86d0"/>
+<text x="695" y="640" font-size="11" fill="#55635b">window</text>
+<text x="30" y="664" font-size="10.5" fill="#55635b">• The commercial ground floor is a plain volume: it has no layout, so no shop front or building entrance is shown.</text>
+<text x="30" y="680" font-size="10.5" fill="#55635b">• Massing model only: no balconies, facade design, materials or roof design. Side walls are blank party walls; the underground level is not modelled.</text>
+</svg>

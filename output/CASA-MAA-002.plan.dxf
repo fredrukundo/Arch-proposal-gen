@@ -493,19 +493,19 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461356.144503588
+2461358.651907755
   9
 $TDUCREATE
  40
-2461356.144503588
+2461358.651907755
   9
 $TDUPDATE
  40
-2461356.144503889
+2461358.65190816
   9
 $TDUUPDATE
  40
-2461356.144503889
+2461358.65190816
   9
 $TDINDWG
  40
@@ -933,7 +933,7 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{df56c20c-2cb0-4a88-b7d5-2c8ffc3f9481}
+{e8076b33-f0b2-4506-83a9-86a5171757ac}
   9
 $VERSIONGUID
   2
@@ -2327,7 +2327,7 @@ AcDbMText
  40
 0.18
  41
-25.9141304347826
+22.21826086956521
  46
 0.1277608695652174
  71
@@ -2335,7 +2335,7 @@ AcDbMText
  72
      1
   1
-- L1-U04 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.
+- L1-U04 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.
   7
 Default
  73
@@ -2363,7 +2363,7 @@ AcDbMText
  40
 0.18
  41
-25.9141304347826
+22.21826086956521
  46
 0.1277608695652174
  71
@@ -2371,7 +2371,7 @@ AcDbMText
  72
      1
   1
-- L1-U03 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.
+- L1-U03 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.
   7
 Default
  73
@@ -2435,7 +2435,7 @@ AcDbMText
  40
 0.18
  41
-30.97565217391304
+27.27978260869565
  46
 0.1277608695652174
  71
@@ -2443,7 +2443,7 @@ AcDbMText
  72
      1
   1
-- L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.
+- L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.
   7
 Default
  73
@@ -2507,7 +2507,7 @@ AcDbMText
  40
 0.18
  41
-30.97565217391304
+27.27978260869565
  46
 0.1277608695652174
  71
@@ -2515,7 +2515,7 @@ AcDbMText
  72
      1
   1
-- L1-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.
+- L1-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.
   7
 Default
  73

@@ -1,0 +1,138 @@
+{
+  "plot_id": "CASA-MAA-002",
+  "built": true,
+  "width_m": 24.0,
+  "depth_m": 14.0,
+  "levels": [
+    {
+      "level": 0,
+      "use": "commercial",
+      "kind": "commercial",
+      "z0": 0.0,
+      "z1": 3.6,
+      "windows": []
+    },
+    {
+      "level": 1,
+      "use": "residential",
+      "kind": "designed",
+      "z0": 3.6,
+      "z1": 7.2,
+      "windows": [
+        {
+          "facade": "street",
+          "x0": 9.70316410050436,
+          "x1": 12.806246328541228,
+          "z0": 4.5,
+          "z1": 5.9
+        },
+        {
+          "facade": "street",
+          "x0": 1.633099146870066,
+          "x1": 3.187184512303097,
+          "z0": 4.5,
+          "z1": 5.9
+        },
+        {
+          "facade": "street",
+          "x0": 6.053382806043228,
+          "x1": 7.60746817147626,
+          "z0": 4.5,
+          "z1": 5.9
+        },
+        {
+          "facade": "street",
+          "x0": 14.277452960588413,
+          "x1": 17.61361237233308,
+          "z0": 4.5,
+          "z1": 5.9
+        },
+        {
+          "facade": "street",
+          "x0": 20.093868401798485,
+          "x1": 22.028353820423735,
+          "z0": 4.5,
+          "z1": 5.9
+        },
+        {
+          "facade": "rear",
+          "x0": 1.350686878221867,
+          "x1": 5.272432225551719,
+          "z0": 4.5,
+          "z1": 5.9
+        },
+        {
+          "facade": "rear",
+          "x0": 18.72756777444828,
+          "x1": 22.649313121778132,
+          "z0": 4.5,
+          "z1": 5.9
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "use": "residential",
+      "kind": "designed",
+      "z0": 7.2,
+      "z1": 10.8,
+      "windows": [
+        {
+          "facade": "street",
+          "x0": 9.70316410050436,
+          "x1": 12.806246328541228,
+          "z0": 8.1,
+          "z1": 9.5
+        },
+        {
+          "facade": "street",
+          "x0": 1.633099146870066,
+          "x1": 3.187184512303097,
+          "z0": 8.1,
+          "z1": 9.5
+        },
+        {
+          "facade": "street",
+          "x0": 6.053382806043228,
+          "x1": 7.60746817147626,
+          "z0": 8.1,
+          "z1": 9.5
+        },
+        {
+          "facade": "street",
+          "x0": 14.277452960588413,
+          "x1": 17.61361237233308,
+          "z0": 8.1,
+          "z1": 9.5
+        },
+        {
+          "facade": "street",
+          "x0": 20.093868401798485,
+          "x1": 22.028353820423735,
+          "z0": 8.1,
+          "z1": 9.5
+        },
+        {
+          "facade": "rear",
+          "x0": 1.350686878221867,
+          "x1": 5.272432225551719,
+          "z0": 8.1,
+          "z1": 9.5
+        },
+        {
+          "facade": "rear",
+          "x0": 18.72756777444828,
+          "x1": 22.649313121778132,
+          "z0": 8.1,
+          "z1": 9.5
+        }
+      ]
+    }
+  ],
+  "reasons": [],
+  "notes": [
+    "The commercial ground floor is a plain volume: it has no layout, so no shop front or building entrance is shown.",
+    "Massing model only: no balconies, facade design, materials or roof design. Side walls are blank party walls; the underground level is not modelled."
+  ],
+  "height_m": 10.8
+}

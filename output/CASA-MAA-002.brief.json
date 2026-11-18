@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5",
+  "schema_version": "1.6",
   "brief_id": "CASA-MAA-002",
   "site": {
     "plot_id": "CASA-MAA-002",
@@ -537,6 +537,13 @@
         "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: a 1.40 m glazed height, used only to turn the required window AREA into a width.",
         "unit": "m",
         "notes": "Assumed glazed height when a window is sized to min_window_to_floor_area_ratio. Architect to confirm."
+      },
+      "window_sill_height_m": {
+        "value": 0.9,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-13, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-13 -- NOT from a regulation and NOT confirmed by an architect. Basis: a 0.90 m sill, a common height for a habitable-room window.",
+        "unit": "m",
+        "notes": "Height of the window sill above the finished floor. Used only to place windows in the 3D model and elevations. Architect to confirm."
       }
     },
     "accessibility": {
@@ -582,7 +589,7 @@
   "provenance": {
     "development_program_schema_version": "1.1",
     "rule_set_id": "affordable_midrise_residential",
-    "rule_set_version": "0.7",
+    "rule_set_version": "0.8",
     "rule_set_source": "affordable_midrise.json",
     "phase_a_validation": "validated_benchmark",
     "unit_mix_readiness": "estimated",

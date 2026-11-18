@@ -251,10 +251,10 @@
 <text x="110.0" y="1089.0" font-size="10.5" fill="#55635b">• Entrance doors are assumed at the middle of each unit&#x27;s wall on the landing. Stair flights are not drawn.</text>
 <text x="110.0" y="1105.0" font-size="10.5" fill="#55635b">• Side walls are treated as blind party walls; daylight comes from the street and the rear.</text>
 <text x="110.0" y="1121.0" font-size="10.5" fill="#55635b">• Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.</text>
-<text x="110.0" y="1137.0" font-size="10.5" fill="#55635b">• L1-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.</text>
+<text x="110.0" y="1137.0" font-size="10.5" fill="#55635b">• L1-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.</text>
 <text x="110.0" y="1153.0" font-size="10.5" fill="#55635b">• L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).</text>
-<text x="110.0" y="1169.0" font-size="10.5" fill="#55635b">• L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.</text>
+<text x="110.0" y="1169.0" font-size="10.5" fill="#55635b">• L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.</text>
 <text x="110.0" y="1185.0" font-size="10.5" fill="#55635b">• L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).</text>
-<text x="110.0" y="1201.0" font-size="10.5" fill="#55635b">• L1-U03 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.</text>
-<text x="110.0" y="1217.0" font-size="10.5" fill="#55635b">• L1-U04 (Studio): no window in Bathroom (inside the plan) -- a ventilation shaft or mechanical ventilation is needed.</text>
+<text x="110.0" y="1201.0" font-size="10.5" fill="#55635b">• L1-U03 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.</text>
+<text x="110.0" y="1217.0" font-size="10.5" fill="#55635b">• L1-U04 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.</text>
 </svg>

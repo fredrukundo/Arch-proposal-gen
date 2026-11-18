@@ -9,67 +9,99 @@
 <text x="1367.0" y="1080.0" font-size="17" fill="#ffffff" text-anchor="start">www.dabacities.com</text>
 <text x="1157.0" y="1104.0" font-size="17" fill="#ffffff" text-anchor="start">Casablanca, Morocco</text>
 <text x="1367.0" y="1104.0" font-size="17" fill="#ffffff" text-anchor="start">hello@dabacities.com</text>
-<rect x="20" y="86" width="330" height="272" fill="#f7f9f7"/>
-<rect x="20" y="334" width="330" height="24" fill="#c9d9cd"/>
-<text x="185.0" y="351.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Site Plan</text>
-<rect x="66.0" y="111.8" width="238.0" height="178.5" fill="#ffffff" stroke="#0c4a2c" stroke-width="1.2"/>
-<rect x="66.0" y="151.4" width="238.0" height="138.8" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.8"/>
-<text x="185.0" y="217.8" font-size="10.5" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Buildable footprint</text>
-<text x="185.0" y="231.8" font-size="10" fill="#0c4a2c" text-anchor="middle">24 × 14 m = 336.00 m²</text>
-<text x="185.0" y="135.6" font-size="9.5" fill="#55635b" text-anchor="middle">rear setback 4 m</text>
-<text x="185.0" y="304.2" font-size="10" fill="#55635b" text-anchor="middle">24 m</text>
-<text x="58.0" y="201.0" font-size="10" fill="#55635b" text-anchor="middle" transform="rotate(-90 58.0 201.0)">18 m</text>
-<text x="185.0" y="320.2" font-size="11" fill="#0c4a2c" text-anchor="middle" font-weight="bold">STREET</text>
-<text x="185.0" y="100.0" font-size="9.5" fill="#55635b" text-anchor="middle">plot 423.00 m² · setbacks: front 0 m, side 0 m</text>
-<rect x="365" y="86" width="330" height="272" fill="#f7f9f7"/>
-<rect x="365" y="334" width="330" height="24" fill="#c9d9cd"/>
-<text x="530.0" y="351.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Key Figures</text>
-<text x="375.0" y="106.0" font-size="9.5" fill="#55635b" text-anchor="start">Plot</text>
-<text x="483.0" y="106.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">CASA-MAA-002 — Maârif (core),</text>
-<text x="483.0" y="118.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">Casablanca</text>
-<text x="375.0" y="135.5" font-size="9.5" fill="#55635b" text-anchor="start">Plot area</text>
-<text x="483.0" y="135.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">423.00 m²</text>
-<text x="375.0" y="153.0" font-size="9.5" fill="#55635b" text-anchor="start">Plot size</text>
-<text x="483.0" y="153.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">24 m on the street × 18 m deep</text>
-<text x="375.0" y="170.5" font-size="9.5" fill="#55635b" text-anchor="start">Zoning</text>
-<text x="483.0" y="170.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">COS 3 · CES 0.8 · max height 36 m</text>
-<text x="375.0" y="188.0" font-size="9.5" fill="#55635b" text-anchor="start">Buildable footprint</text>
-<text x="483.0" y="188.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">336.00 m²</text>
-<text x="375.0" y="205.5" font-size="9.5" fill="#55635b" text-anchor="start">Maximum floor area</text>
-<text x="483.0" y="205.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">1 269.00 m²</text>
-<text x="375.0" y="223.0" font-size="9.5" fill="#55635b" text-anchor="start">Building</text>
-<text x="483.0" y="223.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">R+2 (3 levels above ground), 10.8 m</text>
-<text x="483.0" y="235.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">high</text>
-<text x="375.0" y="252.5" font-size="9.5" fill="#55635b" text-anchor="start">Homes</text>
-<text x="483.0" y="252.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">8 (2 × Apartment 1BR, 2 × Apartment</text>
-<text x="483.0" y="264.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">2BR, 4 × Studio)</text>
-<text x="375.0" y="282.0" font-size="9.5" fill="#55635b" text-anchor="start">Commercial (gross)</text>
-<text x="483.0" y="282.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">336.00 m² — the whole ground floor</text>
-<text x="375.0" y="299.5" font-size="9.5" fill="#55635b" text-anchor="start">Parking</text>
-<text x="483.0" y="299.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">117.65 m² underground</text>
-<text x="375.0" y="317.0" font-size="9.5" fill="#55635b" text-anchor="start">Legal envelope</text>
-<text x="483.0" y="317.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">checked against a benchmark plot</text>
-<rect x="710" y="86" width="360" height="272" fill="#f7f9f7"/>
-<rect x="710" y="334" width="360" height="24" fill="#c9d9cd"/>
-<text x="890.0" y="351.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Section (schematic)</text>
-<line x1="724" y1="251.5" x2="1056" y2="251.5" stroke="#55635b" stroke-width="1"/>
-<rect x="772.0" y="203.0" width="135.0" height="48.5" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="1"/>
-<text x="915.0" y="231.2" font-size="9.5" fill="#1f2a24" text-anchor="start">Level 0 · commercial</text>
-<text x="766.0" y="231.2" font-size="9.5" fill="#55635b" text-anchor="end">3.6</text>
-<rect x="772.0" y="154.5" width="135.0" height="48.5" fill="#ffffff" stroke="#0c4a2c" stroke-width="1"/>
-<text x="915.0" y="182.8" font-size="9.5" fill="#1f2a24" text-anchor="start">Level 1 · residential · 4 homes</text>
-<text x="766.0" y="182.8" font-size="9.5" fill="#55635b" text-anchor="end">3.6</text>
-<rect x="772.0" y="106.0" width="135.0" height="48.5" fill="#ffffff" stroke="#0c4a2c" stroke-width="1"/>
-<text x="915.0" y="134.2" font-size="9.5" fill="#1f2a24" text-anchor="start">Level 2 · residential · 4 homes</text>
-<text x="766.0" y="134.2" font-size="9.5" fill="#55635b" text-anchor="end">3.6</text>
-<rect x="772.0" y="251.5" width="135.0" height="48.5" fill="none" stroke="#0c4a2c" stroke-width="0.8" stroke-dasharray="5 4"/>
-<text x="917.0" y="274.8" font-size="10" fill="#55635b" text-anchor="start">Level -1 · parking</text>
-<text x="917.0" y="286.8" font-size="9" fill="#55635b" text-anchor="start">(depth not defined)</text>
-<line x1="730" y1="106.0" x2="730" y2="251.5" stroke="#55635b" stroke-width="0.8"/>
-<line x1="726" y1="106.0" x2="734" y2="106.0" stroke="#55635b" stroke-width="0.8"/>
-<line x1="726" y1="251.5" x2="734" y2="251.5" stroke="#55635b" stroke-width="0.8"/>
-<text x="725.0" y="178.8" font-size="10" fill="#55635b" text-anchor="middle" transform="rotate(-90 725.0 178.8)">10.8 m</text>
-<text x="839.5" y="328.0" font-size="9.5" fill="#55635b" text-anchor="middle">14 m front to back · zone height limit 36 m</text>
+<rect x="20" y="86" width="232" height="272" fill="#f7f9f7"/>
+<rect x="20" y="334" width="232" height="24" fill="#c9d9cd"/>
+<text x="136.0" y="351.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Site Plan</text>
+<rect x="54.0" y="146.5" width="164.0" height="123.0" fill="#ffffff" stroke="#0c4a2c" stroke-width="1.2"/>
+<rect x="54.0" y="173.8" width="164.0" height="95.7" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.8"/>
+<text x="136.0" y="218.7" font-size="10.5" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Buildable footprint</text>
+<text x="136.0" y="232.7" font-size="10" fill="#0c4a2c" text-anchor="middle">24 × 14 m = 336.00 m²</text>
+<text x="136.0" y="164.2" font-size="9.5" fill="#55635b" text-anchor="middle">rear setback 4 m</text>
+<text x="136.0" y="283.5" font-size="10" fill="#55635b" text-anchor="middle">24 m</text>
+<text x="46.0" y="208.0" font-size="10" fill="#55635b" text-anchor="middle" transform="rotate(-90 46.0 208.0)">18 m</text>
+<text x="136.0" y="299.5" font-size="11" fill="#0c4a2c" text-anchor="middle" font-weight="bold">STREET</text>
+<text x="136.0" y="100.0" font-size="9.5" fill="#55635b" text-anchor="middle">plot 423.00 m²</text>
+<text x="136.0" y="112.0" font-size="9.5" fill="#55635b" text-anchor="middle">setbacks: front 0 m · side 0 m</text>
+<rect x="262" y="86" width="306" height="272" fill="#f7f9f7"/>
+<rect x="262" y="334" width="306" height="24" fill="#c9d9cd"/>
+<text x="415.0" y="351.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Key Figures</text>
+<text x="270.0" y="106.0" font-size="9.5" fill="#55635b" text-anchor="start">Plot</text>
+<text x="374.0" y="106.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">CASA-MAA-002 — Maârif (core),</text>
+<text x="374.0" y="117.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">Casablanca</text>
+<text x="270.0" y="132.5" font-size="9.5" fill="#55635b" text-anchor="start">Plot area</text>
+<text x="374.0" y="132.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">423.00 m²</text>
+<text x="270.0" y="147.5" font-size="9.5" fill="#55635b" text-anchor="start">Plot size</text>
+<text x="374.0" y="147.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">24 m on the street × 18 m deep</text>
+<text x="270.0" y="162.5" font-size="9.5" fill="#55635b" text-anchor="start">Zoning</text>
+<text x="374.0" y="162.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">COS 3 · CES 0.8 · max height 36 m</text>
+<text x="270.0" y="177.5" font-size="9.5" fill="#55635b" text-anchor="start">Buildable footprint</text>
+<text x="374.0" y="177.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">336.00 m²</text>
+<text x="270.0" y="192.5" font-size="9.5" fill="#55635b" text-anchor="start">Maximum floor area</text>
+<text x="374.0" y="192.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">1 269.00 m²</text>
+<text x="270.0" y="207.5" font-size="9.5" fill="#55635b" text-anchor="start">Building</text>
+<text x="374.0" y="207.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">R+2 (3 levels above ground), 10.8</text>
+<text x="374.0" y="219.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">m high</text>
+<text x="270.0" y="234.0" font-size="9.5" fill="#55635b" text-anchor="start">Homes</text>
+<text x="374.0" y="234.0" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">8 (2 × Apartment 1BR, 2 ×</text>
+<text x="374.0" y="245.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">Apartment 2BR, 4 × Studio)</text>
+<text x="270.0" y="260.5" font-size="9.5" fill="#55635b" text-anchor="start">Commercial (gross)</text>
+<text x="374.0" y="260.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">336.00 m² — the whole ground floor</text>
+<text x="270.0" y="275.5" font-size="9.5" fill="#55635b" text-anchor="start">Parking</text>
+<text x="374.0" y="275.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">117.65 m² underground</text>
+<text x="270.0" y="290.5" font-size="9.5" fill="#55635b" text-anchor="start">Legal envelope</text>
+<text x="374.0" y="290.5" font-size="10" fill="#1f2a24" text-anchor="start" font-weight="bold">checked against a benchmark plot</text>
+<rect x="578" y="86" width="262" height="272" fill="#f7f9f7"/>
+<rect x="578" y="334" width="262" height="24" fill="#c9d9cd"/>
+<text x="709.0" y="351.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Section (schematic)</text>
+<line x1="592" y1="251.5" x2="826" y2="251.5" stroke="#55635b" stroke-width="1"/>
+<rect x="634.0" y="203.0" width="84.0" height="48.5" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="1"/>
+<text x="726.0" y="231.2" font-size="9.5" fill="#1f2a24" text-anchor="start">Level 0 · commercial</text>
+<text x="628.0" y="231.2" font-size="9.5" fill="#55635b" text-anchor="end">3.6</text>
+<rect x="634.0" y="154.5" width="84.0" height="48.5" fill="#ffffff" stroke="#0c4a2c" stroke-width="1"/>
+<text x="726.0" y="182.8" font-size="9.5" fill="#1f2a24" text-anchor="start">Level 1 · 4 homes</text>
+<text x="628.0" y="182.8" font-size="9.5" fill="#55635b" text-anchor="end">3.6</text>
+<rect x="634.0" y="106.0" width="84.0" height="48.5" fill="#ffffff" stroke="#0c4a2c" stroke-width="1"/>
+<text x="726.0" y="134.2" font-size="9.5" fill="#1f2a24" text-anchor="start">Level 2 · 4 homes</text>
+<text x="628.0" y="134.2" font-size="9.5" fill="#55635b" text-anchor="end">3.6</text>
+<rect x="634.0" y="251.5" width="84.0" height="48.5" fill="none" stroke="#0c4a2c" stroke-width="0.8" stroke-dasharray="5 4"/>
+<text x="726.0" y="274.8" font-size="9.5" fill="#55635b" text-anchor="start">Level -1 · parking</text>
+<text x="726.0" y="285.8" font-size="8.5" fill="#55635b" text-anchor="start">(depth not defined)</text>
+<line x1="598" y1="106.0" x2="598" y2="251.5" stroke="#55635b" stroke-width="0.8"/>
+<line x1="594" y1="106.0" x2="602" y2="106.0" stroke="#55635b" stroke-width="0.8"/>
+<line x1="594" y1="251.5" x2="602" y2="251.5" stroke="#55635b" stroke-width="0.8"/>
+<text x="593.0" y="178.8" font-size="10" fill="#55635b" text-anchor="middle" transform="rotate(-90 593.0 178.8)">10.8 m</text>
+<text x="676.0" y="328.0" font-size="9.5" fill="#55635b" text-anchor="middle">14 m front to back · zone height limit 36 m</text>
+<rect x="850" y="86" width="220" height="272" fill="#f7f9f7"/>
+<rect x="850" y="334" width="220" height="24" fill="#c9d9cd"/>
+<text x="960.0" y="351.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Elevations</text>
+<text x="971.0" y="104.5" font-size="9.5" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Street elevation</text>
+<rect x="880.0" y="165.1" width="182.0" height="27.3" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.8"/>
+<rect x="880.0" y="137.8" width="182.0" height="27.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8"/>
+<rect x="880.0" y="110.5" width="182.0" height="27.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8"/>
+<rect x="953.6" y="147.7" width="23.5" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="892.4" y="147.7" width="11.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="925.9" y="147.7" width="11.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="988.3" y="147.7" width="25.3" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1032.4" y="147.7" width="14.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="953.6" y="120.4" width="23.5" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="892.4" y="120.4" width="11.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="925.9" y="120.4" width="11.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="988.3" y="120.4" width="25.3" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1032.4" y="120.4" width="14.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<line x1="866.0" y1="192.4" x2="1076.0" y2="192.4" stroke="#55635b" stroke-width="1"/>
+<line x1="872.0" y1="192.4" x2="872.0" y2="110.5" stroke="#55635b" stroke-width="0.7"/>
+<text x="868.0" y="151.5" font-size="8.5" text-anchor="middle" fill="#55635b" transform="rotate(-90 868.0 151.5)">10.8 m</text>
+<text x="971.0" y="223.5" font-size="9.5" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Rear elevation</text>
+<rect x="880.0" y="284.1" width="182.0" height="27.3" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.8"/>
+<rect x="880.0" y="256.8" width="182.0" height="27.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8"/>
+<rect x="880.0" y="229.5" width="182.0" height="27.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8"/>
+<rect x="1022.0" y="266.7" width="29.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="890.2" y="266.7" width="29.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1022.0" y="239.4" width="29.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="890.2" y="239.4" width="29.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<line x1="866.0" y1="311.4" x2="1076.0" y2="311.4" stroke="#55635b" stroke-width="1"/>
+<line x1="872.0" y1="311.4" x2="872.0" y2="229.5" stroke="#55635b" stroke-width="0.7"/>
+<text x="868.0" y="270.5" font-size="8.5" text-anchor="middle" fill="#55635b" transform="rotate(-90 868.0 270.5)">10.8 m</text>
 <rect x="20" y="372" width="1050" height="667" fill="#f7f9f7"/>
 <rect x="20" y="1015" width="1050" height="24" fill="#c9d9cd"/>
 <text x="545.0" y="1032.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Floor Plan ( Level 1)</text>
@@ -349,76 +381,105 @@
 <text x="1306.7" y="256.0" font-size="10.5" fill="#1f2a24" text-anchor="middle">2x2</text>
 <text x="1369.4" y="256.0" font-size="10.5" fill="#1f2a24" text-anchor="middle">44.57</text>
 <text x="1441.7" y="256.0" font-size="10.5" fill="#1f2a24" text-anchor="middle">178.28</text>
-<rect x="1085" y="279" width="482" height="22" fill="#c9d9cd"/>
-<text x="1326.0" y="294.0" font-size="12" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Room Schedule — typical floor (m²)</text>
-<text x="1091.0" y="317.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Apartment 2BR — 79.29 m²</text>
-<text x="1091.0" y="331.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Living room</text>
-<text x="1237.7" y="331.0" font-size="9.5" fill="#1f2a24" text-anchor="end">26.06</text>
-<text x="1091.0" y="343.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Bedroom × 2</text>
-<text x="1237.7" y="343.5" font-size="9.5" fill="#1f2a24" text-anchor="end">13.05</text>
-<text x="1091.0" y="356.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
-<text x="1237.7" y="356.0" font-size="9.5" fill="#1f2a24" text-anchor="end">8.74</text>
-<text x="1091.0" y="368.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen</text>
-<text x="1237.7" y="368.5" font-size="9.5" fill="#1f2a24" text-anchor="end">10.55</text>
-<text x="1091.0" y="381.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
-<text x="1237.7" y="381.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
-<text x="1091.0" y="393.5" font-size="9.5" fill="#1f2a24" text-anchor="start">WC</text>
-<text x="1237.7" y="393.5" font-size="9.5" fill="#1f2a24" text-anchor="end">1.62</text>
-<text x="1091.0" y="406.0" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
-<text x="1237.7" y="406.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.01</text>
-<text x="1251.7" y="317.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Apartment 1BR — 61.00 m²</text>
-<text x="1251.7" y="331.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Living room</text>
-<text x="1398.3" y="331.0" font-size="9.5" fill="#1f2a24" text-anchor="end">28.02</text>
-<text x="1251.7" y="343.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Bedroom</text>
-<text x="1398.3" y="343.5" font-size="9.5" fill="#1f2a24" text-anchor="end">16.25</text>
-<text x="1251.7" y="356.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
-<text x="1398.3" y="356.0" font-size="9.5" fill="#1f2a24" text-anchor="end">5.38</text>
-<text x="1251.7" y="368.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen</text>
-<text x="1398.3" y="368.5" font-size="9.5" fill="#1f2a24" text-anchor="end">4.50</text>
-<text x="1251.7" y="381.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
-<text x="1398.3" y="381.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
-<text x="1251.7" y="393.5" font-size="9.5" fill="#1f2a24" text-anchor="start">WC</text>
-<text x="1398.3" y="393.5" font-size="9.5" fill="#1f2a24" text-anchor="end">1.62</text>
-<text x="1251.7" y="406.0" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
-<text x="1398.3" y="406.0" font-size="9.5" fill="#1f2a24" text-anchor="end">2.04</text>
-<text x="1412.3" y="317.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Studio — 44.57 m²  (× 2)</text>
-<text x="1412.3" y="331.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Main room</text>
-<text x="1559.0" y="331.0" font-size="9.5" fill="#1f2a24" text-anchor="end">32.94</text>
-<text x="1412.3" y="343.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen / entry</text>
-<text x="1559.0" y="343.5" font-size="9.5" fill="#1f2a24" text-anchor="end">8.07</text>
-<text x="1412.3" y="356.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
-<text x="1559.0" y="356.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
-<text x="1412.3" y="368.5" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
-<text x="1559.0" y="368.5" font-size="9.5" fill="#1f2a24" text-anchor="end">0.37</text>
-<rect x="1085" y="430.5" width="482" height="22" fill="#c9d9cd"/>
-<text x="1326.0" y="445.5" font-size="12" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Floor Area Schedule — typical floor (m²)</text>
-<text x="1091.0" y="467.5" font-size="10" fill="#1f2a24" text-anchor="start">Floor plate</text>
-<text x="1316.0" y="467.5" font-size="10" fill="#1f2a24" text-anchor="end">336.00</text>
-<text x="1091.0" y="481.5" font-size="10" fill="#1f2a24" text-anchor="start">Units (net)</text>
-<text x="1316.0" y="481.5" font-size="10" fill="#1f2a24" text-anchor="end">229.43</text>
-<text x="1091.0" y="495.5" font-size="10" fill="#1f2a24" text-anchor="start">Stair core</text>
-<text x="1316.0" y="495.5" font-size="10" fill="#1f2a24" text-anchor="end">12.50</text>
-<text x="1332.0" y="467.5" font-size="10" fill="#1f2a24" text-anchor="start">Landing</text>
-<text x="1557.0" y="467.5" font-size="10" fill="#1f2a24" text-anchor="end">15.20</text>
-<text x="1332.0" y="481.5" font-size="10" fill="#1f2a24" text-anchor="start">Unassigned common area</text>
-<text x="1557.0" y="481.5" font-size="10" fill="#1f2a24" text-anchor="end">51.31</text>
-<text x="1332.0" y="495.5" font-size="10" fill="#1f2a24" text-anchor="start">Walls</text>
-<text x="1557.0" y="495.5" font-size="10" fill="#1f2a24" text-anchor="end">27.57</text>
-<rect x="1085" y="521.5" width="482" height="22" fill="#0c4a2c"/>
-<text x="1326.0" y="536.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Status — read before using this sheet</text>
-<text x="1091.0" y="560.5" font-size="10.5" fill="#0c4a2c" text-anchor="start" font-weight="bold">• Floor-plan checks: PASSED (0 fail, 0 warning).</text>
-<text x="1091.0" y="579.5" font-size="10.5" fill="#1f2a24" text-anchor="start" font-weight="bold">• PRELIMINARY. Generated automatically from zoning data and design rules. Unit sizes,</text>
-<text x="1091.0" y="593.5" font-size="10.5" fill="#1f2a24" text-anchor="start" font-weight="bold">   unit mix and several design rules are estimates. For architect verification — not for</text>
-<text x="1091.0" y="607.5" font-size="10.5" fill="#1f2a24" text-anchor="start" font-weight="bold">   permit.</text>
-<text x="1091.0" y="626.5" font-size="10.5" fill="#1f2a24" text-anchor="start">• 51.31 m² of the 336.00 m² floor (15%) is used by no home, stair or landing; its use is</text>
-<text x="1091.0" y="640.5" font-size="10.5" fill="#1f2a24" text-anchor="start">   for the architect to decide.</text>
-<text x="1091.0" y="659.5" font-size="10.5" fill="#1f2a24" text-anchor="start">• Kitchens, bathrooms and WCs inside the plan have no window: a ventilation shaft or</text>
-<text x="1091.0" y="673.5" font-size="10.5" fill="#1f2a24" text-anchor="start">   mechanical ventilation is needed.</text>
-<text x="1091.0" y="692.5" font-size="10.5" fill="#1f2a24" text-anchor="start">• Unit sizes and unit mix are &#x27;estimated&#x27; inputs; unit counts are indicative.</text>
-<text x="1091.0" y="711.5" font-size="10.5" fill="#1f2a24" text-anchor="start">• Total Gross Floor Area uses one floor size for every above-ground level (the buildable</text>
-<text x="1091.0" y="725.5" font-size="10.5" fill="#1f2a24" text-anchor="start">   footprint) and a rule-based parking area.</text>
-<text x="1091.0" y="744.5" font-size="10.5" fill="#1f2a24" text-anchor="start">• The commercial area is the whole ground floor, gross: it includes the stair core and</text>
-<text x="1091.0" y="758.5" font-size="10.5" fill="#1f2a24" text-anchor="start">   entrance serving the flats above.</text>
-<text x="1091.0" y="777.5" font-size="10.5" fill="#1f2a24" text-anchor="start">• Not yet included on this sheet: isometric view, façade views, interior views, concept</text>
-<text x="1091.0" y="791.5" font-size="10.5" fill="#1f2a24" text-anchor="start">   text.</text>
+<rect x="1085" y="277" width="482" height="262" fill="#f7f9f7"/>
+<rect x="1085" y="515" width="482" height="24" fill="#c9d9cd"/>
+<text x="1326.0" y="532.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Isometric View (massing model)</text>
+<polygon points="1176.9,408.5 1316.4,489.0 1421.1,428.6 1281.6,348.1" fill="#f1f4f1" stroke="#9aa8a0" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="1176.9,408.5 1316.4,489.0 1316.4,464.8 1176.9,384.3" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1316.4,489.0 1397.8,442.0 1397.8,417.9 1316.4,464.8" fill="#b3c6b8" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="1404.8" y="432.9" font-size="10" text-anchor="start" fill="#55635b">Level 0 · commercial</text>
+<polygon points="1176.9,384.3 1316.4,464.8 1316.4,440.7 1176.9,360.1" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1316.4,464.8 1397.8,417.9 1397.8,393.7 1316.4,440.7" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1233.3,410.8 1251.4,421.2 1251.4,411.8 1233.3,401.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1186.4,383.7 1195.5,389.0 1195.5,379.6 1186.4,374.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1212.1,398.6 1221.2,403.8 1221.2,394.4 1212.1,389.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1259.9,426.2 1279.3,437.4 1279.3,428.0 1259.9,416.8" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1293.7,445.7 1305.0,452.2 1305.0,442.8 1293.7,436.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="1404.8" y="408.8" font-size="10" text-anchor="start" fill="#55635b">Level 1 · homes</text>
+<polygon points="1176.9,360.1 1316.4,440.7 1316.4,416.5 1176.9,336.0" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1316.4,440.7 1397.8,393.7 1397.8,369.5 1316.4,416.5" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1233.3,386.7 1251.4,397.1 1251.4,387.7 1233.3,377.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1186.4,359.6 1195.5,364.8 1195.5,355.4 1186.4,350.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1212.1,374.4 1221.2,379.6 1221.2,370.2 1212.1,365.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1259.9,402.0 1279.3,413.2 1279.3,403.8 1259.9,392.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1293.7,421.5 1305.0,428.0 1305.0,418.6 1293.7,412.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="1404.8" y="384.6" font-size="10" text-anchor="start" fill="#55635b">Level 2 · homes</text>
+<polygon points="1176.9,336.0 1316.4,416.5 1397.8,369.5 1258.3,289.0" fill="#eef3ef" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="1167.9" y1="408.5" x2="1167.9" y2="336.0" stroke="#55635b" stroke-width="0.7"/>
+<text x="1162.9" y="375.2" font-size="10" text-anchor="end" fill="#55635b">10.8 m</text>
+<text x="1238.7" y="464.7" font-size="10" text-anchor="end" fill="#55635b">24 m</text>
+<text x="1365.1" y="480.5" font-size="10" text-anchor="start" fill="#55635b">14 m</text>
+<text x="1207.8" y="466.7" font-size="11" text-anchor="end" fill="#0c4a2c" font-weight="bold">STREET</text>
+<rect x="1085" y="553" width="482" height="22" fill="#c9d9cd"/>
+<text x="1326.0" y="568.0" font-size="12" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Room Schedule — typical floor (m²)</text>
+<text x="1091.0" y="591.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Apartment 2BR — 79.29 m²</text>
+<text x="1091.0" y="605.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Living room</text>
+<text x="1237.7" y="605.0" font-size="9.5" fill="#1f2a24" text-anchor="end">26.06</text>
+<text x="1091.0" y="617.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Bedroom × 2</text>
+<text x="1237.7" y="617.5" font-size="9.5" fill="#1f2a24" text-anchor="end">13.05</text>
+<text x="1091.0" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
+<text x="1237.7" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="end">8.74</text>
+<text x="1091.0" y="642.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen</text>
+<text x="1237.7" y="642.5" font-size="9.5" fill="#1f2a24" text-anchor="end">10.55</text>
+<text x="1091.0" y="655.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
+<text x="1237.7" y="655.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
+<text x="1091.0" y="667.5" font-size="9.5" fill="#1f2a24" text-anchor="start">WC</text>
+<text x="1237.7" y="667.5" font-size="9.5" fill="#1f2a24" text-anchor="end">1.62</text>
+<text x="1091.0" y="680.0" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
+<text x="1237.7" y="680.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.01</text>
+<text x="1251.7" y="591.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Apartment 1BR — 61.00 m²</text>
+<text x="1251.7" y="605.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Living room</text>
+<text x="1398.3" y="605.0" font-size="9.5" fill="#1f2a24" text-anchor="end">28.02</text>
+<text x="1251.7" y="617.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Bedroom</text>
+<text x="1398.3" y="617.5" font-size="9.5" fill="#1f2a24" text-anchor="end">16.25</text>
+<text x="1251.7" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
+<text x="1398.3" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="end">5.38</text>
+<text x="1251.7" y="642.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen</text>
+<text x="1398.3" y="642.5" font-size="9.5" fill="#1f2a24" text-anchor="end">4.50</text>
+<text x="1251.7" y="655.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
+<text x="1398.3" y="655.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
+<text x="1251.7" y="667.5" font-size="9.5" fill="#1f2a24" text-anchor="start">WC</text>
+<text x="1398.3" y="667.5" font-size="9.5" fill="#1f2a24" text-anchor="end">1.62</text>
+<text x="1251.7" y="680.0" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
+<text x="1398.3" y="680.0" font-size="9.5" fill="#1f2a24" text-anchor="end">2.04</text>
+<text x="1412.3" y="591.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Studio — 44.57 m²  (× 2)</text>
+<text x="1412.3" y="605.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Main room</text>
+<text x="1559.0" y="605.0" font-size="9.5" fill="#1f2a24" text-anchor="end">32.94</text>
+<text x="1412.3" y="617.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen / entry</text>
+<text x="1559.0" y="617.5" font-size="9.5" fill="#1f2a24" text-anchor="end">8.07</text>
+<text x="1412.3" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
+<text x="1559.0" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
+<text x="1412.3" y="642.5" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
+<text x="1559.0" y="642.5" font-size="9.5" fill="#1f2a24" text-anchor="end">0.37</text>
+<rect x="1085" y="704.5" width="482" height="22" fill="#c9d9cd"/>
+<text x="1326.0" y="719.5" font-size="12" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Floor Area Schedule — typical floor (m²)</text>
+<text x="1091.0" y="741.5" font-size="10" fill="#1f2a24" text-anchor="start">Floor plate</text>
+<text x="1316.0" y="741.5" font-size="10" fill="#1f2a24" text-anchor="end">336.00</text>
+<text x="1091.0" y="755.5" font-size="10" fill="#1f2a24" text-anchor="start">Units (net)</text>
+<text x="1316.0" y="755.5" font-size="10" fill="#1f2a24" text-anchor="end">229.43</text>
+<text x="1091.0" y="769.5" font-size="10" fill="#1f2a24" text-anchor="start">Stair core</text>
+<text x="1316.0" y="769.5" font-size="10" fill="#1f2a24" text-anchor="end">12.50</text>
+<text x="1332.0" y="741.5" font-size="10" fill="#1f2a24" text-anchor="start">Landing</text>
+<text x="1557.0" y="741.5" font-size="10" fill="#1f2a24" text-anchor="end">15.20</text>
+<text x="1332.0" y="755.5" font-size="10" fill="#1f2a24" text-anchor="start">Unassigned common area</text>
+<text x="1557.0" y="755.5" font-size="10" fill="#1f2a24" text-anchor="end">51.31</text>
+<text x="1332.0" y="769.5" font-size="10" fill="#1f2a24" text-anchor="start">Walls</text>
+<text x="1557.0" y="769.5" font-size="10" fill="#1f2a24" text-anchor="end">27.57</text>
+<rect x="1085" y="793.5" width="482" height="22" fill="#0c4a2c"/>
+<text x="1326.0" y="808.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Status — read before using this sheet</text>
+<text x="1091.0" y="830.5" font-size="9" fill="#0c4a2c" text-anchor="start" font-weight="bold">• Floor-plan checks: PASSED (0 fail, 0 warning).</text>
+<text x="1091.0" y="844.5" font-size="9" fill="#1f2a24" text-anchor="start" font-weight="bold">• PRELIMINARY. Generated automatically from zoning data and design rules. Unit sizes, unit mix and</text>
+<text x="1091.0" y="856.0" font-size="9" fill="#1f2a24" text-anchor="start" font-weight="bold">   several design rules are estimates. For architect verification — not for permit.</text>
+<text x="1091.0" y="870.0" font-size="9" fill="#1f2a24" text-anchor="start">• 51.31 m² of the 336.00 m² floor (15%) is used by no home, stair or landing; its use is for the</text>
+<text x="1091.0" y="881.5" font-size="9" fill="#1f2a24" text-anchor="start">   architect to decide.</text>
+<text x="1091.0" y="895.5" font-size="9" fill="#1f2a24" text-anchor="start">• Some kitchens, bathrooms or WCs have no window: a ventilation shaft or mechanical ventilation is</text>
+<text x="1091.0" y="907.0" font-size="9" fill="#1f2a24" text-anchor="start">   needed.</text>
+<text x="1091.0" y="921.0" font-size="9" fill="#1f2a24" text-anchor="start">• Unit sizes and unit mix are &#x27;estimated&#x27; inputs; unit counts are indicative.</text>
+<text x="1091.0" y="935.0" font-size="9" fill="#1f2a24" text-anchor="start">• Total Gross Floor Area uses one floor size for every above-ground level (the buildable footprint) and</text>
+<text x="1091.0" y="946.5" font-size="9" fill="#1f2a24" text-anchor="start">   a rule-based parking area.</text>
+<text x="1091.0" y="960.5" font-size="9" fill="#1f2a24" text-anchor="start">• The commercial area is the whole ground floor, gross: it includes the stair core and entrance serving</text>
+<text x="1091.0" y="972.0" font-size="9" fill="#1f2a24" text-anchor="start">   the flats above.</text>
+<text x="1091.0" y="986.0" font-size="9" fill="#1f2a24" text-anchor="start">• The isometric view and the elevations are a massing model: volumes and window positions only, no</text>
+<text x="1091.0" y="997.5" font-size="9" fill="#1f2a24" text-anchor="start">   facade design; floors without a layout are plain.</text>
+<text x="1091.0" y="1011.5" font-size="9" fill="#1f2a24" text-anchor="start">• Not yet included on this sheet: rendered views (façade and interior), concept text.</text>
 </svg>
