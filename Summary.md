@@ -233,6 +233,9 @@ investigate, not something to quietly force into agreement.
 | `tests/test_floorplan_generator.py` | Automated checks that the generated plan has the right apartments and sizes, nothing overlaps, and impossible cases are reported instead of drawn. |
 | `dar_ai/proposal_sheet.py`, `scripts/generate_proposal_sheet.py` | Put everything on one page in the Daba.Dar look, like page 3 of the Dar Sala deck: floor plan, Levels Details table, site plan, section, key figures and a status box saying what is estimated or missing. |
 | `output/<plot>.proposal.pdf` | That page for one plot — the file to show. |
+| `dar_ai/building_model.py`, `rhino/build_model.py`, `scripts/generate_building_model.py` | Stack the floors into a simple 3D model of the building, with windows where the floor plan puts them, and draw it as an isometric view. Rhino builds the 3D file. It shows the building's volume, not a designed facade. |
+| `output/<plot>.model.svg` / `.model.3dm` | The isometric drawing, and the 3D model to open and rotate in Rhino. |
+| `output/<plot>.elevations.svg` | The street face and the rear face of the building as flat line drawings, with the windows where the floor plan puts them. |
 | `docs/room_lists/` | The reading of the architect's Dar Sala floor plan: which rooms each apartment type contains, with images, and the decisions taken. |
 | `scripts/rhino_smoke_test.py` | One command that opens Rhino, has it draw and export a test outline (or run a small Grasshopper file), and closes it. Proves the program can drive Rhino without anyone clicking. |
 | `rhino/` | The small scripts that run inside Rhino for that test. |
