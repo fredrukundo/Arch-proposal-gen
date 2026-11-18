@@ -1,7 +1,8 @@
 # How to run Dar.AI — step by step
 
 A practical guide: which command to type, what you should see, and where the
-files land. Written on 2026-11-11, after Bucket 12. Every command below was
+files land. To understand what happens behind each command (how the plan is
+designed, how Rhino is used), read `HOW_IT_WORKS.md`. Written on 2026-11-11, updated 2026-11-13 after Bucket 14. Every command below was
 run on this PC before being written here.
 
 ---
@@ -20,7 +21,7 @@ run on this PC before being written here.
 
 ## 2. Quick start: the whole process for one plot
 
-Three commands. Replace `CASA-MAA-002` with your plot id.
+Four commands. Replace `CASA-MAA-002` with your plot id.
 
 If you only want the finished page, Step 3 alone is enough: it reruns the
 calculation and the floor plan itself.
@@ -37,6 +38,10 @@ python scripts/generate_plot_report.py CASA-MAA-002
 python scripts/generate_floorplan.py CASA-MAA-002 --rhino
 ```
 
+Add `--keep-job` to keep a copy of the file that is handed to Rhino
+(`output/<plot>.plan.rhino_job.json`), if you want to read exactly what
+Rhino was told to draw.
+
 Leave out `--rhino` to skip the Rhino drawing (faster, no Rhino window):
 
 ```bash
@@ -48,6 +53,15 @@ python scripts/generate_floorplan.py CASA-MAA-002
 ```bash
 python scripts/generate_proposal_sheet.py CASA-MAA-002
 ```
+
+**Step 4 — the 3D model, to open and rotate in Rhino (optional):**
+
+```bash
+python scripts/generate_building_model.py CASA-MAA-002 --rhino
+```
+
+The sheet of Step 3 already contains the isometric view and the elevations;
+Step 4 is only needed for the separate drawings and the 3D file.
 
 To give the sheet a project name instead of the plot id:
 
@@ -77,6 +91,12 @@ All files are in `output/`. `<plot>` is the plot id.
 | `<plot>.proposal.pdf` | **The Architectural Proposal sheet** (one page, like page 3 of the Dar Sala deck) | A PDF reader | Step 3 |
 | `<plot>.proposal.svg` | The same sheet, sharp at any zoom | A web browser | Step 3 |
 | `<plot>.proposal.png` | The same sheet as a picture | Any image viewer | Step 3 |
+| `<plot>.model.svg` | **The isometric view** of the building (a volume model) | A web browser | Step 4 |
+| `<plot>.elevations.svg` | **The street and rear elevations** (line drawings) | A web browser | Step 4 |
+| `<plot>.model.3dm` | **The 3D model**, to open and rotate | Rhino | Step 4 with `--rhino` |
+| `<plot>.model.street.png` / `.model.rear.png` | Straight-on pictures of the street and rear faces from Rhino | Any image viewer | Step 4 with `--rhino` |
+| `<plot>.model.png` | A shaded picture of the 3D model from Rhino | Any image viewer | Step 4 with `--rhino` |
+| `<plot>.model.json` | The model as data: each level, its height and windows | Text editor | Step 4 |
 | `<plot>.geometry.json` | Everything that was generated: each unit, room, size | Text editor | Step 2 |
 | `<plot>.qc.json` | The check report: every failure and warning | Text editor | Step 2 |
 
@@ -227,8 +247,32 @@ python scripts/generate_proposal_sheet.py CASA-MAA-002
 - **If the floor cannot be laid out:** you still get the sheet, with all the
   numbers, a red status box, and "Floor plan not generated for this plot"
   with the reasons.
-- **Not on the sheet yet:** isometric view, façade views, interior views and
-  concept text. The status box says so.
+- **Not on the sheet yet:** rendered views (façade and interior) and concept
+  text. The status box says so.
+
+### Buckets 13 and 14 — the 3D model, isometric view and elevations
+
+```bash
+python scripts/generate_building_model.py CASA-MAA-002 --rhino
+```
+
+- **Does:** stacks the floors into a simple 3D model (windows where the
+  floor plan puts them) and draws its isometric view and its street and rear
+  elevations. With `--rhino`, Rhino builds the 3D file and three shaded
+  pictures (isometric, street face, rear face).
+- **Expect:** the building size, one line per level (`designed`,
+  `commercial` or `plain`, with its window count), then
+  `Rhino: ... all steps ok=True`. The Rhino step takes about 40 seconds.
+- **Where:** `output/<plot>.model.svg`, `.elevations.svg`, `.model.json`,
+  and with `--rhino` `.model.3dm`, `.model.png`, `.model.street.png` and
+  `.model.rear.png`.
+- **Elevation names:** "street" and "rear", not "south" and "north" — the
+  plot file does not say which way the street faces.
+- **What it is:** a volume model. No façade design, balconies, materials or
+  roof design. Floors that have no layout (for example a commercial ground
+  floor) are plain boxes with no openings.
+- **If the plot has no defined footprint shape:** it prints
+  `3D model NOT built` with the reason.
 
 ---
 
@@ -333,6 +377,10 @@ python scripts/generate_floorplan.py CASA-MAA-003
 python scripts/generate_proposal_sheet.py CASA-MAA-002
 ```
 
+```bash
+python scripts/generate_building_model.py CASA-MAA-002 --rhino
+```
+
 The first command also reruns the calculation for plots 001, 002 and 003.
 
 ### After you change a rule or a number
@@ -347,7 +395,7 @@ mixes in `data/unit_mix/morocco/<city>.json`; zoning in
 
 ### Run all the tests
 
-Eight commands. Each should end with `All N tests passed`.
+Nine commands. Each should end with `All N tests passed`.
 
 ```bash
 python tests/test_envelope.py
@@ -381,7 +429,11 @@ python tests/test_floorplan_generator.py
 python tests/test_proposal_sheet.py
 ```
 
-Expected today: 5, 14, 25, 10, 14, 9, 18 and 7 tests — 102 in total.
+```bash
+python tests/test_building_model.py
+```
+
+Expected today: 5, 14, 25, 10, 14, 9, 18, 7 and 9 tests — 111 in total.
 
 ---
 
