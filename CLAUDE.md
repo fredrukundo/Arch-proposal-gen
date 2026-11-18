@@ -223,6 +223,8 @@ The user makes all git commits themselves — do not commit or push.
 | 10 | Floor-plan generator step 1 — block plan: `dar_ai/floorplan_generator.py` (`generate_geometry_result`), `dar_ai/floorplan_drawing.py` (SVG + the job handed to Rhino), `dar_ai/rhino_runner.py`, `rhino/draw_plan.py`, `scripts/generate_floorplan.py <plot> [--rhino]` → `output/<plot>.geometry.json` / `.qc.json` / `.plan.svg` (+ `.plan.pdf/.dxf/.3dm`), `tests/test_floorplan_generator.py` | BUILT 2026-11-11 — CASA-MAA-002 and 001 placed and pass QC Layer 2 (first real, non-fixture QC runs); 003 reported as not placeable |
 | 11 | Floor-plan generator step 2 — rooms: `dar_ai/room_layout.py` (`layout_unit_rooms`), rooms + windows in the Geometry Result and both drawings, QC check `unit.required_rooms` + new room minimums | BUILT 2026-11-11 (Checkpoint A: rooms, partitions, windows; Checkpoint B: doors with a reachability check, dimension chains) |
 | 12 | Architectural Proposal sheet (page 3 of the deck): `dar_ai/proposal_sheet.py` (`render_proposal_sheet_svg`, presentation only), `scripts/generate_proposal_sheet.py <plot> [--title ...]` → `output/<plot>.proposal.svg` / `.pdf` / `.png`, `tests/test_proposal_sheet.py` | BUILT 2026-11-11 |
+| 13 | 3D massing model + isometric view: `dar_ai/building_model.py` (`build_building_model`, `render_isometric_svg`, `build_rhino_model_job`), `rhino/build_model.py`, `scripts/generate_building_model.py <plot> [--rhino]` → `output/<plot>.model.svg` / `.model.json` (+ `.model.3dm` / `.model.png` from Rhino); "Isometric View" panel on the proposal sheet; `tests/test_building_model.py` | BUILT 2026-11-13 |
+| 14 | Street and rear elevations: `elevation_svg_elements` / `render_elevations_svg` in `dar_ai/building_model.py`, `output/<plot>.elevations.svg` (+ Rhino `.model.street.png` / `.model.rear.png`), "Elevations" panel on the proposal sheet; kitchens on an outside wall get a window (`dar_ai/room_layout.py`) | BUILT 2026-11-13 |
 
 Bucket 7 notes: the table reproduces the deck's layout (identical consecutive
 levels merged as "(Level 1)x4", units "1x4", gross "(440.50)x4"; no total
@@ -399,8 +401,8 @@ Bucket 12 notes (proposal sheet, 2026-11-11):
   unventilated wet rooms, the levels table's notes (incl. Discrepancy #2 on
   Tabriquet plots) and what is missing. Do not remove it to make the sheet
   look cleaner — the go/no-go decision needs visible uncertainty.
-- `MISSING_PANELS` (isometric view, facade views, interior views, concept
-  text) are NAMED on the sheet, never shown as empty boxes or stand-in
+- `MISSING_PANELS` (facade views, interior views, concept text; plus the
+  isometric view when no 3D model exists — see Bucket 13) are NAMED on the sheet, never shown as empty boxes or stand-in
   images. They need the 3D model (D1), rendering, or the narrative (G).
 - The section is schematic: storey heights to scale from the program's
   floor-to-floor height, width fixed, the underground level dashed and
@@ -414,6 +416,62 @@ Bucket 12 notes (proposal sheet, 2026-11-11):
   sheet. Footer contacts are copied from the deck; the logo is text
   ("Daba.Dar") until the user supplies an image file. Default title is
   "<plot_id> — Residential Building" (`--title` overrides).
+
+Bucket 13 notes (3D massing model, 2026-11-13):
+- **Stacking only, nothing designed.** One box per above-ground level (the
+  buildable plate x `floor_to_floor_m`). A level is `designed` when its unit
+  program equals the generated floor's; it then carries that plan's windows.
+  A commercial level is `commercial`, any other level `plain` — NO openings
+  are invented for floors without a layout (no shop fronts, no building
+  entrance). Side walls blank; underground not modelled (no depth); no roof
+  design, balconies, facade treatment or materials. Do not add any of these
+  without a design source.
+- **New rule `daylight_openings.window_sill_height_m` = 0.90 m** (rule
+  library v0.8, 41 rules, brief schema 1.6), `estimated`, a Dar.AI
+  assumption approved in the plan, architect to confirm. If sill + window
+  height exceed the storey, windows are not drawn and a note says so.
+- A CES-governed footprint (area, no shape) has no plate to stack: the model
+  is `built=False` with the reason, and the sheet says "3D model not built".
+  A setback plate with no generated plan gets plain volumes.
+- The Python isometric (`isometric_svg_elements`) and Rhino draw the SAME
+  model, from the street side, from the right, above. The sheet uses the
+  Python drawing (no Rhino or licence needed); Rhino's `.model.3dm` and
+  shaded `.model.png` are separate files. Rhino cuts each window as a recess
+  one exterior wall deep with a glass panel; if a cut fails the panel goes on
+  the wall face and the report counts it (`windows_on_face`).
+- CASA-MAA-002: 24 x 14 x 10.8 m, commercial ground + 2 designed levels, 7
+  windows per level (5 street, 2 rear); Rhino build ~40 s (14 boolean cuts).
+  CASA-MAA-001: 4 designed levels. (Its street facade had no windows at
+  this point; fixed in Bucket 14.)
+- On the sheet, "isometric view" is no longer in `MISSING_PANELS`; it is
+  added back to the "not yet included" line when no model could be built.
+  The Status panel reserves space so that line is ALWAYS shown.
+
+Bucket 14 notes (elevations, 2026-11-13):
+- Two flat line elevations from the SAME model as the isometric: street and
+  rear (the only facades with openings; side walls are party walls and are
+  not drawn). The rear elevation is seen from behind, so x is mirrored
+  (`elevation_windows`). Floors without a layout have no openings.
+- **Named "Street" / "Rear", never "South" / "North"**: the plot data has
+  coordinates but no street bearing. Do not add compass names without that.
+- **Kitchens on an outside wall now get a window** (`_WINDOWED` gained
+  `kitchen` and `kitchen_open`; a room gets a window where it sits on the
+  unit's street or rear wall), sized by the same 1/6 ratio. This fixed
+  CASA-MAA-001's windowless street facade (now 2 street + 2 rear windows per
+  level). Bathrooms/WCs on an outside wall still get NONE — no size rule
+  exists for a bathroom window; do not invent one. CASA-MAA-002 is unchanged
+  (its kitchens are inside the plan).
+- Sheet: the top row is now four panels (Site Plan, Key Figures, Section,
+  Elevations). `MISSING_PANELS` = "rendered views (facade and interior)",
+  "concept text"; "isometric view, elevations" are added when no model exists.
+- Rhino adds two straight-on shaded pictures of the 3D model.
+
+User-facing explanations (keep them in step with the code when it changes):
+`HOW_TO_RUN.md` (which command, what output, where) and `HOW_IT_WORKS.md`
+(the chain step by step in plain words, how Rhino is started, what is passed
+to it; written 2026-11-13 because the user understood the calculation but
+not the design part). `--keep-job` on the two Rhino commands keeps the job
+file so the user can read what Rhino was told.
 
 QC Layer 2 severity policy (user decision 2026-11-10): a finding inherits
 the firmness of what it was checked against — contradiction of the program/
@@ -529,7 +587,8 @@ never treat it as evidence about a design.
   `python3 tests/test_floorplan_qc.py`,
   `python3 tests/test_levels_details.py`,
   `python3 tests/test_floorplan_generator.py`,
-  `python3 tests/test_proposal_sheet.py`.
+  `python3 tests/test_proposal_sheet.py`,
+  `python3 tests/test_building_model.py`.
 - `handoff/c2_grasshopper/briefs/` and `program_summary.md` are generated
   by `scripts/build_handoff_pack.py` — never hand-edit them. Bump
   `GEOMETRY_RESULT_SCHEMA_VERSION` on any breaking return-contract change.
