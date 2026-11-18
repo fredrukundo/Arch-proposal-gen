@@ -10,7 +10,7 @@
   ],
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-002",
-  "brief_schema_version": "1.5",
+  "brief_schema_version": "1.6",
   "is_illustrative_sample": true,
   "generator": {
     "name": "illustrative sample (no Grasshopper definition exists yet)",
