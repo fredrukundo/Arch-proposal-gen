@@ -68,6 +68,7 @@ python3 tests/test_floorplan_qc.py
 python3 tests/test_levels_details.py
 python3 tests/test_floorplan_generator.py
 python3 tests/test_proposal_sheet.py
+python3 tests/test_building_model.py
 ```
 Phase C2 hand-off (for the Grasshopper designer): `handoff/c2_grasshopper/`
 holds sample briefs, a field guide and the proposed return contract
@@ -121,6 +122,24 @@ DETAILS table, a room schedule and a status panel — as
 Edge or Chrome). Presentation only: every number comes from the earlier
 steps. Renders, isometric and interior views are not produced; the sheet
 names them as missing.
+
+3D massing model (`dar_ai/building_model.py`, since 2026-11-13):
+`python3 scripts/generate_building_model.py <PLOT_ID> [--rhino]` stacks the
+above-ground levels into a volume model — window openings come from the
+generated floor plan; floors without a layout stay plain — and draws its
+isometric view: `output/<plot_id>.model.svg` and `.model.json`, and with
+`--rhino` a Rhino 3D file `.model.3dm` and a shaded picture `.model.png`.
+It also writes `output/<plot_id>.elevations.svg`, the street and rear
+elevations as line drawings (named after the street, not the compass: the
+plot data has no street bearing). The proposal sheet shows the isometric
+view and both elevations. It is a massing model: no facade design,
+balconies, materials or roof design.
+
+`HOW_IT_WORKS.md` explains the whole chain in plain words, step by step with
+the file that does each step, including exactly how Rhino is started and
+what is passed to it. `--keep-job` on `generate_floorplan.py` /
+`generate_building_model.py` keeps the job file handed to Rhino
+(`output/<plot>.plan.rhino_job.json` / `.model.rhino_job.json`).
 
 Direction since 2026-11-11: no Grasshopper designer is hired. The floor-plan
 layout logic will be written in Python here and Rhino called automatically
@@ -295,6 +314,9 @@ identical to the program.
 - [x] `DesignBrief` schema v1.0 + `output/<plot_id>.brief.json`
 - [x] Rule library structure with provenance per value
 - [x] QC Layer 1 (`tests/test_design_brief.py`)
+- [x] Rule library v0.8 (2026-11-13): 41 rules — adds
+      `daylight_openings.window_sill_height_m` 0.90 m (`estimated`; a Dar.AI
+      assumption for the 3D model, architect to confirm). Brief schema 1.6.
 - [x] Rule library v0.7 (2026-11-11): 40 rules — room-layout assumptions
       (hall width, WC size, kitchen and bathroom widths, studio main room,
       internal door width, window height), all `estimated`; the one-bedroom
