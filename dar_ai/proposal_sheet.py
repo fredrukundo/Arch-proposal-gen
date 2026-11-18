@@ -19,6 +19,14 @@ Panels (2026-11-11). Of the reference page's panels, this sheet has:
                                          through rooms
   * Site Plan                         -- plot, setbacks, buildable footprint
                                          (replaces the reference's aerial view)
+  * Isometric View (massing model)    -- the stacked levels with the plan's
+                                         windows (dar_ai/building_model.py);
+                                         a volume model, not a rendered facade
+  * Elevations                        -- street and rear, line drawings from
+                                         the same model (the reference's
+                                         "South View" / "North View" are
+                                         renders; the street's orientation is
+                                         not in the data, so no compass names)
   * Key Figures                       -- calculated facts (replaces the
                                          reference's concept paragraph, which
                                          is narrative text: milestone G)
@@ -38,6 +46,7 @@ Contact details in the footer are copied from the reference deck's footer.
 import textwrap
 from html import escape
 
+from .building_model import BuildingModel, elevation_svg_elements, isometric_svg_elements
 from .design_brief_schemas import DesignBrief
 from .development_program import DevelopmentProgram
 from .floorplan_drawing import GREEN, plan_margins_m, plan_svg_elements, schedule_rows
@@ -51,8 +60,9 @@ PANEL_BG = "#f7f9f7"
 INK = "#1f2a24"
 MUTED = "#55635b"
 
-# What page 3 of the reference deck has and this sheet does not.
-MISSING_PANELS = ("isometric view", "façade views", "interior views", "concept text")
+# What page 3 of the reference deck has and this sheet does not. "isometric
+# view" and "elevations" are added when no 3D model could be built for the plot.
+MISSING_PANELS = ("rendered views (façade and interior)", "concept text")
 
 # From the reference deck's own footer.
 COMPANY = "Daba.Dar"
@@ -107,7 +117,7 @@ def sheet_facts(program: DevelopmentProgram, brief: DesignBrief) -> list[tuple[s
 
 
 def status_lines(program: DevelopmentProgram, layout: FloorLayout, qc: QCReport,
-                 levels: LevelsDetails) -> list[str]:
+                 levels: LevelsDetails, model: BuildingModel | None = None) -> list[str]:
     """The Status panel: what was checked, what is uncertain, what is missing."""
     lines = [
         f"Floor-plan checks: {'PASSED' if qc.passed else 'FAILED'} "
@@ -128,14 +138,19 @@ def status_lines(program: DevelopmentProgram, layout: FloorLayout, qc: QCReport,
                 f"is used by no home, stair or landing; its use is for the architect to decide."
             )
         if any("no window" in w for w in layout.warnings):
-            lines.append("Kitchens, bathrooms and WCs inside the plan have no window: a "
-                         "ventilation shaft or mechanical ventilation is needed.")
+            lines.append("Some kitchens, bathrooms or WCs have no window: a ventilation "
+                         "shaft or mechanical ventilation is needed.")
         not_drawn = [w for w in layout.warnings if "rooms not drawn" in w]
         if not_drawn:
             lines.append(f"Rooms could not be drawn for {len(not_drawn)} home(s); they are shown "
                          f"as blocks.")
     lines.extend(levels.notes)
-    lines.append("Not yet included on this sheet: " + ", ".join(MISSING_PANELS) + ".")
+    if model is not None and model.built:
+        lines.append("The isometric view and the elevations are a massing model: volumes and "
+                     "window positions only, no facade design; floors without a layout are plain.")
+    missing = (() if model is not None and model.built
+               else ("isometric view", "elevations")) + MISSING_PANELS
+    lines.append("Not yet included on this sheet: " + ", ".join(missing) + ".")
     return lines
 
 
@@ -191,7 +206,7 @@ def _panel(x, y, w, h, caption: str) -> list[str]:
 def _site_plan(brief: DesignBrief, x, y, w, h) -> list[str]:
     site = brief.site
     out = _panel(x, y, w, h, "Site Plan")
-    pad_x, pad_top, pad_bottom = 46, 20, 62
+    pad_x, pad_top, pad_bottom = 34, 34, 62
     scale = min((w - 2 * pad_x) / site.street_frontage_m, (h - pad_top - pad_bottom) / site.front_to_back_m)
     pw, ph = site.street_frontage_m * scale, site.front_to_back_m * scale
     px, py = x + (w - pw) / 2, y + pad_top + (h - pad_top - pad_bottom - ph) / 2
@@ -221,9 +236,9 @@ def _site_plan(brief: DesignBrief, x, y, w, h) -> list[str]:
     out.append(_text(px + pw / 2, street_y + 14, f"{site.street_frontage_m:g} m", 10, MUTED, "middle"))
     out.append(_text(px - 8, py + ph / 2, f"{site.front_to_back_m:g} m", 10, MUTED, "middle", rotate=-90))
     out.append(_text(px + pw / 2, street_y + 30, "STREET", 11, GREEN, "middle", "bold"))
-    setbacks = (f"plot {_m2(site.area_m2)} · setbacks: front {site.front_setback_m:g} m, "
-                f"side {site.side_setback_m:g} m")
-    out.append(_text(x + w / 2, y + 14, setbacks, 9.5, MUTED, "middle"))
+    out.append(_text(x + w / 2, y + 14, f"plot {_m2(site.area_m2)}", 9.5, MUTED, "middle"))
+    out.append(_text(x + w / 2, y + 26, f"setbacks: front {site.front_setback_m:g} m · side "
+                                        f"{site.side_setback_m:g} m", 9.5, MUTED, "middle"))
     return out
 
 
@@ -231,11 +246,11 @@ def _key_figures(program: DevelopmentProgram, brief: DesignBrief, x, y, w, h) ->
     out = _panel(x, y, w, h, "Key Figures")
     cy = y + 20
     for label, value in sheet_facts(program, brief):
-        out.append(_text(x + 10, cy, label, 9.5, MUTED))
-        parts = textwrap.wrap(value, 38) or [""]
+        out.append(_text(x + 8, cy, label, 9.5, MUTED))
+        parts = textwrap.wrap(value, 34) or [""]
         for i, part in enumerate(parts):
-            out.append(_text(x + 118, cy + i * 12, part, 10, INK, weight="bold"))
-        cy += 12 * len(parts) + 5.5
+            out.append(_text(x + 112, cy + i * 11.5, part, 10, INK, weight="bold"))
+        cy += 11.5 * len(parts) + 3.5
     return out
 
 
@@ -251,8 +266,8 @@ def _section(program: DevelopmentProgram, brief: DesignBrief, x, y, w, h) -> lis
     # Heights are to scale; the width is a fixed, schematic 135 px (a deep
     # building would otherwise be a thin strip). The real depth is written below.
     scale = min((h - top_pad - bottom_pad) / (storeys * storey), 16.0)
-    bw = 135.0
-    bx = x + 62
+    bw = 84.0
+    bx = x + 56
     ground_y = y + top_pad + len(above) * storey * scale
     out.append(f'<line x1="{x + 14}" y1="{ground_y:.1f}" x2="{x + w - 14}" y2="{ground_y:.1f}" '
                f'stroke="{MUTED}" stroke-width="1"/>')
@@ -263,7 +278,7 @@ def _section(program: DevelopmentProgram, brief: DesignBrief, x, y, w, h) -> lis
             return f"Level {level.level} · {level.use}"
         if level.commercial_gross_area_m2 is not None:
             return f"Level {level.level} · commercial"
-        return f"Level {level.level} · {level.use} · {n} home{'s' if n != 1 else ''}"
+        return f"Level {level.level} · {n} home{'s' if n != 1 else ''}"
 
     for i, level in enumerate(sorted(above, key=lambda l: l.level)):
         ly = ground_y - (i + 1) * storey * scale
@@ -277,8 +292,8 @@ def _section(program: DevelopmentProgram, brief: DesignBrief, x, y, w, h) -> lis
         ly = ground_y + i * storey * scale
         out.append(f'<rect x="{bx:.1f}" y="{ly:.1f}" width="{bw:.1f}" height="{storey * scale:.1f}" '
                    f'fill="none" stroke="{GREEN}" stroke-width="0.8" stroke-dasharray="5 4"/>')
-        out.append(_text(bx + bw + 10, ly + storey * scale / 2 - 1, describe(level), 10, MUTED))
-        out.append(_text(bx + bw + 10, ly + storey * scale / 2 + 11, "(depth not defined)", 9, MUTED))
+        out.append(_text(bx + bw + 8, ly + storey * scale / 2 - 1, describe(level), 9.5, MUTED))
+        out.append(_text(bx + bw + 8, ly + storey * scale / 2 + 10, "(depth not defined)", 8.5, MUTED))
 
     top_y = ground_y - len(above) * storey * scale
     tx = x + 20
@@ -381,19 +396,29 @@ def _status(lines: list[str], qc: QCReport, x, y, w, bottom) -> list[str]:
     out = [f'<rect x="{x}" y="{y}" width="{w}" height="22" fill="{colour}"/>',
            _text(x + w / 2, y + 15, "Status — read before using this sheet", 12, "#ffffff", "middle", "bold")]
     cy = y + 22 + 15
-    wrap_at = int(w / 5.6)
-    cy += 2
-    for n, line in enumerate(lines):
-        parts = textwrap.wrap(line, wrap_at)
-        if cy + 14 * len(parts) > bottom:
-            out.append(_text(x + 6, cy, "… more notes in the check report.", 10.5, MUTED))
-            break
+    wrap_at = int(w / 4.75)
+    line_h, gap = 11.5, 2.5
+
+    def draw(n: int, parts: list[str]) -> None:
+        nonlocal cy
         for i, part in enumerate(parts):
-            bold = "bold" if n < 2 else None
-            out.append(_text(x + 6, cy, ("• " if i == 0 else "   ") + part, 10.5,
-                             colour if n == 0 else INK, weight=bold))
-            cy += 14
-        cy += 5
+            out.append(_text(x + 6, cy, ("• " if i == 0 else "   ") + part, 9,
+                             colour if n == 0 else INK, weight="bold" if n < 2 else None))
+            cy += line_h
+        cy += gap
+
+    # The last line (what is missing from the sheet) is always shown: space is
+    # reserved for it, and earlier notes are cut first if the panel is full.
+    wrapped = [textwrap.wrap(line, wrap_at) for line in lines]
+    reserve = line_h * len(wrapped[-1]) + gap if wrapped else 0
+    for n, parts in enumerate(wrapped[:-1]):
+        if cy + line_h * len(parts) + gap + reserve > bottom + 6:
+            out.append(_text(x + 6, cy, "… more notes in the check report.", 9, MUTED))
+            cy += line_h + gap
+            break
+        draw(n, parts)
+    if wrapped:
+        draw(len(wrapped) - 1, wrapped[-1])
     return out
 
 
@@ -404,8 +429,10 @@ def render_proposal_sheet_svg(
     layout: FloorLayout,
     qc: QCReport,
     title: str | None = None,
+    model: BuildingModel | None = None,
 ) -> str:
-    """The Architectural Proposal sheet for one plot, as a standalone SVG."""
+    """The Architectural Proposal sheet for one plot, as a standalone SVG.
+    `model` (dar_ai/building_model.py) adds the Isometric View panel."""
     title = title or f"{program.plot.plot_id} — Residential Building"
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SHEET_W}" height="{SHEET_H}" '
@@ -430,9 +457,18 @@ def render_proposal_sheet_svg(
 
     # top row: site plan, key figures, section
     row_h = 272
-    out += _site_plan(brief, left_x, top, 330, row_h)
-    out += _key_figures(program, brief, left_x + 345, top, 330, row_h)
-    out += _section(program, brief, left_x + 690, top, left_w - 690, row_h)
+    out += _site_plan(brief, left_x, top, 232, row_h)
+    out += _key_figures(program, brief, left_x + 242, top, 306, row_h)
+    out += _section(program, brief, left_x + 558, top, 262, row_h)
+    # elevations: street above rear, in one panel
+    ex, ew = left_x + 830, left_w - 830
+    out += _panel(ex, top, ew, row_h, "Elevations")
+    if model is None:
+        out.append(_text(ex + ew / 2, top + row_h / 2, "not drawn", 10, MUTED, "middle"))
+    else:
+        half = (row_h - 24 - 10) / 2
+        out += elevation_svg_elements(model, "street", ex, top + 2, ew, half, compact=True)
+        out += elevation_svg_elements(model, "rear", ex, top + 2 + half, ew, half, compact=True)
 
     # floor plan
     plan_y = top + row_h + 14
@@ -460,15 +496,21 @@ def render_proposal_sheet_svg(
                 out.append(_text(cx, cy, part, 12, MUTED, "middle"))
             cy += 6
 
-    # right column: table, room schedule, floor areas, status
+    # right column: table, isometric view, room schedule, floor areas, status
     elements, y = _levels_table(levels, right_x, top, right_w)
     out += elements
+    if model is not None:
+        iso_h = 262
+        out += _panel(right_x, y + 12, right_w, iso_h, "Isometric View (massing model)")
+        out += isometric_svg_elements(model, brief, right_x, y + 12, right_w, iso_h - 24)
+        y += 12 + iso_h
     elements, y = _room_schedule(layout, right_x, y + 14, right_w)
     out += elements
     if layout.placed:
         elements, y = _area_schedule(layout, right_x, y + 12, right_w)
         out += elements
-    out += _status(status_lines(program, layout, qc, levels), qc, right_x, y + 12, right_w, bottom)
+    out += _status(status_lines(program, layout, qc, levels, model), qc, right_x, y + 10,
+                   right_w, bottom)
 
     out.append("</svg>")
     return "\n".join(out) + "\n"

@@ -72,6 +72,9 @@ from .floorplan_generator import (
 )
 from .floorplan_drawing import build_rhino_job, render_floor_plan_svg
 
+# --- 3D massing model + isometric view ---
+from .building_model import BuildingModel, build_building_model, render_isometric_svg
+
 # --- Architectural Proposal sheet (page 3 of the reference deck) ---
 from .proposal_sheet import render_proposal_sheet_svg
 
@@ -140,6 +143,10 @@ __all__ = [
     "generate_geometry_result",
     "build_rhino_job",
     "render_floor_plan_svg",
+    # 3D massing model
+    "BuildingModel",
+    "build_building_model",
+    "render_isometric_svg",
     # Proposal sheet
     "render_proposal_sheet_svg",
 ]

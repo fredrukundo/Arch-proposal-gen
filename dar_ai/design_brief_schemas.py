@@ -29,7 +29,8 @@ from .schemas import DataReadiness
 # 1.4 (2026-11-11): new rule walls.unit_separating_wall_thickness_m.
 # 1.5 (2026-11-11): room-layout rules (hall, toilet, bathroom/kitchen widths,
 # studio main room, internal door width, window height).
-DESIGN_BRIEF_SCHEMA_VERSION = "1.5"
+# 1.6 (2026-11-13): new rule daylight_openings.window_sill_height_m (3D model).
+DESIGN_BRIEF_SCHEMA_VERSION = "1.6"
 
 RuleStatus = Literal["verified", "configured", "estimated", "requires_review"]
 RULE_STATUSES: tuple[str, ...] = ("verified", "configured", "estimated", "requires_review")
@@ -113,6 +114,8 @@ RULE_SPECS: dict[str, dict[str, RuleKind]] = {
         "min_window_to_floor_area_ratio": "ratio",
         # Glazed height assumed when a window is sized to the ratio above.
         "window_height_m": "positive_number",
+        # Height of the window sill above the floor, for the 3D model.
+        "window_sill_height_m": "positive_number",
     },
     "accessibility": {
         "accessible_common_areas": "boolean",

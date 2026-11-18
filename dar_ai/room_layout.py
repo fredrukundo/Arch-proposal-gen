@@ -35,8 +35,12 @@ approved in the Bucket 11 plan; NOT confirmed by an architect):
 
 WINDOWS: every living room, bedroom and main room gets one window on its
 facade wall, sized to min_window_to_floor_area_ratio at window_height_m and
-never wider than the room's facade wall. Kitchens, bathrooms and WCs in the
-service band have none (see the warning the generator adds).
+never wider than the room's facade wall. A kitchen or open kitchen zone gets
+one too WHEN it sits on an outside wall of the unit (street or rear) -- e.g.
+the street end of a street-to-rear studio (added 2026-11-13: without it such
+a building had a street facade with no windows). Kitchens in the service
+band, and all bathrooms and WCs, have none: no size rule exists for a
+bathroom window and none is invented (see the warning the generator adds).
 
 DOORS (Checkpoint B): the entrance door sits where the block layout assumed
 it, on the unit's wall to the landing, and opens into the living room (or a
@@ -77,7 +81,7 @@ ROOM_LABELS = {
     "main_room": "Main room",
 }
 # Rooms that get a window when they touch a facade.
-_WINDOWED = ("living", "bedroom", "main_room")
+_WINDOWED = ("living", "bedroom", "main_room", "kitchen", "kitchen_open")
 
 
 @dataclass(frozen=True)
@@ -280,13 +284,18 @@ def _studio(frame: _Frame, r: dict, door_uv: tuple[float, float]) -> list[Placed
     ]
 
 
-def _with_window(room: PlacedRoom, frame: _Frame, r: dict) -> PlacedRoom:
-    """One window on the room's facade wall, sized to the daylight ratio."""
+def _with_window(room: PlacedRoom, unit: PlacedUnit, r: dict) -> PlacedRoom:
+    """One window where the room sits on an outside wall of the unit (the
+    street wall at unit.rect.y0, the rear wall at unit.rect.y1), sized to the
+    daylight ratio."""
     if room.room_type not in _WINDOWED:
         return room
-    y = frame.facade_y()
-    touches = abs(room.rect.y0 - y) < 1e-6 or abs(room.rect.y1 - y) < 1e-6
-    if not touches:
+    y = None
+    if "street" in unit.facades and abs(room.rect.y0 - unit.rect.y0) < 1e-6:
+        y = unit.rect.y0
+    elif "rear" in unit.facades and abs(room.rect.y1 - unit.rect.y1) < 1e-6:
+        y = unit.rect.y1
+    if y is None:
         return room
     wanted = r["win_ratio"] * room.rect.area / r["win_h"]
     width = min(wanted, room.rect.width)
@@ -455,7 +464,7 @@ def layout_unit_rooms(brief: DesignBrief, unit: PlacedUnit, landing: Rect) -> Un
     except _NoLayout as e:
         return none(str(e))
 
-    rooms = [_with_window(room, frame, r) for room in rooms]
+    rooms = [_with_window(room, unit, r) for room in rooms]
     numbered: list[PlacedRoom] = []
     seen: dict[str, int] = {}
     for room in rooms:
@@ -479,8 +488,8 @@ def layout_unit_rooms(brief: DesignBrief, unit: PlacedUnit, landing: Rect) -> Un
                 and room.window is None]
     if internal:
         warnings.append(
-            f"{unit.unit_id} ({unit.label}): no window in {', '.join(internal)} (inside "
-            f"the plan) -- a ventilation shaft or mechanical ventilation is needed."
+            f"{unit.unit_id} ({unit.label}): no window in {', '.join(internal)} -- a "
+            f"ventilation shaft or mechanical ventilation is needed."
         )
     partitions = unit.rect.area - sum(room.rect.area for room in rooms)
     result = UnitRooms(unit.unit_id, template, rooms, partitions, warnings, doors, open_connections)
