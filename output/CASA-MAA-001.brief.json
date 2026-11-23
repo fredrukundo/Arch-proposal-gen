@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.6",
+  "schema_version": "1.8",
   "brief_id": "CASA-MAA-001",
   "site": {
     "plot_id": "CASA-MAA-001",
@@ -16,7 +16,10 @@
     "street_frontage_m": 16.0,
     "front_to_back_m": 12.0,
     "buildable_street_frontage_m": 16.0,
-    "buildable_front_to_back_m": 8.0
+    "buildable_front_to_back_m": 8.0,
+    "plate_street_frontage_m": 16.0,
+    "plate_front_to_back_m": 8.0,
+    "plate_source": "setback_rectangle"
   },
   "building": {
     "above_ground_levels": 4,
@@ -234,6 +237,13 @@
         "source": "Morocco Decree 2-14-499 (2014), residential fire safety regulation, section 3.7.1.1 §4; https://www.auo.org.ma/Textes/2.14.499-ar.pdf",
         "unit": "m",
         "notes": "Apartment entry to door of nearest staircase, along travel path. Legal maximum 15 m measured along circulation from apartment door to nearest stair enclosure door. Recheck routing for each generated plan."
+      },
+      "max_units_per_landing": {
+        "value": 4,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-23, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); Bucket 15 plan approved by the user 2026-11-23 -- NOT from a regulation and NOT confirmed by an architect. Basis: one stair landing serves at most two units on each side (the landing-access layout of the floor-plan generator).",
+        "unit": "units",
+        "notes": "Above this many units on a residential floor, corridor_typology resolves to double_loaded and unit_access to from_corridor (Daba.Dar's own corridor note: 'Switch to single_loaded or double_loaded based on floor plate geometry'). Architect to confirm."
       }
     },
     "entrances": {
@@ -289,6 +299,13 @@
         "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
         "unit": "m",
         "notes": "Conceptual maximum unit depth from daylit facade; verify room daylight individually. Feasibility cap, not proof of daylight compliance. Rooms that lack windows at depth require redesign or compliant lightwell."
+      },
+      "ces_footprint_shape": {
+        "value": "full_frontage_reduced_depth",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-23, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); Bucket 15 plan approved by the user 2026-11-23 -- NOT from a regulation and NOT confirmed by an architect. Basis: keeping the whole street frontage keeps the street facade continuous; reducing the depth deepens the rear yard, giving the rear units more light. The simplest buildable shape.",
+        "unit": null,
+        "notes": "A CES-governed footprint has an area but no shape. This turns it into a plate: the full buildable street frontage, depth = footprint area / frontage. Other shapes (courtyard, L) are possible and not explored. Architect to confirm."
       }
     },
     "room_rules": {
@@ -438,6 +455,13 @@
         "source": "Dar.AI design assumption, 2026-11-13, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-13 -- NOT from a regulation and NOT confirmed by an architect. Basis: a 0.90 m sill, a common height for a habitable-room window.",
         "unit": "m",
         "notes": "Height of the window sill above the finished floor. Used only to place windows in the 3D model and elevations. Architect to confirm."
+      },
+      "light_well_min_width_m": {
+        "value": 1.5,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-23, at the user's request (turn the spare corridor strip of CASA-MAA-003 into light wells; design decisions delegated: 'as an expert architect designer in Morocco, make the right decision') -- NOT from a regulation and NOT confirmed by an architect.",
+        "unit": "m",
+        "notes": "Smallest clear dimension of a light well open to the sky, serving kitchens, bathrooms and WCs only (not living rooms or bedrooms). Moroccan rules on light wells ('courettes') for the plot's zone must be checked; a narrow well over several storeys gives ventilation more than daylight. Architect to confirm."
       }
     },
     "accessibility": {
@@ -483,7 +507,7 @@
   "provenance": {
     "development_program_schema_version": "1.1",
     "rule_set_id": "affordable_midrise_residential",
-    "rule_set_version": "0.8",
+    "rule_set_version": "0.10",
     "rule_set_source": "affordable_midrise.json",
     "phase_a_validation": "validated_benchmark",
     "unit_mix_readiness": "estimated",

@@ -1,6 +1,6 @@
 {
   "project": "Dar.AI — Feasibility Engine",
-  "generated_at": "2026-11-13T15:19:48.044172+00:00",
+  "generated_at": "2026-11-23T13:07:59.791161+00:00",
   "plot": {
     "plot_id": "CASA-MAA-001",
     "city": "Casablanca",
@@ -137,5 +137,11 @@
       "Small plot (floor 128 m2 < 300 m2): no commercial ground floor -- ground floor is residential with the typical-floor unit mix"
     ],
     "explanation": "8 units across 5 levels (450.61m² total GFA). Some inputs behind this unit mix are 'estimated' rather than fully validated market data — treat unit counts as indicative. Small plot (floor 128 m2 < 300 m2): no commercial ground floor -- ground floor is residential with the typical-floor unit mix"
+  },
+  "plan_adjustment": {
+    "calculated_total_units": 8,
+    "plan_total_units": 8,
+    "added_by_the_plan": [],
+    "explanation": "The floor plan adds no flat."
   }
 }

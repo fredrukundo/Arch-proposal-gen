@@ -1,73 +1,21 @@
 {
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-003",
-  "brief_schema_version": "1.6",
+  "brief_schema_version": "1.8",
   "result_schema_version": "1.0",
-  "generator": "dar_ai.floorplan_generator (landing-access template, blocks + rooms) (version 0.3)",
+  "generator": "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms) (version 0.4)",
   "is_illustrative_sample": false,
   "levels_checked": [
     1
   ],
   "findings": [
     {
-      "severity": "fail",
-      "check": "program.unit_count",
-      "level": 1,
-      "subject": "level",
-      "message": "Units drawn {} do not match the program's {'apartment_1BR': 4, 'apartment_2BR': 3, 'studio': 5} for this level.",
-      "measured": {},
-      "required": {
-        "apartment_1BR": 4,
-        "apartment_2BR": 3,
-        "studio": 5
-      },
-      "rule": null,
-      "rule_status": null,
-      "rule_source": null
-    },
-    {
-      "severity": "fail",
-      "check": "program.unplaced_units",
-      "level": 1,
-      "subject": "level",
-      "message": "4 x apartment_1BR reported as not placed: the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- no floor plate to lay out 12 units on the floor; one landing serves at most 4 in this template",
-      "measured": 4,
-      "required": 0,
-      "rule": null,
-      "rule_status": null,
-      "rule_source": null
-    },
-    {
-      "severity": "fail",
-      "check": "program.unplaced_units",
-      "level": 1,
-      "subject": "level",
-      "message": "3 x apartment_2BR reported as not placed: the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- no floor plate to lay out 12 units on the floor; one landing serves at most 4 in this template",
-      "measured": 3,
-      "required": 0,
-      "rule": null,
-      "rule_status": null,
-      "rule_source": null
-    },
-    {
-      "severity": "fail",
-      "check": "program.unplaced_units",
-      "level": 1,
-      "subject": "level",
-      "message": "5 x studio reported as not placed: the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- no floor plate to lay out 12 units on the floor; one landing serves at most 4 in this template",
-      "measured": 5,
-      "required": 0,
-      "rule": null,
-      "rule_status": null,
-      "rule_source": null
-    },
-    {
-      "severity": "fail",
+      "severity": "warning",
       "check": "core.stair_count",
       "level": 1,
       "subject": "core",
-      "message": "0 stair(s) drawn; 1 required.",
-      "measured": 0,
+      "message": "2 stairs drawn; the brief prescribes 1 (more than required -- a deviation from the brief, not a rule breach).",
+      "measured": 2,
       "required": 1,
       "rule": "core.stair_count",
       "rule_status": "verified",
@@ -75,64 +23,65 @@
     },
     {
       "severity": "warning",
-      "check": "core.size",
+      "check": "room.window_ratio",
       "level": 1,
-      "subject": "core",
-      "message": "Core drawn 0 x 0 m is smaller than the brief's 2.5 x 5 m (either orientation).",
-      "measured": [
-        0.0,
-        0.0
-      ],
-      "required": [
-        2.5,
-        5.0
-      ],
-      "rule": "core.core_width_m",
+      "subject": "L1-U01/living#1",
+      "message": "living window area 4.43 m² on 27.63 m² floor = 0.160; the minimum ratio is 0.1667.",
+      "measured": 0.1603,
+      "required": 0.1667,
+      "rule": "daylight_openings.min_window_to_floor_area_ratio",
       "rule_status": "estimated",
-      "rule_source": "Derived from Morocco Decree 2-14-499 (residential fire safety regulation), section 3.7.1.2 'Dimension des escaliers': straight stair = two flights of 1.20 m minimum width each + 0.10 m central void -> 2.50 m clear. Read from the French text published at https://www.sgg.gov.ma/portals/0/AvantProjet/85/Avp_dec_2.14.499_Fr.pdf (headed 'Projet de décret'). Recorded 2026-11-10 at the user's request to use a standard Moroccan size."
+      "rule_source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)"
     },
     {
-      "severity": "fail",
-      "check": "circulation.typology",
+      "severity": "warning",
+      "check": "room.window_ratio",
       "level": 1,
-      "subject": "circulation",
-      "message": "Corridor typology 'none_drawn' used; the brief prescribes 'point_access'.",
-      "measured": "none_drawn",
-      "required": "point_access",
-      "rule": "circulation.corridor_typology",
-      "rule_status": "configured",
-      "rule_source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)"
-    },
-    {
-      "severity": "fail",
-      "check": "circulation.min_width",
-      "level": 1,
-      "subject": "circulation",
-      "message": "Narrowest clear circulation width is 0 m; the minimum is 1.4 m.",
-      "measured": 0.0,
-      "required": 1.4,
-      "rule": "circulation.corridor_min_clear_width_m",
-      "rule_status": "configured",
-      "rule_source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)"
+      "subject": "L1-U02/living#1",
+      "message": "living window area 4.43 m² on 27.63 m² floor = 0.160; the minimum ratio is 0.1667.",
+      "measured": 0.1603,
+      "required": 0.1667,
+      "rule": "daylight_openings.min_window_to_floor_area_ratio",
+      "rule_status": "estimated",
+      "rule_source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)"
     }
   ],
   "generator_warnings": [
-    "Level 1: Nothing was drawn for this level: the footprint is governed by 'ces', which fixes its area (960 m²) but not its shape -- no floor plate to lay out 12 units on the floor; one landing serves at most 4 in this template"
+    "Level 1: Corridor layout (double-loaded): units open onto a corridor, not a stair landing. The corridor has no window: it needs artificial light and ventilation.",
+    "Level 1: Unassigned common area: 0.00 m² of the 960.00 m² floor belongs to no unit, core or corridor (the unit program uses 671.13 m²); its use is for the architect to decide.",
+    "Level 1: Entrance doors are placed on each unit's corridor wall, as close to the nearest stair as the door allows. Stair flights are not drawn.",
+    "Level 1: Side walls are treated as blind party walls; daylight comes from the street and the rear.",
+    "Level 1: Walls between units and around the corridor use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
+    "Level 1: Light wells: the corridor is narrowed to 1.4 m and the spare 1.77 m of the corridor zone becomes 5 light well(s) open to the sky (45.63 m², 1.57 m wide); the flats on that side cross it by a 1.4 m entry link. Kitchens, bathrooms and WCs facing a well get a window onto it. The minimum well width (daylight_openings.light_well_min_width_m) is an estimated Dar.AI assumption; Moroccan rules on light wells must be checked.",
+    "Level 1: Two stairs: with one, a unit door would be more than 15 m from the stair. The brief requires one stair for this height; the second is a design addition for the travel distance.",
+    "Level 1: Proposed floor plate: the footprint is fixed by CES at 960 m² but zoning gives no shape. The plan uses the full 40 m street frontage and a reduced depth of 24 m (unit_placement.ces_footprint_shape, an estimated Dar.AI assumption).",
+    "Level 1: L1-U01 Living room: the facade wall is too short for a window of 4.61 m² (4.43 m² drawn).",
+    "Level 1: L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U02 Living room: the facade wall is too short for a window of 4.61 m² (4.43 m² drawn).",
+    "Level 1: L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U03: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U07 (Apartment 2BR): no window in Bathroom, Kitchen, WC -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U08 (Apartment 1BR): rooms not drawn -- unit is 6.70 m wide: the night zone needs 5.38 m, leaving 1.23 m for the living room; and the deep layout: unit is 6.70 m wide: the kitchen, bathroom and WC do not fit beside the entry.",
+    "Level 1: L1-U09 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U09: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U10 (Apartment 1BR): rooms not drawn -- unit is 6.70 m wide: the night zone needs 5.38 m, leaving 1.23 m for the living room; and the deep layout: unit is 6.70 m wide: the kitchen, bathroom and WC do not fit beside the entry.",
+    "Level 1: L1-U11 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U12 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed."
   ],
   "not_checked": [
+    "Level 1: 2 unit(s) reported no rooms -- room and daylight checks not run for them.",
     "Brief level(s) [-1, 0, 2] are not in this result -- not checked.",
     "Doors and wet-area adjacency/stacking: no fields in the return contract (schema 1.0).",
     "Doors inside units, and whether every room can be reached: not checked.",
     "Measurements are taken as reported by the generator; outlines are not re-measured."
   ],
-  "fail_count": 7,
-  "warning_count": 1,
-  "passed": false,
+  "fail_count": 0,
+  "warning_count": 3,
+  "passed": true,
   "requires_architect_review": true,
   "review_reasons": [
-    "7 check(s) FAILED -- the plan does not match the program/rules.",
-    "1 warning(s) against estimated rules or brief deviations.",
-    "The generator reported 1 warning(s).",
+    "3 warning(s) against estimated rules or brief deviations.",
+    "The generator reported 20 warning(s).",
     "The Design Brief itself is flagged for architect review."
   ]
 }

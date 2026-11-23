@@ -111,10 +111,10 @@
 <text x="545.0" y="1032.0" font-size="14" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Floor Plan ( Level 1)</text>
 <rect x="143.1" y="492.6" width="803.8" height="401.9" fill="#0c4a2c" stroke="#0c4a2c" stroke-width="1"/>
 <rect x="570.1" y="505.1" width="75.4" height="306.4" fill="#fbf6e3" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="6 4"/>
-<text x="607.8" y="654.8" font-size="10.0469" text-anchor="middle" fill="#0c4a2c">Unassigned</text>
+<text x="607.8" y="654.8" font-size="10.0469" text-anchor="middle" fill="#0c4a2c">Storage</text>
 <text x="607.8" y="668.6" font-size="10.0469" text-anchor="middle" fill="#0c4a2c">9.16 m²</text>
 <rect x="444.5" y="505.1" width="125.6" height="55.3" fill="#fbf6e3" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="6 4"/>
-<text x="507.3" y="536.9" font-size="12.5586" text-anchor="middle" fill="#0c4a2c">Unassigned 2.75 m²</text>
+<text x="507.3" y="536.9" font-size="12.5586" text-anchor="middle" fill="#0c4a2c">Shaft 2.75 m²</text>
 <rect x="444.5" y="811.6" width="201.0" height="70.3" fill="#eef3ef" stroke="#0c4a2c" stroke-width="0.6"/>
 <text x="545.0" y="850.9" font-size="12.5586" text-anchor="middle" fill="#0c4a2c">Landing  4.00 × 1.40 m</text>
 <rect x="444.5" y="560.4" width="125.6" height="251.2" fill="#dfe7e1" stroke="#0c4a2c" stroke-width="0.6"/>
@@ -174,7 +174,12 @@
 <rect x="840.0" y="814.1" width="5.0" height="45.2" fill="#ffffff" stroke="none"/>
 <line x1="845.0" y1="814.1" x2="890.2" y2="814.1" stroke="#0c4a2c" stroke-width="1.2"/>
 <polyline points="890.2,814.1 888.7,825.8 884.2,836.7 877.0,846.0 867.6,853.2 856.7,857.7 845.0,859.3" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<circle cx="507.3" cy="811.6" r="5.02344" fill="#0c4a2c"/>
+<rect x="484.7" y="811.6" width="45.2" height="0.0" fill="#ffffff" stroke="none"/>
+<line x1="484.7" y1="811.6" x2="484.7" y2="766.3" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="484.7,766.3 496.4,767.9 507.3,772.4 516.7,779.6 523.8,788.9 528.4,799.8 529.9,811.6" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="585.2" y="811.6" width="45.2" height="0.0" fill="#ffffff" stroke="none"/>
+<line x1="630.4" y1="811.6" x2="630.4" y2="766.3" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="630.4,766.3 618.7,767.9 607.8,772.4 598.4,779.6 591.2,788.9 586.7,799.8 585.2,811.6" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="143.1" y1="922.1" x2="946.9" y2="922.1" stroke="#55635b" stroke-width="0.6"/>
 <line x1="143.1" y1="928.1" x2="143.1" y2="916.0" stroke="#55635b" stroke-width="0.6"/>
 <line x1="155.7" y1="928.1" x2="155.7" y2="916.0" stroke="#55635b" stroke-width="0.6"/>
@@ -313,9 +318,9 @@
 <text x="1316.0" y="653.0" font-size="10" fill="#1f2a24" text-anchor="end">83.24</text>
 <text x="1091.0" y="667.0" font-size="10" fill="#1f2a24" text-anchor="start">Stair core</text>
 <text x="1316.0" y="667.0" font-size="10" fill="#1f2a24" text-anchor="end">12.50</text>
-<text x="1332.0" y="639.0" font-size="10" fill="#1f2a24" text-anchor="start">Landing</text>
+<text x="1332.0" y="639.0" font-size="10" fill="#1f2a24" text-anchor="start">Landing / corridor</text>
 <text x="1557.0" y="639.0" font-size="10" fill="#1f2a24" text-anchor="end">5.60</text>
-<text x="1332.0" y="653.0" font-size="10" fill="#1f2a24" text-anchor="start">Unassigned common area</text>
+<text x="1332.0" y="653.0" font-size="10" fill="#1f2a24" text-anchor="start">Other spaces (storage, shafts, unassigned)</text>
 <text x="1557.0" y="653.0" font-size="10" fill="#1f2a24" text-anchor="end">11.91</text>
 <text x="1332.0" y="667.0" font-size="10" fill="#1f2a24" text-anchor="start">Walls</text>
 <text x="1557.0" y="667.0" font-size="10" fill="#1f2a24" text-anchor="end">14.75</text>
@@ -331,7 +336,9 @@
 <text x="1091.0" y="818.5" font-size="9" fill="#1f2a24" text-anchor="start">• Unit sizes and unit mix are &#x27;estimated&#x27; inputs; unit counts are indicative.</text>
 <text x="1091.0" y="832.5" font-size="9" fill="#1f2a24" text-anchor="start">• Total Gross Floor Area uses one floor size for every above-ground level (the buildable footprint) and</text>
 <text x="1091.0" y="844.0" font-size="9" fill="#1f2a24" text-anchor="start">   a rule-based parking area.</text>
-<text x="1091.0" y="858.0" font-size="9" fill="#1f2a24" text-anchor="start">• The isometric view and the elevations are a massing model: volumes and window positions only, no</text>
-<text x="1091.0" y="869.5" font-size="9" fill="#1f2a24" text-anchor="start">   facade design; floors without a layout are plain.</text>
-<text x="1091.0" y="883.5" font-size="9" fill="#1f2a24" text-anchor="start">• Not yet included on this sheet: rendered views (façade and interior), concept text.</text>
+<text x="1091.0" y="858.0" font-size="9" fill="#1f2a24" text-anchor="start">• Leftover spaces: 1 storage, 1 shaft (storage and technical rooms open off the circulation; shafts and</text>
+<text x="1091.0" y="869.5" font-size="9" fill="#1f2a24" text-anchor="start">   enclosed pieces are not reachable).</text>
+<text x="1091.0" y="883.5" font-size="9" fill="#1f2a24" text-anchor="start">• The isometric view and the elevations are a massing model: volumes and window positions only, no</text>
+<text x="1091.0" y="895.0" font-size="9" fill="#1f2a24" text-anchor="start">   facade design; floors without a layout are plain.</text>
+<text x="1091.0" y="909.0" font-size="9" fill="#1f2a24" text-anchor="start">• Not yet included on this sheet: rendered views (façade and interior), concept text.</text>
 </svg>

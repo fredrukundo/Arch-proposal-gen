@@ -67,6 +67,13 @@
           "x1": 22.649313121778132,
           "z0": 4.5,
           "z1": 5.9
+        },
+        {
+          "facade": "rear",
+          "x0": 11.51553670148519,
+          "x1": 15.184463298514808,
+          "z0": 4.5,
+          "z1": 5.9
         }
       ]
     },
@@ -125,6 +132,13 @@
           "x1": 22.649313121778132,
           "z0": 8.1,
           "z1": 9.5
+        },
+        {
+          "facade": "rear",
+          "x0": 11.51553670148519,
+          "x1": 15.184463298514808,
+          "z0": 8.1,
+          "z1": 9.5
         }
       ]
     }
@@ -134,5 +148,6 @@
     "The commercial ground floor is a plain volume: it has no layout, so no shop front or building entrance is shown.",
     "Massing model only: no balconies, facade design, materials or roof design. Side walls are blank party walls; the underground level is not modelled."
   ],
+  "light_wells": [],
   "height_m": 10.8
 }

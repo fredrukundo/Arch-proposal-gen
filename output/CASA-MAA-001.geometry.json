@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-001",
-  "brief_schema_version": "1.6",
+  "brief_schema_version": "1.8",
   "is_illustrative_sample": false,
   "generator": {
-    "name": "dar_ai.floorplan_generator (landing-access template, blocks + rooms)",
-    "version": "0.3"
+    "name": "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms)",
+    "version": "0.4"
   },
-  "generated_at": "2026-11-13T15:20:27+00:00",
+  "generated_at": "2026-11-23T13:08:00+00:00",
   "levels": [
     {
       "level": 1,
@@ -280,7 +280,9 @@
         "Side walls are treated as blind party walls; daylight comes from the street and the rear.",
         "Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
         "L1-U01 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
-        "L1-U02 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed."
+        "L1-U02 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+        "Leftover 9.16 m²: storage -- common storage room, door from the landing.",
+        "Leftover 2.75 m²: shaft -- service shaft (ventilation, pipes); not reachable."
       ],
       "_layout": {
         "placed": true,
@@ -301,6 +303,65 @@
             5.999,
             1.65
           ]
+        ],
+        "circulation_kind": "point_access",
+        "circulation_extra_outlines": [],
+        "extra_core_outlines": [],
+        "light_well_outlines": [],
+        "extra_unit_options": [],
+        "common_doors": [
+          {
+            "kind": "stair",
+            "connects": [
+              "circulation",
+              "stair#1"
+            ],
+            "width_m": 0.9,
+            "opening": [
+              [
+                6.799,
+                1.65
+              ],
+              [
+                7.699,
+                1.65
+              ],
+              [
+                7.699,
+                1.65
+              ],
+              [
+                6.799,
+                1.65
+              ]
+            ]
+          },
+          {
+            "kind": "common",
+            "connects": [
+              "circulation",
+              "unassigned#1"
+            ],
+            "width_m": 0.9,
+            "opening": [
+              [
+                8.8,
+                1.65
+              ],
+              [
+                9.7,
+                1.65
+              ],
+              [
+                9.7,
+                1.65
+              ],
+              [
+                8.8,
+                1.65
+              ]
+            ]
+          }
         ],
         "unassigned_outlines": [
           [
@@ -827,7 +888,9 @@
         "Side walls are treated as blind party walls; daylight comes from the street and the rear.",
         "Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
         "L2-U01 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
-        "L2-U02 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed."
+        "L2-U02 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+        "Leftover 9.16 m²: storage -- common storage room, door from the landing.",
+        "Leftover 2.75 m²: shaft -- service shaft (ventilation, pipes); not reachable."
       ],
       "_layout": {
         "placed": true,
@@ -848,6 +911,65 @@
             5.999,
             1.65
           ]
+        ],
+        "circulation_kind": "point_access",
+        "circulation_extra_outlines": [],
+        "extra_core_outlines": [],
+        "light_well_outlines": [],
+        "extra_unit_options": [],
+        "common_doors": [
+          {
+            "kind": "stair",
+            "connects": [
+              "circulation",
+              "stair#1"
+            ],
+            "width_m": 0.9,
+            "opening": [
+              [
+                6.799,
+                1.65
+              ],
+              [
+                7.699,
+                1.65
+              ],
+              [
+                7.699,
+                1.65
+              ],
+              [
+                6.799,
+                1.65
+              ]
+            ]
+          },
+          {
+            "kind": "common",
+            "connects": [
+              "circulation",
+              "unassigned#1"
+            ],
+            "width_m": 0.9,
+            "opening": [
+              [
+                8.8,
+                1.65
+              ],
+              [
+                9.7,
+                1.65
+              ],
+              [
+                9.7,
+                1.65
+              ],
+              [
+                8.8,
+                1.65
+              ]
+            ]
+          }
         ],
         "unassigned_outlines": [
           [

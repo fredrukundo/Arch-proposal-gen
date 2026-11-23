@@ -1,0 +1,3123 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "CASA-MAA-008",
+  "brief_schema_version": "1.8",
+  "is_illustrative_sample": false,
+  "generator": {
+    "name": "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms)",
+    "version": "0.4"
+  },
+  "generated_at": "2026-11-23T13:10:52+00:00",
+  "levels": [
+    {
+      "level": 1,
+      "level_role": "typical_floor",
+      "footprint": {
+        "width_m": 34.0,
+        "depth_m": 20.0,
+        "area_m2": 680.0,
+        "outline": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            34.0,
+            0.0
+          ],
+          [
+            34.0,
+            20.0
+          ],
+          [
+            0.0,
+            20.0
+          ]
+        ]
+      },
+      "core": {
+        "stair_count": 1,
+        "elevator_present": false,
+        "width_m": 2.5,
+        "depth_m": 5.0,
+        "components_fit_inside_core": true,
+        "outline": [
+          [
+            17.024,
+            13.101
+          ],
+          [
+            19.524,
+            13.101
+          ],
+          [
+            19.524,
+            18.101
+          ],
+          [
+            17.024,
+            18.101
+          ]
+        ]
+      },
+      "circulation": {
+        "corridor_typology": "double_loaded",
+        "min_clear_width_m": 1.4
+      },
+      "units": [
+        {
+          "unit_id": "L1-U01",
+          "typology_id": "apartment_2BR",
+          "net_area_m2": 79.31,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 13.55,
+          "depth_from_facade_m": 8.53,
+          "rooms": [
+            {
+              "room_type": "living",
+              "area_m2": 29.06,
+              "min_width_m": 3.407,
+              "has_facade_opening": true,
+              "window_area_m2": 4.77,
+              "outline": [
+                [
+                  6.141,
+                  0.25
+                ],
+                [
+                  9.548,
+                  0.25
+                ],
+                [
+                  9.548,
+                  8.78
+                ],
+                [
+                  6.141,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bedroom",
+              "area_m2": 15.74,
+              "min_width_m": 2.846,
+              "has_facade_opening": true,
+              "window_area_m2": 2.62,
+              "outline": [
+                [
+                  0.25,
+                  0.25
+                ],
+                [
+                  3.096,
+                  0.25
+                ],
+                [
+                  3.096,
+                  5.78
+                ],
+                [
+                  0.25,
+                  5.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bedroom",
+              "area_m2": 15.74,
+              "min_width_m": 2.846,
+              "has_facade_opening": true,
+              "window_area_m2": 2.62,
+              "outline": [
+                [
+                  3.196,
+                  0.25
+                ],
+                [
+                  6.041,
+                  0.25
+                ],
+                [
+                  6.041,
+                  5.78
+                ],
+                [
+                  3.196,
+                  5.78
+                ]
+              ]
+            },
+            {
+              "room_type": "hall",
+              "area_m2": 5.79,
+              "min_width_m": 1.0,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  0.25,
+                  5.88
+                ],
+                [
+                  6.041,
+                  5.88
+                ],
+                [
+                  6.041,
+                  6.88
+                ],
+                [
+                  0.25,
+                  6.88
+                ]
+              ]
+            },
+            {
+              "room_type": "kitchen",
+              "area_m2": 5.24,
+              "min_width_m": 1.8,
+              "has_facade_opening": true,
+              "window_area_m2": 0.87,
+              "outline": [
+                [
+                  3.128,
+                  6.98
+                ],
+                [
+                  6.041,
+                  6.98
+                ],
+                [
+                  6.041,
+                  8.78
+                ],
+                [
+                  3.128,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.778,
+              "has_facade_opening": true,
+              "window_area_m2": 0.53,
+              "outline": [
+                [
+                  1.25,
+                  6.98
+                ],
+                [
+                  3.028,
+                  6.98
+                ],
+                [
+                  3.028,
+                  8.78
+                ],
+                [
+                  1.25,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "toilet",
+              "area_m2": 1.62,
+              "min_width_m": 0.9,
+              "has_facade_opening": true,
+              "window_area_m2": 0.27,
+              "outline": [
+                [
+                  0.25,
+                  6.98
+                ],
+                [
+                  1.15,
+                  6.98
+                ],
+                [
+                  1.15,
+                  8.78
+                ],
+                [
+                  0.25,
+                  8.78
+                ]
+              ]
+            }
+          ],
+          "outline": [
+            [
+              0.25,
+              0.25
+            ],
+            [
+              9.548,
+              0.25
+            ],
+            [
+              9.548,
+              8.78
+            ],
+            [
+              0.25,
+              8.78
+            ]
+          ]
+        },
+        {
+          "unit_id": "L1-U02",
+          "typology_id": "apartment_2BR",
+          "net_area_m2": 79.31,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 4.19,
+          "depth_from_facade_m": 8.53,
+          "rooms": [
+            {
+              "room_type": "living",
+              "area_m2": 29.06,
+              "min_width_m": 3.407,
+              "has_facade_opening": true,
+              "window_area_m2": 4.77,
+              "outline": [
+                [
+                  15.639,
+                  0.25
+                ],
+                [
+                  19.045,
+                  0.25
+                ],
+                [
+                  19.045,
+                  8.78
+                ],
+                [
+                  15.639,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bedroom",
+              "area_m2": 15.74,
+              "min_width_m": 2.846,
+              "has_facade_opening": true,
+              "window_area_m2": 2.62,
+              "outline": [
+                [
+                  9.748,
+                  0.25
+                ],
+                [
+                  12.593,
+                  0.25
+                ],
+                [
+                  12.593,
+                  5.78
+                ],
+                [
+                  9.748,
+                  5.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bedroom",
+              "area_m2": 15.74,
+              "min_width_m": 2.846,
+              "has_facade_opening": true,
+              "window_area_m2": 2.62,
+              "outline": [
+                [
+                  12.693,
+                  0.25
+                ],
+                [
+                  15.539,
+                  0.25
+                ],
+                [
+                  15.539,
+                  5.78
+                ],
+                [
+                  12.693,
+                  5.78
+                ]
+              ]
+            },
+            {
+              "room_type": "hall",
+              "area_m2": 5.79,
+              "min_width_m": 1.0,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  9.748,
+                  5.88
+                ],
+                [
+                  15.539,
+                  5.88
+                ],
+                [
+                  15.539,
+                  6.88
+                ],
+                [
+                  9.748,
+                  6.88
+                ]
+              ]
+            },
+            {
+              "room_type": "kitchen",
+              "area_m2": 5.24,
+              "min_width_m": 1.8,
+              "has_facade_opening": true,
+              "window_area_m2": 0.87,
+              "outline": [
+                [
+                  12.625,
+                  6.98
+                ],
+                [
+                  15.539,
+                  6.98
+                ],
+                [
+                  15.539,
+                  8.78
+                ],
+                [
+                  12.625,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.778,
+              "has_facade_opening": true,
+              "window_area_m2": 0.53,
+              "outline": [
+                [
+                  10.748,
+                  6.98
+                ],
+                [
+                  12.525,
+                  6.98
+                ],
+                [
+                  12.525,
+                  8.78
+                ],
+                [
+                  10.748,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "toilet",
+              "area_m2": 1.62,
+              "min_width_m": 0.9,
+              "has_facade_opening": true,
+              "window_area_m2": 0.27,
+              "outline": [
+                [
+                  9.748,
+                  6.98
+                ],
+                [
+                  10.648,
+                  6.98
+                ],
+                [
+                  10.648,
+                  8.78
+                ],
+                [
+                  9.748,
+                  8.78
+                ]
+              ]
+            }
+          ],
+          "outline": [
+            [
+              9.748,
+              0.25
+            ],
+            [
+              19.045,
+              0.25
+            ],
+            [
+              19.045,
+              8.78
+            ],
+            [
+              9.748,
+              8.78
+            ]
+          ]
+        },
+        {
+          "unit_id": "L1-U03",
+          "typology_id": "apartment_1BR",
+          "net_area_m2": 61.01,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 5.79,
+          "depth_from_facade_m": 8.53,
+          "rooms": [
+            {
+              "room_type": "living",
+              "area_m2": 21.27,
+              "min_width_m": 3.847,
+              "has_facade_opening": true,
+              "window_area_m2": 3.55,
+              "outline": [
+                [
+                  19.245,
+                  0.25
+                ],
+                [
+                  23.092,
+                  0.25
+                ],
+                [
+                  23.092,
+                  5.78
+                ],
+                [
+                  19.245,
+                  5.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bedroom",
+              "area_m2": 17.73,
+              "min_width_m": 3.206,
+              "has_facade_opening": true,
+              "window_area_m2": 2.96,
+              "outline": [
+                [
+                  23.192,
+                  0.25
+                ],
+                [
+                  26.398,
+                  0.25
+                ],
+                [
+                  26.398,
+                  5.78
+                ],
+                [
+                  23.192,
+                  5.78
+                ]
+              ]
+            },
+            {
+              "room_type": "hall",
+              "area_m2": 7.15,
+              "min_width_m": 1.0,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  19.245,
+                  5.88
+                ],
+                [
+                  26.398,
+                  5.88
+                ],
+                [
+                  26.398,
+                  6.88
+                ],
+                [
+                  19.245,
+                  6.88
+                ]
+              ]
+            },
+            {
+              "room_type": "hall",
+              "area_m2": 1.98,
+              "min_width_m": 1.1,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  19.245,
+                  6.98
+                ],
+                [
+                  20.345,
+                  6.98
+                ],
+                [
+                  20.345,
+                  8.78
+                ],
+                [
+                  19.245,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "kitchen",
+              "area_m2": 5.53,
+              "min_width_m": 1.8,
+              "has_facade_opening": true,
+              "window_area_m2": 0.92,
+              "outline": [
+                [
+                  20.445,
+                  6.98
+                ],
+                [
+                  23.52,
+                  6.98
+                ],
+                [
+                  23.52,
+                  8.78
+                ],
+                [
+                  20.445,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.778,
+              "has_facade_opening": true,
+              "window_area_m2": 0.53,
+              "outline": [
+                [
+                  23.62,
+                  6.98
+                ],
+                [
+                  25.398,
+                  6.98
+                ],
+                [
+                  25.398,
+                  8.78
+                ],
+                [
+                  23.62,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "toilet",
+              "area_m2": 1.62,
+              "min_width_m": 0.9,
+              "has_facade_opening": true,
+              "window_area_m2": 0.27,
+              "outline": [
+                [
+                  25.498,
+                  6.98
+                ],
+                [
+                  26.398,
+                  6.98
+                ],
+                [
+                  26.398,
+                  8.78
+                ],
+                [
+                  25.498,
+                  8.78
+                ]
+              ]
+            }
+          ],
+          "outline": [
+            [
+              19.245,
+              0.25
+            ],
+            [
+              26.398,
+              0.25
+            ],
+            [
+              26.398,
+              8.78
+            ],
+            [
+              19.245,
+              8.78
+            ]
+          ]
+        },
+        {
+          "unit_id": "L1-U04",
+          "typology_id": "apartment_1BR",
+          "net_area_m2": 61.01,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 13.15,
+          "depth_from_facade_m": 8.53,
+          "rooms": [
+            {
+              "room_type": "living",
+              "area_m2": 21.27,
+              "min_width_m": 3.847,
+              "has_facade_opening": true,
+              "window_area_m2": 3.55,
+              "outline": [
+                [
+                  26.598,
+                  0.25
+                ],
+                [
+                  30.444,
+                  0.25
+                ],
+                [
+                  30.444,
+                  5.78
+                ],
+                [
+                  26.598,
+                  5.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bedroom",
+              "area_m2": 17.73,
+              "min_width_m": 3.206,
+              "has_facade_opening": true,
+              "window_area_m2": 2.96,
+              "outline": [
+                [
+                  30.544,
+                  0.25
+                ],
+                [
+                  33.75,
+                  0.25
+                ],
+                [
+                  33.75,
+                  5.78
+                ],
+                [
+                  30.544,
+                  5.78
+                ]
+              ]
+            },
+            {
+              "room_type": "hall",
+              "area_m2": 7.15,
+              "min_width_m": 1.0,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  26.598,
+                  5.88
+                ],
+                [
+                  33.75,
+                  5.88
+                ],
+                [
+                  33.75,
+                  6.88
+                ],
+                [
+                  26.598,
+                  6.88
+                ]
+              ]
+            },
+            {
+              "room_type": "hall",
+              "area_m2": 1.98,
+              "min_width_m": 1.1,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  26.598,
+                  6.98
+                ],
+                [
+                  27.698,
+                  6.98
+                ],
+                [
+                  27.698,
+                  8.78
+                ],
+                [
+                  26.598,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "kitchen",
+              "area_m2": 5.53,
+              "min_width_m": 1.8,
+              "has_facade_opening": true,
+              "window_area_m2": 0.92,
+              "outline": [
+                [
+                  27.798,
+                  6.98
+                ],
+                [
+                  30.872,
+                  6.98
+                ],
+                [
+                  30.872,
+                  8.78
+                ],
+                [
+                  27.798,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.778,
+              "has_facade_opening": true,
+              "window_area_m2": 0.53,
+              "outline": [
+                [
+                  30.972,
+                  6.98
+                ],
+                [
+                  32.75,
+                  6.98
+                ],
+                [
+                  32.75,
+                  8.78
+                ],
+                [
+                  30.972,
+                  8.78
+                ]
+              ]
+            },
+            {
+              "room_type": "toilet",
+              "area_m2": 1.62,
+              "min_width_m": 0.9,
+              "has_facade_opening": true,
+              "window_area_m2": 0.27,
+              "outline": [
+                [
+                  32.85,
+                  6.98
+                ],
+                [
+                  33.75,
+                  6.98
+                ],
+                [
+                  33.75,
+                  8.78
+                ],
+                [
+                  32.85,
+                  8.78
+                ]
+              ]
+            }
+          ],
+          "outline": [
+            [
+              26.598,
+              0.25
+            ],
+            [
+              33.75,
+              0.25
+            ],
+            [
+              33.75,
+              8.78
+            ],
+            [
+              26.598,
+              8.78
+            ]
+          ]
+        },
+        {
+          "unit_id": "L1-U05",
+          "typology_id": "apartment_1BR",
+          "net_area_m2": 61.01,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 9.16,
+          "depth_from_facade_m": 6.449,
+          "rooms": [
+            {
+              "room_type": "living",
+              "area_m2": 25.69,
+              "min_width_m": 3.983,
+              "has_facade_opening": true,
+              "window_area_m2": 4.28,
+              "outline": [
+                [
+                  5.728,
+                  13.301
+                ],
+                [
+                  9.711,
+                  13.301
+                ],
+                [
+                  9.711,
+                  19.75
+                ],
+                [
+                  5.728,
+                  19.75
+                ]
+              ]
+            },
+            {
+              "room_type": "bedroom",
+              "area_m2": 18.55,
+              "min_width_m": 3.449,
+              "has_facade_opening": true,
+              "window_area_m2": 3.09,
+              "outline": [
+                [
+                  0.25,
+                  16.301
+                ],
+                [
+                  5.628,
+                  16.301
+                ],
+                [
+                  5.628,
+                  19.75
+                ],
+                [
+                  0.25,
+                  19.75
+                ]
+              ]
+            },
+            {
+              "room_type": "hall",
+              "area_m2": 5.38,
+              "min_width_m": 1.0,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  0.25,
+                  15.201
+                ],
+                [
+                  5.628,
+                  15.201
+                ],
+                [
+                  5.628,
+                  16.201
+                ],
+                [
+                  0.25,
+                  16.201
+                ]
+              ]
+            },
+            {
+              "room_type": "kitchen",
+              "area_m2": 4.5,
+              "min_width_m": 1.8,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  3.128,
+                  13.301
+                ],
+                [
+                  5.628,
+                  13.301
+                ],
+                [
+                  5.628,
+                  15.101
+                ],
+                [
+                  3.128,
+                  15.101
+                ]
+              ]
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.778,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  1.25,
+                  13.301
+                ],
+                [
+                  3.028,
+                  13.301
+                ],
+                [
+                  3.028,
+                  15.101
+                ],
+                [
+                  1.25,
+                  15.101
+                ]
+              ]
+            },
+            {
+              "room_type": "toilet",
+              "area_m2": 1.62,
+              "min_width_m": 0.9,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  0.25,
+                  13.301
+                ],
+                [
+                  1.15,
+                  13.301
+                ],
+                [
+                  1.15,
+                  15.101
+                ],
+                [
+                  0.25,
+                  15.101
+                ]
+              ]
+            }
+          ],
+          "outline": [
+            [
+              0.25,
+              13.301
+            ],
+            [
+              9.711,
+              13.301
+            ],
+            [
+              9.711,
+              19.75
+            ],
+            [
+              0.25,
+              19.75
+            ]
+          ]
+        },
+        {
+          "unit_id": "L1-U06",
+          "typology_id": "studio",
+          "net_area_m2": 44.58,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 2.05,
+          "depth_from_facade_m": 6.449,
+          "rooms": [
+            {
+              "room_type": "main_room",
+              "area_m2": 31.45,
+              "min_width_m": 4.549,
+              "has_facade_opening": true,
+              "window_area_m2": 5.24,
+              "outline": [
+                [
+                  9.911,
+                  15.201
+                ],
+                [
+                  16.824,
+                  15.201
+                ],
+                [
+                  16.824,
+                  19.75
+                ],
+                [
+                  9.911,
+                  19.75
+                ]
+              ]
+            },
+            {
+              "room_type": "kitchen_open",
+              "area_m2": 9.57,
+              "min_width_m": 1.9,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  11.789,
+                  13.301
+                ],
+                [
+                  16.824,
+                  13.301
+                ],
+                [
+                  16.824,
+                  15.201
+                ],
+                [
+                  11.789,
+                  15.201
+                ]
+              ]
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.778,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  9.911,
+                  13.301
+                ],
+                [
+                  11.689,
+                  13.301
+                ],
+                [
+                  11.689,
+                  15.101
+                ],
+                [
+                  9.911,
+                  15.101
+                ]
+              ]
+            }
+          ],
+          "outline": [
+            [
+              9.911,
+              13.301
+            ],
+            [
+              16.824,
+              13.301
+            ],
+            [
+              16.824,
+              19.75
+            ],
+            [
+              9.911,
+              19.75
+            ]
+          ]
+        },
+        {
+          "unit_id": "L1-U07",
+          "typology_id": "studio",
+          "net_area_m2": 44.58,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 2.05,
+          "depth_from_facade_m": 6.449,
+          "rooms": [
+            {
+              "room_type": "main_room",
+              "area_m2": 31.45,
+              "min_width_m": 4.549,
+              "has_facade_opening": true,
+              "window_area_m2": 5.24,
+              "outline": [
+                [
+                  19.724,
+                  15.201
+                ],
+                [
+                  26.637,
+                  15.201
+                ],
+                [
+                  26.637,
+                  19.75
+                ],
+                [
+                  19.724,
+                  19.75
+                ]
+              ]
+            },
+            {
+              "room_type": "kitchen_open",
+              "area_m2": 9.57,
+              "min_width_m": 1.9,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  19.724,
+                  13.301
+                ],
+                [
+                  24.759,
+                  13.301
+                ],
+                [
+                  24.759,
+                  15.201
+                ],
+                [
+                  19.724,
+                  15.201
+                ]
+              ]
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.778,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  24.859,
+                  13.301
+                ],
+                [
+                  26.637,
+                  13.301
+                ],
+                [
+                  26.637,
+                  15.101
+                ],
+                [
+                  24.859,
+                  15.101
+                ]
+              ]
+            }
+          ],
+          "outline": [
+            [
+              19.724,
+              13.301
+            ],
+            [
+              26.637,
+              13.301
+            ],
+            [
+              26.637,
+              19.75
+            ],
+            [
+              19.724,
+              19.75
+            ]
+          ]
+        },
+        {
+          "unit_id": "L1-U08",
+          "typology_id": "studio",
+          "net_area_m2": 44.58,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 9.16,
+          "depth_from_facade_m": 6.449,
+          "rooms": [
+            {
+              "room_type": "main_room",
+              "area_m2": 31.45,
+              "min_width_m": 4.549,
+              "has_facade_opening": true,
+              "window_area_m2": 5.24,
+              "outline": [
+                [
+                  26.837,
+                  15.201
+                ],
+                [
+                  33.75,
+                  15.201
+                ],
+                [
+                  33.75,
+                  19.75
+                ],
+                [
+                  26.837,
+                  19.75
+                ]
+              ]
+            },
+            {
+              "room_type": "kitchen_open",
+              "area_m2": 9.57,
+              "min_width_m": 1.9,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  26.837,
+                  13.301
+                ],
+                [
+                  31.872,
+                  13.301
+                ],
+                [
+                  31.872,
+                  15.201
+                ],
+                [
+                  26.837,
+                  15.201
+                ]
+              ]
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.778,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  31.972,
+                  13.301
+                ],
+                [
+                  33.75,
+                  13.301
+                ],
+                [
+                  33.75,
+                  15.101
+                ],
+                [
+                  31.972,
+                  15.101
+                ]
+              ]
+            }
+          ],
+          "outline": [
+            [
+              26.837,
+              13.301
+            ],
+            [
+              33.75,
+              13.301
+            ],
+            [
+              33.75,
+              19.75
+            ],
+            [
+              26.837,
+              19.75
+            ]
+          ]
+        }
+      ],
+      "overlaps": [],
+      "unplaced_units": [],
+      "warnings": [
+        "Corridor layout (double-loaded): units open onto a corridor, not a stair landing. The corridor has no window: it needs artificial light and ventilation.",
+        "Unassigned common area: 3.62 m² of the 680.00 m² floor belongs to no unit, core or corridor (the unit program uses 475.39 m²); its use is for the architect to decide.",
+        "Entrance doors are placed on each unit's corridor wall, as close to the nearest stair as the door allows. Stair flights are not drawn.",
+        "Side walls are treated as blind party walls; daylight comes from the street and the rear.",
+        "Walls between units and around the corridor use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
+        "Light wells: the corridor is narrowed to 1.4 m and the spare 2.72 m of the corridor zone becomes 4 light well(s) open to the sky (66.81 m², 2.52 m wide); the flats on that side cross it by a 1.4 m entry link. Kitchens, bathrooms and WCs facing a well get a window onto it. The minimum well width (daylight_openings.light_well_min_width_m) is an estimated Dar.AI assumption; Moroccan rules on light wells must be checked.",
+        "Proposed floor plate: the footprint is fixed by CES at 680 m² but zoning gives no shape. The plan uses the full 34 m street frontage and a reduced depth of 20 m (unit_placement.ces_footprint_shape, an estimated Dar.AI assumption).",
+        "L1-U01 Living room: the facade wall is too short for a window of 4.84 m² (4.77 m² drawn).",
+        "L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+        "L1-U02 Living room: the facade wall is too short for a window of 4.84 m² (4.77 m² drawn).",
+        "L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+        "L1-U03: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+        "L1-U04: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+        "L1-U05 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
+        "L1-U05: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+        "L1-U06 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+        "L1-U07 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+        "L1-U08 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+        "Leftover 3.62 m²: shaft -- service shaft (ventilation, pipes); not reachable."
+      ],
+      "_layout": {
+        "placed": true,
+        "landing_outline": [
+          [
+            0.25,
+            11.701
+          ],
+          [
+            33.75,
+            11.701
+          ],
+          [
+            33.75,
+            13.101
+          ],
+          [
+            0.25,
+            13.101
+          ]
+        ],
+        "circulation_kind": "double_loaded",
+        "circulation_extra_outlines": [
+          [
+            [
+              8.148,
+              8.98
+            ],
+            [
+              9.548,
+              8.98
+            ],
+            [
+              9.548,
+              11.701
+            ],
+            [
+              8.148,
+              11.701
+            ]
+          ],
+          [
+            [
+              17.645,
+              8.98
+            ],
+            [
+              19.045,
+              8.98
+            ],
+            [
+              19.045,
+              11.701
+            ],
+            [
+              17.645,
+              11.701
+            ]
+          ],
+          [
+            [
+              19.245,
+              8.98
+            ],
+            [
+              20.645,
+              8.98
+            ],
+            [
+              20.645,
+              11.701
+            ],
+            [
+              19.245,
+              11.701
+            ]
+          ],
+          [
+            [
+              26.598,
+              8.98
+            ],
+            [
+              27.998,
+              8.98
+            ],
+            [
+              27.998,
+              11.701
+            ],
+            [
+              26.598,
+              11.701
+            ]
+          ]
+        ],
+        "extra_core_outlines": [],
+        "light_well_outlines": [
+          [
+            [
+              0.25,
+              8.98
+            ],
+            [
+              7.948,
+              8.98
+            ],
+            [
+              7.948,
+              11.501
+            ],
+            [
+              0.25,
+              11.501
+            ]
+          ],
+          [
+            [
+              9.748,
+              8.98
+            ],
+            [
+              17.445,
+              8.98
+            ],
+            [
+              17.445,
+              11.501
+            ],
+            [
+              9.748,
+              11.501
+            ]
+          ],
+          [
+            [
+              20.845,
+              8.98
+            ],
+            [
+              26.398,
+              8.98
+            ],
+            [
+              26.398,
+              11.501
+            ],
+            [
+              20.845,
+              11.501
+            ]
+          ],
+          [
+            [
+              28.198,
+              8.98
+            ],
+            [
+              33.75,
+              8.98
+            ],
+            [
+              33.75,
+              11.501
+            ],
+            [
+              28.198,
+              11.501
+            ]
+          ]
+        ],
+        "extra_unit_options": [],
+        "common_doors": [
+          {
+            "kind": "stair",
+            "connects": [
+              "circulation",
+              "stair#1"
+            ],
+            "width_m": 0.9,
+            "opening": [
+              [
+                17.824,
+                13.101
+              ],
+              [
+                18.724,
+                13.101
+              ],
+              [
+                18.724,
+                13.101
+              ],
+              [
+                17.824,
+                13.101
+              ]
+            ]
+          }
+        ],
+        "unassigned_outlines": [
+          [
+            [
+              17.024,
+              18.301
+            ],
+            [
+              19.524,
+              18.301
+            ],
+            [
+              19.524,
+              19.75
+            ],
+            [
+              17.024,
+              19.75
+            ]
+          ]
+        ],
+        "stair_door": [
+          18.274,
+          13.101
+        ],
+        "units": {
+          "L1-U01": {
+            "label": "Apartment 2BR",
+            "row": "front",
+            "facades": [
+              "street"
+            ],
+            "width_m": 9.298,
+            "depth_m": 8.53,
+            "door": [
+              8.848,
+              8.98
+            ],
+            "landing_contact_m": 1.4,
+            "room_template": "apartment",
+            "partitions_area_m2": 2.92,
+            "windows": [
+              [
+                [
+                  6.141,
+                  0.25
+                ],
+                [
+                  9.548,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  0.736,
+                  0.25
+                ],
+                [
+                  2.61,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  3.681,
+                  0.25
+                ],
+                [
+                  5.555,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  4.272,
+                  8.78
+                ],
+                [
+                  4.897,
+                  8.78
+                ]
+              ],
+              [
+                [
+                  1.948,
+                  8.78
+                ],
+                [
+                  2.329,
+                  8.78
+                ]
+              ],
+              [
+                [
+                  0.604,
+                  8.78
+                ],
+                [
+                  0.796,
+                  8.78
+                ]
+              ]
+            ],
+            "doors": [
+              {
+                "kind": "entrance",
+                "connects": [
+                  "landing",
+                  "living#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    8.398,
+                    8.78
+                  ],
+                  [
+                    9.298,
+                    8.78
+                  ],
+                  [
+                    9.298,
+                    8.98
+                  ],
+                  [
+                    8.398,
+                    8.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "living#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    6.041,
+                    5.93
+                  ],
+                  [
+                    6.141,
+                    5.93
+                  ],
+                  [
+                    6.141,
+                    6.83
+                  ],
+                  [
+                    6.041,
+                    6.83
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bedroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    2.096,
+                    5.78
+                  ],
+                  [
+                    2.996,
+                    5.78
+                  ],
+                  [
+                    2.996,
+                    5.88
+                  ],
+                  [
+                    2.096,
+                    5.88
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bedroom#2"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    5.041,
+                    5.78
+                  ],
+                  [
+                    5.941,
+                    5.78
+                  ],
+                  [
+                    5.941,
+                    5.88
+                  ],
+                  [
+                    5.041,
+                    5.88
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "kitchen#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    5.041,
+                    6.88
+                  ],
+                  [
+                    5.941,
+                    6.88
+                  ],
+                  [
+                    5.941,
+                    6.98
+                  ],
+                  [
+                    5.041,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bathroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    2.028,
+                    6.88
+                  ],
+                  [
+                    2.928,
+                    6.88
+                  ],
+                  [
+                    2.928,
+                    6.98
+                  ],
+                  [
+                    2.028,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "toilet#1"
+                ],
+                "width_m": 0.8,
+                "opening": [
+                  [
+                    0.3,
+                    6.88
+                  ],
+                  [
+                    1.1,
+                    6.88
+                  ],
+                  [
+                    1.1,
+                    6.98
+                  ],
+                  [
+                    0.3,
+                    6.98
+                  ]
+                ]
+              }
+            ],
+            "open_connections": []
+          },
+          "L1-U02": {
+            "label": "Apartment 2BR",
+            "row": "front",
+            "facades": [
+              "street"
+            ],
+            "width_m": 9.298,
+            "depth_m": 8.53,
+            "door": [
+              18.345,
+              8.98
+            ],
+            "landing_contact_m": 1.4,
+            "room_template": "apartment",
+            "partitions_area_m2": 2.92,
+            "windows": [
+              [
+                [
+                  15.639,
+                  0.25
+                ],
+                [
+                  19.045,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  10.234,
+                  0.25
+                ],
+                [
+                  12.107,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  13.179,
+                  0.25
+                ],
+                [
+                  15.053,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  13.77,
+                  8.78
+                ],
+                [
+                  14.394,
+                  8.78
+                ]
+              ],
+              [
+                [
+                  11.446,
+                  8.78
+                ],
+                [
+                  11.827,
+                  8.78
+                ]
+              ],
+              [
+                [
+                  10.101,
+                  8.78
+                ],
+                [
+                  10.294,
+                  8.78
+                ]
+              ]
+            ],
+            "doors": [
+              {
+                "kind": "entrance",
+                "connects": [
+                  "landing",
+                  "living#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    17.895,
+                    8.78
+                  ],
+                  [
+                    18.795,
+                    8.78
+                  ],
+                  [
+                    18.795,
+                    8.98
+                  ],
+                  [
+                    17.895,
+                    8.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "living#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    15.539,
+                    5.93
+                  ],
+                  [
+                    15.639,
+                    5.93
+                  ],
+                  [
+                    15.639,
+                    6.83
+                  ],
+                  [
+                    15.539,
+                    6.83
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bedroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    11.593,
+                    5.78
+                  ],
+                  [
+                    12.493,
+                    5.78
+                  ],
+                  [
+                    12.493,
+                    5.88
+                  ],
+                  [
+                    11.593,
+                    5.88
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bedroom#2"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    14.539,
+                    5.78
+                  ],
+                  [
+                    15.439,
+                    5.78
+                  ],
+                  [
+                    15.439,
+                    5.88
+                  ],
+                  [
+                    14.539,
+                    5.88
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "kitchen#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    14.539,
+                    6.88
+                  ],
+                  [
+                    15.439,
+                    6.88
+                  ],
+                  [
+                    15.439,
+                    6.98
+                  ],
+                  [
+                    14.539,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bathroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    11.525,
+                    6.88
+                  ],
+                  [
+                    12.425,
+                    6.88
+                  ],
+                  [
+                    12.425,
+                    6.98
+                  ],
+                  [
+                    11.525,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "toilet#1"
+                ],
+                "width_m": 0.8,
+                "opening": [
+                  [
+                    9.798,
+                    6.88
+                  ],
+                  [
+                    10.598,
+                    6.88
+                  ],
+                  [
+                    10.598,
+                    6.98
+                  ],
+                  [
+                    9.798,
+                    6.98
+                  ]
+                ]
+              }
+            ],
+            "open_connections": []
+          },
+          "L1-U03": {
+            "label": "Apartment 1BR",
+            "row": "front",
+            "facades": [
+              "street"
+            ],
+            "width_m": 7.152,
+            "depth_m": 8.53,
+            "door": [
+              19.945,
+              8.98
+            ],
+            "landing_contact_m": 1.4,
+            "room_template": "apartment_deep",
+            "partitions_area_m2": 2.52,
+            "windows": [
+              [
+                [
+                  19.902,
+                  0.25
+                ],
+                [
+                  22.435,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  23.739,
+                  0.25
+                ],
+                [
+                  25.85,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  21.853,
+                  8.78
+                ],
+                [
+                  22.512,
+                  8.78
+                ]
+              ],
+              [
+                [
+                  24.318,
+                  8.78
+                ],
+                [
+                  24.699,
+                  8.78
+                ]
+              ],
+              [
+                [
+                  25.851,
+                  8.78
+                ],
+                [
+                  26.044,
+                  8.78
+                ]
+              ]
+            ],
+            "doors": [
+              {
+                "kind": "entrance",
+                "connects": [
+                  "landing",
+                  "hall#2"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    19.345,
+                    8.78
+                  ],
+                  [
+                    20.245,
+                    8.78
+                  ],
+                  [
+                    20.245,
+                    8.98
+                  ],
+                  [
+                    19.345,
+                    8.98
+                  ]
+                ]
+              },
+              {
+                "kind": "opening",
+                "connects": [
+                  "hall#1",
+                  "hall#2"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    19.345,
+                    6.88
+                  ],
+                  [
+                    20.245,
+                    6.88
+                  ],
+                  [
+                    20.245,
+                    6.98
+                  ],
+                  [
+                    19.345,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "living#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    20.719,
+                    5.78
+                  ],
+                  [
+                    21.619,
+                    5.78
+                  ],
+                  [
+                    21.619,
+                    5.88
+                  ],
+                  [
+                    20.719,
+                    5.88
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bedroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    24.345,
+                    5.78
+                  ],
+                  [
+                    25.245,
+                    5.78
+                  ],
+                  [
+                    25.245,
+                    5.88
+                  ],
+                  [
+                    24.345,
+                    5.88
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "kitchen#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    21.533,
+                    6.88
+                  ],
+                  [
+                    22.433,
+                    6.88
+                  ],
+                  [
+                    22.433,
+                    6.98
+                  ],
+                  [
+                    21.533,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bathroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    24.059,
+                    6.88
+                  ],
+                  [
+                    24.959,
+                    6.88
+                  ],
+                  [
+                    24.959,
+                    6.98
+                  ],
+                  [
+                    24.059,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "toilet#1"
+                ],
+                "width_m": 0.8,
+                "opening": [
+                  [
+                    25.548,
+                    6.88
+                  ],
+                  [
+                    26.348,
+                    6.88
+                  ],
+                  [
+                    26.348,
+                    6.98
+                  ],
+                  [
+                    25.548,
+                    6.98
+                  ]
+                ]
+              }
+            ],
+            "open_connections": []
+          },
+          "L1-U04": {
+            "label": "Apartment 1BR",
+            "row": "front",
+            "facades": [
+              "street"
+            ],
+            "width_m": 7.152,
+            "depth_m": 8.53,
+            "door": [
+              27.298,
+              8.98
+            ],
+            "landing_contact_m": 1.4,
+            "room_template": "apartment_deep",
+            "partitions_area_m2": 2.52,
+            "windows": [
+              [
+                [
+                  27.255,
+                  0.25
+                ],
+                [
+                  29.788,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  31.092,
+                  0.25
+                ],
+                [
+                  33.203,
+                  0.25
+                ]
+              ],
+              [
+                [
+                  29.205,
+                  8.78
+                ],
+                [
+                  29.864,
+                  8.78
+                ]
+              ],
+              [
+                [
+                  31.671,
+                  8.78
+                ],
+                [
+                  32.052,
+                  8.78
+                ]
+              ],
+              [
+                [
+                  33.204,
+                  8.78
+                ],
+                [
+                  33.396,
+                  8.78
+                ]
+              ]
+            ],
+            "doors": [
+              {
+                "kind": "entrance",
+                "connects": [
+                  "landing",
+                  "hall#2"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    26.698,
+                    8.78
+                  ],
+                  [
+                    27.598,
+                    8.78
+                  ],
+                  [
+                    27.598,
+                    8.98
+                  ],
+                  [
+                    26.698,
+                    8.98
+                  ]
+                ]
+              },
+              {
+                "kind": "opening",
+                "connects": [
+                  "hall#1",
+                  "hall#2"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    26.698,
+                    6.88
+                  ],
+                  [
+                    27.598,
+                    6.88
+                  ],
+                  [
+                    27.598,
+                    6.98
+                  ],
+                  [
+                    26.698,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "living#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    28.071,
+                    5.78
+                  ],
+                  [
+                    28.971,
+                    5.78
+                  ],
+                  [
+                    28.971,
+                    5.88
+                  ],
+                  [
+                    28.071,
+                    5.88
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bedroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    31.697,
+                    5.78
+                  ],
+                  [
+                    32.597,
+                    5.78
+                  ],
+                  [
+                    32.597,
+                    5.88
+                  ],
+                  [
+                    31.697,
+                    5.88
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "kitchen#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    28.885,
+                    6.88
+                  ],
+                  [
+                    29.785,
+                    6.88
+                  ],
+                  [
+                    29.785,
+                    6.98
+                  ],
+                  [
+                    28.885,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bathroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    31.411,
+                    6.88
+                  ],
+                  [
+                    32.311,
+                    6.88
+                  ],
+                  [
+                    32.311,
+                    6.98
+                  ],
+                  [
+                    31.411,
+                    6.98
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "toilet#1"
+                ],
+                "width_m": 0.8,
+                "opening": [
+                  [
+                    32.9,
+                    6.88
+                  ],
+                  [
+                    33.7,
+                    6.88
+                  ],
+                  [
+                    33.7,
+                    6.98
+                  ],
+                  [
+                    32.9,
+                    6.98
+                  ]
+                ]
+              }
+            ],
+            "open_connections": []
+          },
+          "L1-U05": {
+            "label": "Apartment 1BR",
+            "row": "rear",
+            "facades": [
+              "rear"
+            ],
+            "width_m": 9.461,
+            "depth_m": 6.449,
+            "door": [
+              9.111,
+              13.101
+            ],
+            "landing_contact_m": 9.461,
+            "room_template": "apartment",
+            "partitions_area_m2": 2.08,
+            "windows": [
+              [
+                [
+                  6.19,
+                  19.75
+                ],
+                [
+                  9.249,
+                  19.75
+                ]
+              ],
+              [
+                [
+                  1.835,
+                  19.75
+                ],
+                [
+                  4.043,
+                  19.75
+                ]
+              ]
+            ],
+            "doors": [
+              {
+                "kind": "entrance",
+                "connects": [
+                  "landing",
+                  "living#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    8.661,
+                    13.101
+                  ],
+                  [
+                    9.561,
+                    13.101
+                  ],
+                  [
+                    9.561,
+                    13.301
+                  ],
+                  [
+                    8.661,
+                    13.301
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "living#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    5.628,
+                    15.251
+                  ],
+                  [
+                    5.728,
+                    15.251
+                  ],
+                  [
+                    5.728,
+                    16.151
+                  ],
+                  [
+                    5.628,
+                    16.151
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bedroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    4.628,
+                    16.201
+                  ],
+                  [
+                    5.528,
+                    16.201
+                  ],
+                  [
+                    5.528,
+                    16.301
+                  ],
+                  [
+                    4.628,
+                    16.301
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "kitchen#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    4.628,
+                    15.101
+                  ],
+                  [
+                    5.528,
+                    15.101
+                  ],
+                  [
+                    5.528,
+                    15.201
+                  ],
+                  [
+                    4.628,
+                    15.201
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "bathroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    2.028,
+                    15.101
+                  ],
+                  [
+                    2.928,
+                    15.101
+                  ],
+                  [
+                    2.928,
+                    15.201
+                  ],
+                  [
+                    2.028,
+                    15.201
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "hall#1",
+                  "toilet#1"
+                ],
+                "width_m": 0.8,
+                "opening": [
+                  [
+                    0.3,
+                    15.101
+                  ],
+                  [
+                    1.1,
+                    15.101
+                  ],
+                  [
+                    1.1,
+                    15.201
+                  ],
+                  [
+                    0.3,
+                    15.201
+                  ]
+                ]
+              }
+            ],
+            "open_connections": []
+          },
+          "L1-U06": {
+            "label": "Studio",
+            "row": "rear",
+            "facades": [
+              "rear"
+            ],
+            "width_m": 6.913,
+            "depth_m": 6.449,
+            "door": [
+              16.224,
+              13.101
+            ],
+            "landing_contact_m": 6.913,
+            "room_template": "studio",
+            "partitions_area_m2": 0.37,
+            "windows": [
+              [
+                [
+                  11.495,
+                  19.75
+                ],
+                [
+                  15.239,
+                  19.75
+                ]
+              ]
+            ],
+            "doors": [
+              {
+                "kind": "entrance",
+                "connects": [
+                  "landing",
+                  "kitchen_open#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    15.774,
+                    13.101
+                  ],
+                  [
+                    16.674,
+                    13.101
+                  ],
+                  [
+                    16.674,
+                    13.301
+                  ],
+                  [
+                    15.774,
+                    13.301
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "kitchen_open#1",
+                  "bathroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    11.689,
+                    13.751
+                  ],
+                  [
+                    11.789,
+                    13.751
+                  ],
+                  [
+                    11.789,
+                    14.651
+                  ],
+                  [
+                    11.689,
+                    14.651
+                  ]
+                ]
+              }
+            ],
+            "open_connections": [
+              [
+                "kitchen_open#1",
+                "main_room#1"
+              ]
+            ]
+          },
+          "L1-U07": {
+            "label": "Studio",
+            "row": "rear",
+            "facades": [
+              "rear"
+            ],
+            "width_m": 6.913,
+            "depth_m": 6.449,
+            "door": [
+              20.324,
+              13.101
+            ],
+            "landing_contact_m": 6.913,
+            "room_template": "studio",
+            "partitions_area_m2": 0.37,
+            "windows": [
+              [
+                [
+                  21.308,
+                  19.75
+                ],
+                [
+                  25.053,
+                  19.75
+                ]
+              ]
+            ],
+            "doors": [
+              {
+                "kind": "entrance",
+                "connects": [
+                  "landing",
+                  "kitchen_open#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    19.874,
+                    13.101
+                  ],
+                  [
+                    20.774,
+                    13.101
+                  ],
+                  [
+                    20.774,
+                    13.301
+                  ],
+                  [
+                    19.874,
+                    13.301
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "kitchen_open#1",
+                  "bathroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    24.759,
+                    13.751
+                  ],
+                  [
+                    24.859,
+                    13.751
+                  ],
+                  [
+                    24.859,
+                    14.651
+                  ],
+                  [
+                    24.759,
+                    14.651
+                  ]
+                ]
+              }
+            ],
+            "open_connections": [
+              [
+                "kitchen_open#1",
+                "main_room#1"
+              ]
+            ]
+          },
+          "L1-U08": {
+            "label": "Studio",
+            "row": "rear",
+            "facades": [
+              "rear"
+            ],
+            "width_m": 6.913,
+            "depth_m": 6.449,
+            "door": [
+              27.437,
+              13.101
+            ],
+            "landing_contact_m": 6.913,
+            "room_template": "studio",
+            "partitions_area_m2": 0.37,
+            "windows": [
+              [
+                [
+                  28.421,
+                  19.75
+                ],
+                [
+                  32.166,
+                  19.75
+                ]
+              ]
+            ],
+            "doors": [
+              {
+                "kind": "entrance",
+                "connects": [
+                  "landing",
+                  "kitchen_open#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    26.987,
+                    13.101
+                  ],
+                  [
+                    27.887,
+                    13.101
+                  ],
+                  [
+                    27.887,
+                    13.301
+                  ],
+                  [
+                    26.987,
+                    13.301
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "kitchen_open#1",
+                  "bathroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    31.872,
+                    13.751
+                  ],
+                  [
+                    31.972,
+                    13.751
+                  ],
+                  [
+                    31.972,
+                    14.651
+                  ],
+                  [
+                    31.872,
+                    14.651
+                  ]
+                ]
+              }
+            ],
+            "open_connections": [
+              [
+                "kitchen_open#1",
+                "main_room#1"
+              ]
+            ]
+          }
+        },
+        "street_facade": true,
+        "rear_facade": true,
+        "area_schedule_m2": {
+          "floor_plate_m2": 680.0,
+          "units_net_m2": 475.39,
+          "stair_core_m2": 12.5,
+          "landing_m2": 62.14,
+          "unassigned_common_area_m2": 3.62,
+          "light_wells_m2": 66.81,
+          "walls_m2": 59.54
+        }
+      }
+    }
+  ]
+}

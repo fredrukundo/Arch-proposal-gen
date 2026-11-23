@@ -65,7 +65,7 @@
       "level": -1,
       "level_role": "underground",
       "use": "parking",
-      "gross_floor_area_m2": 117.65,
+      "gross_floor_area_m2": 147.06,
       "net_sellable_area_m2": null,
       "allocated_unit_area_m2": null,
       "unallocated_net_area_m2": null,
@@ -89,7 +89,7 @@
       "use": "residential",
       "gross_floor_area_m2": 336.0,
       "net_sellable_area_m2": 229.46,
-      "allocated_unit_area_m2": 229.43,
+      "allocated_unit_area_m2": 275.73,
       "unallocated_net_area_m2": 0.03,
       "units": [
         {
@@ -104,8 +104,8 @@
         },
         {
           "typology": "studio",
-          "count": 2,
-          "avg_area_m2": 44.57
+          "count": 3,
+          "avg_area_m2": 45.15
         }
       ],
       "commercial_gross_area_m2": null
@@ -116,7 +116,7 @@
       "use": "residential",
       "gross_floor_area_m2": 336.0,
       "net_sellable_area_m2": 229.46,
-      "allocated_unit_area_m2": 229.43,
+      "allocated_unit_area_m2": 275.73,
       "unallocated_net_area_m2": 0.03,
       "units": [
         {
@@ -131,8 +131,8 @@
         },
         {
           "typology": "studio",
-          "count": 2,
-          "avg_area_m2": 44.57
+          "count": 3,
+          "avg_area_m2": 45.15
         }
       ],
       "commercial_gross_area_m2": null
@@ -176,11 +176,11 @@
       "source": "Daba.Dar internal company estimate — affordable-housing product standard, not yet validated against real per-city market data"
     }
   ],
-  "total_units": 8,
+  "total_units": 10,
   "units_by_typology": {
     "apartment_1BR": 2,
     "apartment_2BR": 2,
-    "studio": 4
+    "studio": 6
   },
   "provenance": {
     "zoning_source": "data\\zones\\morocco\\casablanca.csv",
@@ -191,7 +191,8 @@
     "envelope_confidence": "high",
     "phase_a_validation": "validated_benchmark",
     "warnings": [
-      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative."
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative.",
+      "Plan-adjusted: +2 Studio (46.30 m² each) added by the floor plan in floor area the unit calculation left over; the unit calculation alone gives 8 units, the plan 10. Parking re-sized with the calculation's own rule for 10 units: 117.65 -> 147.06 m². Estimated; for the architect to confirm."
     ]
   }
 }

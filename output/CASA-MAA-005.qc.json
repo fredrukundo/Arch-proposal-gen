@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "CASA-MAA-005",
+  "brief_schema_version": "1.8",
+  "result_schema_version": "1.0",
+  "generator": "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms) (version 0.4)",
+  "is_illustrative_sample": false,
+  "levels_checked": [
+    1,
+    2
+  ],
+  "findings": [
+    {
+      "severity": "warning",
+      "check": "circulation.typology",
+      "level": 1,
+      "subject": "circulation",
+      "message": "Corridor typology 'single_loaded' used; the brief prefers 'point_access' (a permitted alternative -- a deviation, not a rule breach).",
+      "measured": "single_loaded",
+      "required": "point_access",
+      "rule": "circulation.corridor_typology",
+      "rule_status": "configured",
+      "rule_source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)"
+    },
+    {
+      "severity": "warning",
+      "check": "circulation.typology",
+      "level": 2,
+      "subject": "circulation",
+      "message": "Corridor typology 'single_loaded' used; the brief prefers 'point_access' (a permitted alternative -- a deviation, not a rule breach).",
+      "measured": "single_loaded",
+      "required": "point_access",
+      "rule": "circulation.corridor_typology",
+      "rule_status": "configured",
+      "rule_source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)"
+    }
+  ],
+  "generator_warnings": [
+    "Level 1: Corridor layout (single-loaded): units open onto a corridor, not a stair landing. The corridor has no window: it needs artificial light and ventilation.",
+    "Level 1: Unassigned common area: 8.39 m² of the 275.00 m² floor belongs to no unit, core or corridor (the unit program uses 178.84 m²); its use is for the architect to decide.",
+    "Level 1: Entrance doors are placed on each unit's corridor wall, as close to the nearest stair as the door allows. Stair flights are not drawn.",
+    "Level 1: Side walls are treated as blind party walls; daylight comes from the street only (the corridor runs behind the units).",
+    "Level 1: Walls between units and around the corridor use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
+    "Level 1: The corridor is 1.94 m wide, wider than the 1.4 m minimum: 13.30 m² of it could become light wells or shared space.",
+    "Level 1: L1-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U03 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: Leftover 8.39 m²: enclosed -- enclosed, not reachable from the circulation; could be joined to L1-U01 or L1-U02 by the architect (that would change the flat's area, so it is not done here).",
+    "Level 2: Corridor layout (single-loaded): units open onto a corridor, not a stair landing. The corridor has no window: it needs artificial light and ventilation.",
+    "Level 2: Unassigned common area: 8.39 m² of the 275.00 m² floor belongs to no unit, core or corridor (the unit program uses 178.84 m²); its use is for the architect to decide.",
+    "Level 2: Entrance doors are placed on each unit's corridor wall, as close to the nearest stair as the door allows. Stair flights are not drawn.",
+    "Level 2: Side walls are treated as blind party walls; daylight comes from the street only (the corridor runs behind the units).",
+    "Level 2: Walls between units and around the corridor use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
+    "Level 2: The corridor is 1.94 m wide, wider than the 1.4 m minimum: 13.30 m² of it could become light wells or shared space.",
+    "Level 2: L2-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 2: L2-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 2: L2-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 2: L2-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 2: L2-U03 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 2: Leftover 8.39 m²: enclosed -- enclosed, not reachable from the circulation; could be joined to L2-U01 or L2-U02 by the architect (that would change the flat's area, so it is not done here)."
+  ],
+  "not_checked": [
+    "Brief level(s) [-1, 0, 3] are not in this result -- not checked.",
+    "Doors and wet-area adjacency/stacking: no fields in the return contract (schema 1.0).",
+    "Doors inside units, and whether every room can be reached: not checked.",
+    "Measurements are taken as reported by the generator; outlines are not re-measured."
+  ],
+  "fail_count": 0,
+  "warning_count": 2,
+  "passed": true,
+  "requires_architect_review": true,
+  "review_reasons": [
+    "2 warning(s) against estimated rules or brief deviations.",
+    "The generator reported 24 warning(s).",
+    "The Design Brief itself is flagged for architect review."
+  ]
+}

@@ -157,5 +157,6 @@
   "notes": [
     "Massing model only: no balconies, facade design, materials or roof design. Side walls are blank party walls; the underground level is not modelled."
   ],
+  "light_wells": [],
   "height_m": 14.4
 }

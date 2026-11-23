@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="692" viewBox="0 0 900 692" font-family="Arial, Helvetica, sans-serif">
+<rect width="900" height="692" fill="#ffffff"/>
+<text x="30" y="34" font-size="18" fill="#0c4a2c">CASA-MAA-005 — isometric view (massing model)</text>
+<polygon points="143.9,392.6 492.8,594.0 702.1,473.2 353.2,271.8" fill="#f1f4f1" stroke="#9aa8a0" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="143.9,392.6 492.8,594.0 492.8,536.0 143.9,334.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="492.8,594.0 646.2,505.4 646.2,447.4 492.8,536.0" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="228.7,427.0 275.3,454.0 275.3,431.4 228.7,404.5" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="154.5,384.2 179.5,398.6 179.5,376.1 154.5,361.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="195.1,407.6 220.1,422.1 220.1,399.5 195.1,385.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="325.5,482.9 359.4,502.5 359.4,480.0 325.5,460.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="378.4,513.5 406.7,529.8 406.7,507.2 378.4,490.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="425.8,540.8 481.0,572.7 481.0,550.1 425.8,518.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="653.2" y="479.4" font-size="10" text-anchor="start" fill="#55635b">Level 0 · homes</text>
+<polygon points="143.9,334.6 492.8,536.0 492.8,478.0 143.9,276.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="492.8,536.0 646.2,447.4 646.2,389.4 492.8,478.0" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="228.7,369.0 275.3,396.0 275.3,373.4 228.7,346.5" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="154.5,326.2 179.5,340.6 179.5,318.1 154.5,303.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="195.1,349.6 220.1,364.1 220.1,341.5 195.1,327.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="325.5,424.9 359.4,444.5 359.4,422.0 325.5,402.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="378.4,455.5 406.7,471.8 406.7,449.2 378.4,432.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="425.8,482.8 481.0,514.7 481.0,492.1 425.8,460.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="653.2" y="421.4" font-size="10" text-anchor="start" fill="#55635b">Level 1 · homes</text>
+<polygon points="143.9,276.6 492.8,478.0 492.8,420.0 143.9,218.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="492.8,478.0 646.2,389.4 646.2,331.4 492.8,420.0" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="228.7,311.0 275.3,338.0 275.3,315.4 228.7,288.5" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="154.5,268.2 179.5,282.6 179.5,260.1 154.5,245.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="195.1,291.6 220.1,306.1 220.1,283.5 195.1,269.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="325.5,366.9 359.4,386.5 359.4,364.0 325.5,344.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="378.4,397.5 406.7,413.8 406.7,391.2 378.4,374.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="425.8,424.8 481.0,456.7 481.0,434.1 425.8,402.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="653.2" y="363.4" font-size="10" text-anchor="start" fill="#55635b">Level 2 · homes</text>
+<polygon points="143.9,218.6 492.8,420.0 492.8,362.0 143.9,160.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="492.8,420.0 646.2,331.4 646.2,273.4 492.8,362.0" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="228.7,253.0 275.3,280.0 275.3,257.4 228.7,230.5" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="154.5,210.2 179.5,224.6 179.5,202.1 154.5,187.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="195.1,233.6 220.1,248.1 220.1,225.5 195.1,211.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="325.5,308.9 359.4,328.5 359.4,306.0 325.5,286.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="378.4,339.5 406.7,355.8 406.7,333.2 378.4,316.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="425.8,366.8 481.0,398.7 481.0,376.1 425.8,344.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="653.2" y="305.4" font-size="10" text-anchor="start" fill="#55635b">Level 3 · homes</text>
+<polygon points="143.9,160.6 492.8,362.0 646.2,273.4 297.4,72.0" fill="#eef3ef" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="134.9" y1="392.6" x2="134.9" y2="160.6" stroke="#55635b" stroke-width="0.7"/>
+<text x="129.9" y="279.6" font-size="10" text-anchor="end" fill="#55635b">14.4 m</text>
+<text x="310.4" y="509.3" font-size="10" text-anchor="end" fill="#55635b">25 m</text>
+<text x="577.5" y="564.7" font-size="10" text-anchor="start" fill="#55635b">11 m</text>
+<text x="248.0" y="493.1" font-size="11" text-anchor="end" fill="#0c4a2c" font-weight="bold">STREET</text>
+<rect x="30" y="630" width="14" height="10" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="50" y="640" font-size="11" fill="#55635b">floor with a generated plan</text>
+<rect x="245" y="630" width="14" height="10" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="265" y="640" font-size="11" fill="#55635b">commercial floor (no layout)</text>
+<rect x="460" y="630" width="14" height="10" fill="#fbf6e3" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="480" y="640" font-size="11" fill="#55635b">floor without a layout</text>
+<rect x="675" y="630" width="14" height="10" fill="#cfe3f5" stroke="#2f86d0"/>
+<text x="695" y="640" font-size="11" fill="#55635b">window</text>
+<text x="30" y="664" font-size="10.5" fill="#55635b">• Massing model only: no balconies, facade design, materials or roof design. Side walls are blank party walls; the underground level is not modelled.</text>
+</svg>

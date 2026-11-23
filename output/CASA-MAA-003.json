@@ -1,6 +1,6 @@
 {
   "project": "Dar.AI — Feasibility Engine",
-  "generated_at": "2026-11-13T15:19:48.483335+00:00",
+  "generated_at": "2026-11-23T13:09:36.072596+00:00",
   "plot": {
     "plot_id": "CASA-MAA-003",
     "city": "Casablanca",
@@ -133,5 +133,11 @@
     "overall_readiness": "estimated",
     "limitations": [],
     "explanation": "24 units across 4 levels (1695.2m² total GFA). The ground floor is fully commercial (960m² gross, including the stair core and entrance for the flats above) and has no flats. Some inputs behind this unit mix are 'estimated' rather than fully validated market data — treat unit counts as indicative."
+  },
+  "plan_adjustment": {
+    "calculated_total_units": 24,
+    "plan_total_units": 24,
+    "added_by_the_plan": [],
+    "explanation": "The floor plan adds no flat."
   }
 }

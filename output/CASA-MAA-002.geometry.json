@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-002",
-  "brief_schema_version": "1.6",
+  "brief_schema_version": "1.8",
   "is_illustrative_sample": false,
   "generator": {
-    "name": "dar_ai.floorplan_generator (landing-access template, blocks + rooms)",
-    "version": "0.3"
+    "name": "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms)",
+    "version": "0.4"
   },
-  "generated_at": "2026-11-13T15:40:34+00:00",
+  "generated_at": "2026-11-23T13:08:48+00:00",
   "levels": [
     {
       "level": 1,
@@ -651,12 +651,115 @@
               13.75
             ]
           ]
+        },
+        {
+          "unit_id": "L1-U05",
+          "typology_id": "studio",
+          "net_area_m2": 46.3,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 2.05,
+          "depth_from_facade_m": 5.679,
+          "rooms": [
+            {
+              "room_type": "main_room",
+              "area_m2": 30.81,
+              "min_width_m": 3.779,
+              "has_facade_opening": true,
+              "window_area_m2": 5.14,
+              "outline": [
+                [
+                  9.273,
+                  9.971
+                ],
+                [
+                  17.427,
+                  9.971
+                ],
+                [
+                  17.427,
+                  13.75
+                ],
+                [
+                  9.273,
+                  13.75
+                ]
+              ]
+            },
+            {
+              "room_type": "kitchen_open",
+              "area_m2": 11.92,
+              "min_width_m": 1.9,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  9.273,
+                  8.071
+                ],
+                [
+                  15.549,
+                  8.071
+                ],
+                [
+                  15.549,
+                  9.971
+                ],
+                [
+                  9.273,
+                  9.971
+                ]
+              ]
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.778,
+              "has_facade_opening": false,
+              "window_area_m2": 0.0,
+              "outline": [
+                [
+                  15.649,
+                  8.071
+                ],
+                [
+                  17.427,
+                  8.071
+                ],
+                [
+                  17.427,
+                  9.871
+                ],
+                [
+                  15.649,
+                  9.871
+                ]
+              ]
+            }
+          ],
+          "outline": [
+            [
+              9.273,
+              8.071
+            ],
+            [
+              17.427,
+              8.071
+            ],
+            [
+              17.427,
+              13.75
+            ],
+            [
+              9.273,
+              13.75
+            ]
+          ]
         }
       ],
       "overlaps": [],
       "unplaced_units": [],
       "warnings": [
-        "Unassigned common area: 51.31 m² of the 336.00 m² floor belongs to no unit, core or landing (the unit program uses 229.43 m²). It is gathered beside the stair; its use (light well, shared space, larger landing) is for the architect to decide.",
+        "Unassigned common area: 2.20 m² of the 336.00 m² floor belongs to no unit, core or circulation.",
         "Entrance doors are assumed at the middle of each unit's wall on the landing. Stair flights are not drawn.",
         "Side walls are treated as blind party walls; daylight comes from the street and the rear.",
         "Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
@@ -664,8 +767,11 @@
         "L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
         "L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
         "L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
-        "L1-U03 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
-        "L1-U04 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed."
+        "L1-U03 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+        "L1-U04 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+        "Leftover 2.20 m²: shaft -- service shaft (ventilation, pipes); not reachable.",
+        "L1-U05 (Studio, 46.30 m²) is ADDED BY THE PLAN in the floor area the unit calculation left over; it is included in the unit counts.",
+        "An unassigned area of 2.20 m² touches no common circulation and cannot be reached (it could serve as a shaft or be added to a flat)."
       ],
       "_layout": {
         "placed": true,
@@ -687,25 +793,40 @@
             7.871
           ]
         ],
-        "unassigned_outlines": [
-          [
-            [
-              9.073,
-              7.871
+        "circulation_kind": "point_access",
+        "circulation_extra_outlines": [],
+        "extra_core_outlines": [],
+        "light_well_outlines": [],
+        "extra_unit_options": [],
+        "common_doors": [
+          {
+            "kind": "stair",
+            "connects": [
+              "circulation",
+              "stair#1"
             ],
-            [
-              17.427,
-              7.871
-            ],
-            [
-              17.427,
-              13.75
-            ],
-            [
-              9.073,
-              13.75
+            "width_m": 0.9,
+            "opening": [
+              [
+                7.373,
+                7.871
+              ],
+              [
+                8.273,
+                7.871
+              ],
+              [
+                8.273,
+                7.871
+              ],
+              [
+                7.373,
+                7.871
+              ]
             ]
-          ],
+          }
+        ],
+        "unassigned_outlines": [
           [
             [
               6.573,
@@ -805,7 +926,7 @@
                 ]
               },
               {
-                "kind": "opening",
+                "kind": "internal",
                 "connects": [
                   "hall#1",
                   "living#1"
@@ -1028,7 +1149,7 @@
                 ]
               },
               {
-                "kind": "opening",
+                "kind": "internal",
                 "connects": [
                   "hall#1",
                   "living#1"
@@ -1335,17 +1456,105 @@
                 "main_room#1"
               ]
             ]
+          },
+          "L1-U05": {
+            "label": "Studio",
+            "row": "rear",
+            "facades": [
+              "rear"
+            ],
+            "width_m": 8.154,
+            "depth_m": 5.679,
+            "door": [
+              9.873,
+              7.871
+            ],
+            "landing_contact_m": 8.154,
+            "room_template": "studio",
+            "partitions_area_m2": 0.37,
+            "windows": [
+              [
+                [
+                  11.516,
+                  13.75
+                ],
+                [
+                  15.184,
+                  13.75
+                ]
+              ]
+            ],
+            "doors": [
+              {
+                "kind": "entrance",
+                "connects": [
+                  "landing",
+                  "kitchen_open#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    9.423,
+                    7.871
+                  ],
+                  [
+                    10.323,
+                    7.871
+                  ],
+                  [
+                    10.323,
+                    8.071
+                  ],
+                  [
+                    9.423,
+                    8.071
+                  ]
+                ]
+              },
+              {
+                "kind": "internal",
+                "connects": [
+                  "kitchen_open#1",
+                  "bathroom#1"
+                ],
+                "width_m": 0.9,
+                "opening": [
+                  [
+                    15.549,
+                    8.521
+                  ],
+                  [
+                    15.649,
+                    8.521
+                  ],
+                  [
+                    15.649,
+                    9.421
+                  ],
+                  [
+                    15.549,
+                    9.421
+                  ]
+                ]
+              }
+            ],
+            "open_connections": [
+              [
+                "kitchen_open#1",
+                "main_room#1"
+              ]
+            ]
           }
         },
         "street_facade": true,
         "rear_facade": true,
         "area_schedule_m2": {
           "floor_plate_m2": 336.0,
-          "units_net_m2": 229.43,
+          "units_net_m2": 275.73,
           "stair_core_m2": 12.5,
           "landing_m2": 15.2,
-          "unassigned_common_area_m2": 51.31,
-          "walls_m2": 27.57
+          "unassigned_common_area_m2": 2.2,
+          "walls_m2": 30.37
         }
       }
     }

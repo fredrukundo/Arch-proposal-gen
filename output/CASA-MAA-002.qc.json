@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-002",
-  "brief_schema_version": "1.6",
+  "brief_schema_version": "1.8",
   "result_schema_version": "1.0",
-  "generator": "dar_ai.floorplan_generator (landing-access template, blocks + rooms) (version 0.3)",
+  "generator": "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms) (version 0.4)",
   "is_illustrative_sample": false,
   "levels_checked": [
     1
   ],
   "findings": [],
   "generator_warnings": [
-    "Level 1: Unassigned common area: 51.31 m² of the 336.00 m² floor belongs to no unit, core or landing (the unit program uses 229.43 m²). It is gathered beside the stair; its use (light well, shared space, larger landing) is for the architect to decide.",
+    "Level 1: Unassigned common area: 2.20 m² of the 336.00 m² floor belongs to no unit, core or circulation.",
     "Level 1: Entrance doors are assumed at the middle of each unit's wall on the landing. Stair flights are not drawn.",
     "Level 1: Side walls are treated as blind party walls; daylight comes from the street and the rear.",
     "Level 1: Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
@@ -18,8 +18,11 @@
     "Level 1: L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
     "Level 1: L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
     "Level 1: L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
-    "Level 1: L1-U03 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 1: L1-U04 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed."
+    "Level 1: L1-U03 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U04 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: Leftover 2.20 m²: shaft -- service shaft (ventilation, pipes); not reachable.",
+    "Level 1: L1-U05 (Studio, 46.30 m²) is ADDED BY THE PLAN in the floor area the unit calculation left over; it is included in the unit counts.",
+    "Level 1: An unassigned area of 2.20 m² touches no common circulation and cannot be reached (it could serve as a shaft or be added to a flat)."
   ],
   "not_checked": [
     "Brief level(s) [-1, 0, 2] are not in this result -- not checked.",
@@ -32,7 +35,7 @@
   "passed": true,
   "requires_architect_review": true,
   "review_reasons": [
-    "The generator reported 10 warning(s).",
+    "The generator reported 13 warning(s).",
     "The Design Brief itself is flagged for architect review."
   ]
 }

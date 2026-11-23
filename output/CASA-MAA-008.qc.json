@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "CASA-MAA-008",
+  "brief_schema_version": "1.8",
+  "result_schema_version": "1.0",
+  "generator": "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms) (version 0.4)",
+  "is_illustrative_sample": false,
+  "levels_checked": [
+    1
+  ],
+  "findings": [
+    {
+      "severity": "warning",
+      "check": "room.window_ratio",
+      "level": 1,
+      "subject": "L1-U01/living#1",
+      "message": "living window area 4.77 m² on 29.06 m² floor = 0.164; the minimum ratio is 0.1667.",
+      "measured": 0.1641,
+      "required": 0.1667,
+      "rule": "daylight_openings.min_window_to_floor_area_ratio",
+      "rule_status": "estimated",
+      "rule_source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)"
+    },
+    {
+      "severity": "warning",
+      "check": "room.window_ratio",
+      "level": 1,
+      "subject": "L1-U02/living#1",
+      "message": "living window area 4.77 m² on 29.06 m² floor = 0.164; the minimum ratio is 0.1667.",
+      "measured": 0.1641,
+      "required": 0.1667,
+      "rule": "daylight_openings.min_window_to_floor_area_ratio",
+      "rule_status": "estimated",
+      "rule_source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)"
+    }
+  ],
+  "generator_warnings": [
+    "Level 1: Corridor layout (double-loaded): units open onto a corridor, not a stair landing. The corridor has no window: it needs artificial light and ventilation.",
+    "Level 1: Unassigned common area: 3.62 m² of the 680.00 m² floor belongs to no unit, core or corridor (the unit program uses 475.39 m²); its use is for the architect to decide.",
+    "Level 1: Entrance doors are placed on each unit's corridor wall, as close to the nearest stair as the door allows. Stair flights are not drawn.",
+    "Level 1: Side walls are treated as blind party walls; daylight comes from the street and the rear.",
+    "Level 1: Walls between units and around the corridor use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
+    "Level 1: Light wells: the corridor is narrowed to 1.4 m and the spare 2.72 m of the corridor zone becomes 4 light well(s) open to the sky (66.81 m², 2.52 m wide); the flats on that side cross it by a 1.4 m entry link. Kitchens, bathrooms and WCs facing a well get a window onto it. The minimum well width (daylight_openings.light_well_min_width_m) is an estimated Dar.AI assumption; Moroccan rules on light wells must be checked.",
+    "Level 1: Proposed floor plate: the footprint is fixed by CES at 680 m² but zoning gives no shape. The plan uses the full 34 m street frontage and a reduced depth of 20 m (unit_placement.ces_footprint_shape, an estimated Dar.AI assumption).",
+    "Level 1: L1-U01 Living room: the facade wall is too short for a window of 4.84 m² (4.77 m² drawn).",
+    "Level 1: L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U02 Living room: the facade wall is too short for a window of 4.84 m² (4.77 m² drawn).",
+    "Level 1: L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U03: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U04: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U05 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U05: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
+    "Level 1: L1-U06 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U07 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U08 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: Leftover 3.62 m²: shaft -- service shaft (ventilation, pipes); not reachable."
+  ],
+  "not_checked": [
+    "Brief level(s) [-1, 0, 2] are not in this result -- not checked.",
+    "Doors and wet-area adjacency/stacking: no fields in the return contract (schema 1.0).",
+    "Doors inside units, and whether every room can be reached: not checked.",
+    "Measurements are taken as reported by the generator; outlines are not re-measured."
+  ],
+  "fail_count": 0,
+  "warning_count": 2,
+  "passed": true,
+  "requires_architect_review": true,
+  "review_reasons": [
+    "2 warning(s) against estimated rules or brief deviations.",
+    "The generator reported 19 warning(s).",
+    "The Design Brief itself is flagged for architect review."
+  ]
+}
