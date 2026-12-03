@@ -110,5 +110,9 @@ are still `estimated`, awaiting an architect's confirmation:
   existing minimums in `rules.room_rules` apply (bedroom, living, separate
   kitchen, bathroom). The main room, the toilet and an open kitchen counter
   have no minimum in the rule library, and none was invented.
-- **Sale's unit types** (`apartment_A`, `apartment_B`, `penthouse`) have no
-  room list in this rule set; their briefs are flagged.
+- **Sale's unit types** (decision 2026-11-23, Bucket 16, `estimated`):
+  `apartment_A` takes the Type A list above (same as `apartment_1BR`);
+  `apartment_B` takes the Type B list (living room, 2 bedrooms, 2
+  bathrooms, 1 WC for the third small wet room, closed kitchen; the
+  bathrooms are grouped on a shaft, not drawn en-suite). `penthouse` has no
+  drawing and no room list; its briefs are flagged.
