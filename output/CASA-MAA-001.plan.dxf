@@ -35,7 +35,7 @@ $EXTMIN
  10
 -1.461630434782609
  20
--9.247760869565216
+-8.527760869565217
  30
 0.0
   9
@@ -493,19 +493,19 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461368.547403739
+2461368.576854908
   9
 $TDUCREATE
  40
-2461368.547403739
+2461368.576854908
   9
 $TDUPDATE
  40
-2461368.547404514
+2461368.576855313
   9
 $TDUUPDATE
  40
-2461368.547404514
+2461368.576855313
   9
 $TDINDWG
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-190
+1E0
   9
 $SURFTAB1
  70
@@ -933,7 +933,7 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{7a58e467-7c90-4500-bf58-70e6e2e4d595}
+{1ec822f7-6dbf-4f68-a31e-062f5663468e}
   9
 $VERSIONGUID
   2
@@ -1589,7 +1589,7 @@ AcCmTransparency
   0
 LAYER
   5
-79
+77
 330
 2
 100
@@ -1621,7 +1621,7 @@ AcCmTransparency
   0
 LAYER
   5
-B4
+BE
 330
 2
 100
@@ -1653,7 +1653,7 @@ AcCmTransparency
   0
 LAYER
   5
-103
+127
 330
 2
 100
@@ -1685,7 +1685,7 @@ AcCmTransparency
   0
 LAYER
   5
-11E
+14E
 330
 2
 100
@@ -1717,7 +1717,7 @@ AcCmTransparency
   0
 LAYER
   5
-137
+177
 330
 2
 100
@@ -1749,7 +1749,7 @@ AcCmTransparency
   0
 LAYER
   5
-161
+1B1
 330
 2
 100
@@ -1781,7 +1781,7 @@ AcCmTransparency
   0
 LAYER
   5
-169
+1B9
 330
 2
 100
@@ -1813,7 +1813,7 @@ AcCmTransparency
   0
 LAYER
   5
-171
+1C1
 330
 2
 100
@@ -1845,7 +1845,7 @@ AcCmTransparency
   0
 LAYER
   5
-180
+1D0
 330
 2
 100
@@ -2289,7 +2289,7 @@ AcDbMText
  10
 0.0
  20
--9.12
+-8.4
  30
 0.0
  40
@@ -2325,7 +2325,7 @@ AcDbMText
  10
 0.0
  20
--8.76
+-8.040000000000001
  30
 0.0
  40
@@ -2361,78 +2361,6 @@ AcDbMText
  10
 0.0
  20
--8.4
- 30
-0.0
- 40
-0.18
- 41
-22.21826086956521
- 46
-0.1277608695652174
- 71
-     1
- 72
-     1
-  1
-- L1-U02 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.
-  7
-Default
- 73
-     1
- 44
-1.0
-  0
-MTEXT
-  5
-69
-330
-1F
-100
-AcDbEntity
-  8
-text
-100
-AcDbMText
- 10
-0.0
- 20
--8.040000000000001
- 30
-0.0
- 40
-0.18
- 41
-22.21826086956521
- 46
-0.1277608695652174
- 71
-     1
- 72
-     1
-  1
-- L1-U01 (Studio): no window in Bathroom -- a ventilation shaft or mechanical ventilation is needed.
-  7
-Default
- 73
-     1
- 44
-1.0
-  0
-MTEXT
-  5
-6A
-330
-1F
-100
-AcDbEntity
-  8
-text
-100
-AcDbMText
- 10
-0.0
- 20
 -7.680000000000001
  30
 0.0
@@ -2457,7 +2385,7 @@ Default
   0
 MTEXT
   5
-6B
+69
 330
 1F
 100
@@ -2493,7 +2421,7 @@ Default
   0
 MTEXT
   5
-6C
+6A
 330
 1F
 100
@@ -2511,7 +2439,7 @@ AcDbMText
  40
 0.18
  41
-23.48021739130434
+39.98543478260869
  46
 0.1277608695652174
  71
@@ -2519,7 +2447,7 @@ AcDbMText
  72
      1
   1
-- Entrance doors are assumed at the middle of each unit's wall on the landing. Stair flights are not drawn.
+- Entrance doors start at the middle of each unit's wall on the landing and may move along it where the room layout needs (travel distance re-measured). Stair flights are not drawn.
   7
 Default
  73
@@ -2529,7 +2457,7 @@ Default
   0
 MTEXT
   5
-6D
+6B
 330
 1F
 100
@@ -2565,7 +2493,7 @@ Default
   0
 MTEXT
   5
-6E
+6C
 330
 1F
 100
@@ -2601,7 +2529,7 @@ Default
   0
 MTEXT
   5
-6F
+6D
 330
 1F
 100
@@ -2637,7 +2565,7 @@ Default
   0
 MTEXT
   5
-70
+6E
 330
 1F
 100
@@ -2673,7 +2601,7 @@ Default
   0
 MTEXT
   5
-71
+6F
 330
 1F
 100
@@ -2709,7 +2637,7 @@ Default
   0
 MTEXT
   5
-72
+70
 330
 1F
 100
@@ -2745,7 +2673,7 @@ Default
   0
 MTEXT
   5
-73
+71
 330
 1F
 100
@@ -2781,7 +2709,7 @@ Default
   0
 MTEXT
   5
-74
+72
 330
 1F
 100
@@ -2817,7 +2745,7 @@ Default
   0
 MTEXT
   5
-75
+73
 330
 1F
 100
@@ -2853,7 +2781,7 @@ Default
   0
 MTEXT
   5
-76
+74
 330
 1F
 100
@@ -2889,7 +2817,7 @@ Default
   0
 MTEXT
   5
-77
+75
 330
 1F
 100
@@ -2925,7 +2853,7 @@ Default
   0
 MTEXT
   5
-78
+76
 330
 1F
 100
@@ -2961,91 +2889,91 @@ Default
   0
 MTEXT
   5
+78
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbMText
+ 10
+16.37
+ 20
+5.35
+ 30
+0.0
+ 40
+0.15
+ 41
+1.0875
+ 46
+0.0632608695652174
+ 71
+     5
+ 72
+     1
+  1
+4.80
+  7
+Default
+ 11
+6.123233995736766E-17
+ 21
+1.0
+ 31
+0.0
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
+79
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbMText
+ 10
+16.37
+ 20
+1.550000000000001
+ 30
+0.0
+ 40
+0.15
+ 41
+1.080978260869565
+ 46
+0.0632608695652174
+ 71
+     5
+ 72
+     1
+  1
+2.60
+  7
+Default
+ 11
+6.123233995736766E-17
+ 21
+1.0
+ 31
+0.0
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
 7A
-330
-1F
-100
-AcDbEntity
-  8
-dimensions
-100
-AcDbMText
- 10
-16.37
- 20
-4.949999999999999
- 30
-0.0
- 40
-0.15
- 41
-1.076086956521739
- 46
-0.0632608695652174
- 71
-     5
- 72
-     1
-  1
-5.60
-  7
-Default
- 11
-6.123233995736766E-17
- 21
-1.0
- 31
-0.0
- 73
-     1
- 44
-1.0
-  0
-MTEXT
-  5
-7B
-330
-1F
-100
-AcDbEntity
-  8
-dimensions
-100
-AcDbMText
- 10
-16.37
- 20
-1.15
- 30
-0.0
- 40
-0.15
- 41
-1.048369565217391
- 46
-0.0632608695652174
- 71
-     5
- 72
-     1
-  1
-1.80
-  7
-Default
- 11
-6.123233995736766E-17
- 21
-1.0
- 31
-0.0
- 73
-     1
- 44
-1.0
-  0
-MTEXT
-  5
-7C
 330
 1F
 100
@@ -3087,6 +3015,90 @@ Default
   0
 MTEXT
   5
+7B
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbMText
+ 10
+-0.7300000000000004
+ 20
+5.35
+ 30
+0.0
+ 40
+0.15
+ 41
+1.0875
+ 46
+0.0632608695652174
+ 71
+     5
+ 72
+     1
+  1
+4.80
+  7
+Default
+ 11
+6.123233995736766E-17
+ 21
+1.0
+ 31
+0.0
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
+7C
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbMText
+ 10
+-0.73
+ 20
+1.55
+ 30
+0.0
+ 40
+0.15
+ 41
+1.080978260869565
+ 46
+0.0632608695652174
+ 71
+     5
+ 72
+     1
+  1
+2.60
+  7
+Default
+ 11
+6.123233995736766E-17
+ 21
+1.0
+ 31
+0.0
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
 7D
 330
 1F
@@ -3097,15 +3109,15 @@ dimensions
 100
 AcDbMText
  10
--0.7299999999999995
+13.925
  20
-4.949999999999999
+8.73
  30
 0.0
  40
 0.15
  41
-1.076086956521739
+1.079347826086956
  46
 0.0632608695652174
  71
@@ -3113,15 +3125,9 @@ AcDbMText
  72
      1
   1
-5.60
+3.65
   7
 Default
- 11
-6.123233995736766E-17
- 21
-1.0
- 31
-0.0
  73
      1
  44
@@ -3139,9 +3145,9 @@ dimensions
 100
 AcDbMText
  10
--0.73
+11.101
  20
-1.15
+8.73
  30
 0.0
  40
@@ -3158,12 +3164,6 @@ AcDbMText
 1.80
   7
 Default
- 11
-6.123233995736766E-17
- 21
-1.0
- 31
-0.0
  73
      1
  44
@@ -3172,42 +3172,6 @@ Default
 MTEXT
   5
 7F
-330
-1F
-100
-AcDbEntity
-  8
-dimensions
-100
-AcDbMText
- 10
-12.976
- 20
-8.73
- 30
-0.0
- 40
-0.15
- 41
-1.079347826086956
- 46
-0.0608152173913043
- 71
-     5
- 72
-     1
-  1
-5.55
-  7
-Default
- 73
-     1
- 44
-1.0
-  0
-MTEXT
-  5
-80
 330
 1F
 100
@@ -3243,7 +3207,7 @@ Default
   0
 MTEXT
   5
-81
+80
 330
 1F
 100
@@ -3279,6 +3243,42 @@ Default
   0
 MTEXT
   5
+81
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbMText
+ 10
+4.899
+ 20
+8.73
+ 30
+0.0
+ 40
+0.15
+ 41
+1.048369565217391
+ 46
+0.0632608695652174
+ 71
+     5
+ 72
+     1
+  1
+1.80
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
 82
 330
 1F
@@ -3289,7 +3289,7 @@ dimensions
 100
 AcDbMText
  10
-3.025
+2.075
  20
 8.73
  30
@@ -3299,13 +3299,13 @@ AcDbMText
  41
 1.079347826086956
  46
-0.0608152173913043
+0.0632608695652174
  71
      5
  72
      1
   1
-5.55
+3.65
   7
 Default
  73
@@ -3361,7 +3361,7 @@ dimensions
 100
 AcDbMText
  10
-14.861
+14.726
  20
 -0.3700000000000001
  30
@@ -3369,7 +3369,7 @@ AcDbMText
  40
 0.15
  41
-1.05
+1.084239130434782
  46
 0.0632608695652174
  71
@@ -3377,7 +3377,7 @@ AcDbMText
  72
      1
   1
-1.78
+2.05
   7
 Default
  73
@@ -3397,7 +3397,7 @@ dimensions
 100
 AcDbMText
  10
-12.037
+12.851
  20
 -0.3700000000000001
  30
@@ -3405,7 +3405,7 @@ AcDbMText
  40
 0.15
  41
-1.076086956521739
+1.048369565217391
  46
 0.0632608695652174
  71
@@ -3413,7 +3413,7 @@ AcDbMText
  72
      1
   1
-3.67
+1.50
   7
 Default
  73
@@ -3424,6 +3424,42 @@ Default
 MTEXT
   5
 86
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbMText
+ 10
+11.101
+ 20
+-0.3700000000000001
+ 30
+0.0
+ 40
+0.15
+ 41
+1.048369565217391
+ 46
+0.0632608695652174
+ 71
+     5
+ 72
+     1
+  1
+1.80
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
+87
 330
 1F
 100
@@ -3459,42 +3495,6 @@ Default
   0
 MTEXT
   5
-87
-330
-1F
-100
-AcDbEntity
-  8
-dimensions
-100
-AcDbMText
- 10
-3.964
- 20
--0.3700000000000001
- 30
-0.0
- 40
-0.15
- 41
-1.076086956521739
- 46
-0.0632608695652174
- 71
-     5
- 72
-     1
-  1
-3.67
-  7
-Default
- 73
-     1
- 44
-1.0
-  0
-MTEXT
-  5
 88
 330
 1F
@@ -3505,7 +3505,7 @@ dimensions
 100
 AcDbMText
  10
-1.139
+4.899
  20
 -0.3700000000000001
  30
@@ -3513,7 +3513,7 @@ AcDbMText
  40
 0.15
  41
-1.05
+1.048369565217391
  46
 0.0632608695652174
  71
@@ -3521,7 +3521,7 @@ AcDbMText
  72
      1
   1
-1.78
+1.80
   7
 Default
  73
@@ -3529,7 +3529,7 @@ Default
  44
 1.0
   0
-LINE
+MTEXT
   5
 89
 330
@@ -3539,21 +3539,33 @@ AcDbEntity
   8
 dimensions
 100
-AcDbLine
+AcDbMText
  10
-16.43
+3.149
  20
-8.0
+-0.3700000000000001
  30
 0.0
- 11
-16.67
- 21
-8.0
- 31
-0.0
+ 40
+0.15
+ 41
+1.048369565217391
+ 46
+0.0632608695652174
+ 71
+     5
+ 72
+     1
+  1
+1.50
+  7
+Default
+ 73
+     1
+ 44
+1.0
   0
-LINE
+MTEXT
   5
 8A
 330
@@ -3563,19 +3575,31 @@ AcDbEntity
   8
 dimensions
 100
-AcDbLine
+AcDbMText
  10
-16.43
+1.274
  20
-7.75
+-0.3700000000000001
  30
 0.0
- 11
-16.67
- 21
-7.75
- 31
-0.0
+ 40
+0.15
+ 41
+1.084239130434782
+ 46
+0.0632608695652174
+ 71
+     5
+ 72
+     1
+  1
+2.05
+  7
+Default
+ 73
+     1
+ 44
+1.0
   0
 LINE
   5
@@ -3591,13 +3615,13 @@ AcDbLine
  10
 16.43
  20
-2.15
+8.0
  30
 0.0
  11
 16.67
  21
-2.15
+8.0
  31
 0.0
   0
@@ -3615,13 +3639,13 @@ AcDbLine
  10
 16.43
  20
-2.05
+7.75
  30
 0.0
  11
 16.67
  21
-2.05
+7.75
  31
 0.0
   0
@@ -3639,6 +3663,54 @@ AcDbLine
  10
 16.43
  20
+2.95
+ 30
+0.0
+ 11
+16.67
+ 21
+2.95
+ 31
+0.0
+  0
+LINE
+  5
+8E
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+16.43
+ 20
+2.85
+ 30
+0.0
+ 11
+16.67
+ 21
+2.85
+ 31
+0.0
+  0
+LINE
+  5
+8F
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+16.43
+ 20
 0.25
  30
 0.0
@@ -3651,7 +3723,7 @@ AcDbLine
   0
 LINE
   5
-8E
+90
 330
 1F
 100
@@ -3675,54 +3747,6 @@ AcDbLine
   0
 LINE
   5
-8F
-330
-1F
-100
-AcDbEntity
-  8
-dimensions
-100
-AcDbLine
- 10
-16.55
- 20
-0.0
- 30
-0.0
- 11
-16.55
- 21
-8.0
- 31
-0.0
-  0
-LINE
-  5
-90
-330
-1F
-100
-AcDbEntity
-  8
-dimensions
-100
-AcDbLine
- 10
--1.37
- 20
-8.0
- 30
-0.0
- 11
--1.13
- 21
-8.0
- 31
-0.0
-  0
-LINE
-  5
 91
 330
 1F
@@ -3733,15 +3757,15 @@ dimensions
 100
 AcDbLine
  10
--1.37
+16.55
  20
 0.0
  30
 0.0
  11
--1.13
+16.55
  21
-0.0
+8.0
  31
 0.0
   0
@@ -3757,13 +3781,13 @@ dimensions
 100
 AcDbLine
  10
--1.25
+-1.37
  20
-0.0
+8.0
  30
 0.0
  11
--1.25
+-1.13
  21
 8.0
  31
@@ -3781,15 +3805,15 @@ dimensions
 100
 AcDbLine
  10
--0.67
+-1.37
  20
-8.0
+0.0
  30
 0.0
  11
--0.43
+-1.13
  21
-8.0
+0.0
  31
 0.0
   0
@@ -3805,15 +3829,15 @@ dimensions
 100
 AcDbLine
  10
--0.67
+-1.25
  20
-7.75
+0.0
  30
 0.0
  11
--0.43
+-1.25
  21
-7.75
+8.0
  31
 0.0
   0
@@ -3831,13 +3855,13 @@ AcDbLine
  10
 -0.67
  20
-2.15
+8.0
  30
 0.0
  11
 -0.43
  21
-2.15
+8.0
  31
 0.0
   0
@@ -3855,13 +3879,13 @@ AcDbLine
  10
 -0.67
  20
-2.05
+7.75
  30
 0.0
  11
 -0.43
  21
-2.05
+7.75
  31
 0.0
   0
@@ -3879,13 +3903,13 @@ AcDbLine
  10
 -0.67
  20
-0.25
+2.95
  30
 0.0
  11
 -0.43
  21
-0.25
+2.95
  31
 0.0
   0
@@ -3903,6 +3927,54 @@ AcDbLine
  10
 -0.67
  20
+2.85
+ 30
+0.0
+ 11
+-0.43
+ 21
+2.85
+ 31
+0.0
+  0
+LINE
+  5
+99
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+-0.67
+ 20
+0.25
+ 30
+0.0
+ 11
+-0.43
+ 21
+0.25
+ 31
+0.0
+  0
+LINE
+  5
+9A
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+-0.67
+ 20
 0.0
  30
 0.0
@@ -3915,7 +3987,7 @@ AcDbLine
   0
 LINE
   5
-99
+9B
 330
 1F
 100
@@ -3939,54 +4011,6 @@ AcDbLine
   0
 LINE
   5
-9A
-330
-1F
-100
-AcDbEntity
-  8
-dimensions
-100
-AcDbLine
- 10
-16.0
- 20
-8.43
- 30
-0.0
- 11
-16.0
- 21
-8.67
- 31
-0.0
-  0
-LINE
-  5
-9B
-330
-1F
-100
-AcDbEntity
-  8
-dimensions
-100
-AcDbLine
- 10
-15.75
- 20
-8.43
- 30
-0.0
- 11
-15.75
- 21
-8.67
- 31
-0.0
-  0
-LINE
-  5
 9C
 330
 1F
@@ -3997,13 +4021,13 @@ dimensions
 100
 AcDbLine
  10
-10.201
+16.0
  20
 8.43
  30
 0.0
  11
-10.201
+16.0
  21
 8.67
  31
@@ -4021,13 +4045,13 @@ dimensions
 100
 AcDbLine
  10
-10.001
+15.75
  20
 8.43
  30
 0.0
  11
-10.001
+15.75
  21
 8.67
  31
@@ -4045,13 +4069,13 @@ dimensions
 100
 AcDbLine
  10
-8.499
+12.101
  20
 8.43
  30
 0.0
  11
-8.499
+12.101
  21
 8.67
  31
@@ -4069,13 +4093,13 @@ dimensions
 100
 AcDbLine
  10
-5.999
+12.001
  20
 8.43
  30
 0.0
  11
-5.999
+12.001
  21
 8.67
  31
@@ -4093,13 +4117,13 @@ dimensions
 100
 AcDbLine
  10
-5.799
+10.201
  20
 8.43
  30
 0.0
  11
-5.799
+10.201
  21
 8.67
  31
@@ -4117,13 +4141,13 @@ dimensions
 100
 AcDbLine
  10
-0.25
+10.001
  20
 8.43
  30
 0.0
  11
-0.25
+10.001
  21
 8.67
  31
@@ -4141,13 +4165,13 @@ dimensions
 100
 AcDbLine
  10
-0.0
+8.499
  20
 8.43
  30
 0.0
  11
-0.0
+8.499
  21
 8.67
  31
@@ -4165,15 +4189,15 @@ dimensions
 100
 AcDbLine
  10
-0.0
+5.999
  20
-8.55
+8.43
  30
 0.0
  11
-16.0
+5.999
  21
-8.55
+8.67
  31
 0.0
   0
@@ -4189,15 +4213,15 @@ dimensions
 100
 AcDbLine
  10
-16.0
+5.799
  20
--1.37
+8.43
  30
 0.0
  11
-16.0
+5.799
  21
--1.13
+8.67
  31
 0.0
   0
@@ -4213,15 +4237,15 @@ dimensions
 100
 AcDbLine
  10
-0.0
+3.999
  20
--1.37
+8.43
  30
 0.0
  11
-0.0
+3.999
  21
--1.13
+8.67
  31
 0.0
   0
@@ -4237,15 +4261,15 @@ dimensions
 100
 AcDbLine
  10
-0.0
+3.899
  20
--1.25
+8.43
  30
 0.0
  11
-16.0
+3.899
  21
--1.25
+8.67
  31
 0.0
   0
@@ -4261,15 +4285,15 @@ dimensions
 100
 AcDbLine
  10
-16.0
+0.25
  20
--0.67
+8.43
  30
 0.0
  11
-16.0
+0.25
  21
--0.43
+8.67
  31
 0.0
   0
@@ -4285,15 +4309,15 @@ dimensions
 100
 AcDbLine
  10
-15.75
+0.0
  20
--0.67
+8.43
  30
 0.0
  11
-15.75
+0.0
  21
--0.43
+8.67
  31
 0.0
   0
@@ -4309,15 +4333,15 @@ dimensions
 100
 AcDbLine
  10
-13.972
+0.0
  20
--0.67
+8.55
  30
 0.0
  11
-13.972
+16.0
  21
--0.43
+8.55
  31
 0.0
   0
@@ -4333,15 +4357,15 @@ dimensions
 100
 AcDbLine
  10
-13.872
+16.0
  20
--0.67
+-1.37
  30
 0.0
  11
-13.872
+16.0
  21
--0.43
+-1.13
  31
 0.0
   0
@@ -4357,15 +4381,15 @@ dimensions
 100
 AcDbLine
  10
-10.201
+0.0
  20
--0.67
+-1.37
  30
 0.0
  11
-10.201
+0.0
  21
--0.43
+-1.13
  31
 0.0
   0
@@ -4381,15 +4405,15 @@ dimensions
 100
 AcDbLine
  10
-10.001
+0.0
  20
--0.67
+-1.25
  30
 0.0
  11
-10.001
+16.0
  21
--0.43
+-1.25
  31
 0.0
   0
@@ -4405,13 +4429,13 @@ dimensions
 100
 AcDbLine
  10
-5.999
+16.0
  20
 -0.67
  30
 0.0
  11
-5.999
+16.0
  21
 -0.43
  31
@@ -4429,13 +4453,13 @@ dimensions
 100
 AcDbLine
  10
-5.799
+15.75
  20
 -0.67
  30
 0.0
  11
-5.799
+15.75
  21
 -0.43
  31
@@ -4453,13 +4477,13 @@ dimensions
 100
 AcDbLine
  10
-2.128
+13.701
  20
 -0.67
  30
 0.0
  11
-2.128
+13.701
  21
 -0.43
  31
@@ -4477,13 +4501,13 @@ dimensions
 100
 AcDbLine
  10
-2.028
+13.601
  20
 -0.67
  30
 0.0
  11
-2.028
+13.601
  21
 -0.43
  31
@@ -4501,6 +4525,246 @@ dimensions
 100
 AcDbLine
  10
+12.101
+ 20
+-0.67
+ 30
+0.0
+ 11
+12.101
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+B2
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+12.001
+ 20
+-0.67
+ 30
+0.0
+ 11
+12.001
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+B3
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+10.201
+ 20
+-0.67
+ 30
+0.0
+ 11
+10.201
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+B4
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+10.001
+ 20
+-0.67
+ 30
+0.0
+ 11
+10.001
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+B5
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+5.999
+ 20
+-0.67
+ 30
+0.0
+ 11
+5.999
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+B6
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+5.799
+ 20
+-0.67
+ 30
+0.0
+ 11
+5.799
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+B7
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+3.999
+ 20
+-0.67
+ 30
+0.0
+ 11
+3.999
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+B8
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+3.899
+ 20
+-0.67
+ 30
+0.0
+ 11
+3.899
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+B9
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+2.399
+ 20
+-0.67
+ 30
+0.0
+ 11
+2.399
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+BA
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
+2.299
+ 20
+-0.67
+ 30
+0.0
+ 11
+2.299
+ 21
+-0.43
+ 31
+0.0
+  0
+LINE
+  5
+BB
+330
+1F
+100
+AcDbEntity
+  8
+dimensions
+100
+AcDbLine
+ 10
 0.25
  20
 -0.67
@@ -4515,7 +4779,7 @@ AcDbLine
   0
 LINE
   5
-B2
+BC
 330
 1F
 100
@@ -4539,7 +4803,7 @@ AcDbLine
   0
 LINE
   5
-B3
+BD
 330
 1F
 100
@@ -4563,7 +4827,7 @@ AcDbLine
   0
 POLYLINE
   5
-B5
+BF
 330
 1F
 100
@@ -4583,9 +4847,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-B6
+C0
 330
-B5
+BF
 100
 AcDbEntity
   8
@@ -4603,9 +4867,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-B7
+C1
 330
-B5
+BF
 100
 AcDbEntity
   8
@@ -4623,9 +4887,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-B8
+C2
 330
-B5
+BF
 100
 AcDbEntity
   8
@@ -4643,9 +4907,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-B9
+C3
 330
-B5
+BF
 100
 AcDbEntity
   8
@@ -4663,9 +4927,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-BA
+C4
 330
-B5
+BF
 100
 AcDbEntity
   8
@@ -4683,9 +4947,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-BB
+C5
 330
-B5
+BF
 100
 AcDbEntity
   8
@@ -4703,9 +4967,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-BC
+C6
 330
-B5
+BF
 100
 AcDbEntity
   8
@@ -4723,9 +4987,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-BD
+C7
 330
-B5
+BF
 100
 AcDbEntity
   8
@@ -4733,7 +4997,7 @@ door_swings
   0
 POLYLINE
   5
-BE
+C8
 330
 1F
 100
@@ -4753,9 +5017,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-BF
+C9
 330
-BE
+C8
 100
 AcDbEntity
   8
@@ -4773,9 +5037,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-C0
+CA
 330
-BE
+C8
 100
 AcDbEntity
   8
@@ -4793,9 +5057,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-C1
+CB
 330
-BE
+C8
 100
 AcDbEntity
   8
@@ -4803,7 +5067,7 @@ door_swings
   0
 POLYLINE
   5
-C2
+CC
 330
 1F
 100
@@ -4823,9 +5087,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-C3
+CD
 330
-C2
+CC
 100
 AcDbEntity
   8
@@ -4843,9 +5107,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-C4
+CE
 330
-C2
+CC
 100
 AcDbEntity
   8
@@ -4863,9 +5127,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-C5
+CF
 330
-C2
+CC
 100
 AcDbEntity
   8
@@ -4883,9 +5147,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-C6
+D0
 330
-C2
+CC
 100
 AcDbEntity
   8
@@ -4903,9 +5167,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-C7
+D1
 330
-C2
+CC
 100
 AcDbEntity
   8
@@ -4923,9 +5187,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-C8
+D2
 330
-C2
+CC
 100
 AcDbEntity
   8
@@ -4943,9 +5207,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-C9
+D3
 330
-C2
+CC
 100
 AcDbEntity
   8
@@ -4963,9 +5227,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-CA
+D4
 330
-C2
+CC
 100
 AcDbEntity
   8
@@ -4973,7 +5237,7 @@ door_swings
   0
 POLYLINE
   5
-CB
+D5
 330
 1F
 100
@@ -4993,9 +5257,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-CC
+D6
 330
-CB
+D5
 100
 AcDbEntity
   8
@@ -5013,9 +5277,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-CD
+D7
 330
-CB
+D5
 100
 AcDbEntity
   8
@@ -5033,221 +5297,31 @@ AcDb2dVertex
   0
 SEQEND
   5
-CE
-330
-CB
-100
-AcDbEntity
-  8
-door_swings
-  0
-POLYLINE
-  5
-CF
-330
-1F
-100
-AcDbEntity
-  8
-door_swings
-100
-AcDb2dPolyline
- 66
-     1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  0
-VERTEX
-  5
-D0
-330
-CF
-100
-AcDbEntity
-  8
-door_swings
-100
-AcDbVertex
-100
-AcDb2dVertex
- 10
-14.872
- 20
-1.6
- 30
-0.0
-  0
-VERTEX
-  5
-D1
-330
-CF
-100
-AcDbEntity
-  8
-door_swings
-100
-AcDbVertex
-100
-AcDb2dVertex
- 10
-14.842
- 20
-1.367
- 30
-0.0
-  0
-VERTEX
-  5
-D2
-330
-CF
-100
-AcDbEntity
-  8
-door_swings
-100
-AcDbVertex
-100
-AcDb2dVertex
- 10
-14.752
- 20
-1.15
- 30
-0.0
-  0
-VERTEX
-  5
-D3
-330
-CF
-100
-AcDbEntity
-  8
-door_swings
-100
-AcDbVertex
-100
-AcDb2dVertex
- 10
-14.609
- 20
-0.964
- 30
-0.0
-  0
-VERTEX
-  5
-D4
-330
-CF
-100
-AcDbEntity
-  8
-door_swings
-100
-AcDbVertex
-100
-AcDb2dVertex
- 10
-14.422
- 20
-0.821
- 30
-0.0
-  0
-VERTEX
-  5
-D5
-330
-CF
-100
-AcDbEntity
-  8
-door_swings
-100
-AcDbVertex
-100
-AcDb2dVertex
- 10
-14.205
- 20
-0.731
- 30
-0.0
-  0
-VERTEX
-  5
-D6
-330
-CF
-100
-AcDbEntity
-  8
-door_swings
-100
-AcDbVertex
-100
-AcDb2dVertex
- 10
-13.972
- 20
-0.7
- 30
-0.0
-  0
-SEQEND
-  5
-D7
-330
-CF
-100
-AcDbEntity
-  8
-door_swings
-  0
-POLYLINE
-  5
 D8
 330
-1F
+D5
 100
 AcDbEntity
   8
 door_swings
-100
-AcDb2dPolyline
- 66
-     1
- 10
-0.0
- 20
-0.0
- 30
-0.0
   0
-VERTEX
+POLYLINE
   5
 D9
 330
-D8
+1F
 100
 AcDbEntity
   8
 door_swings
 100
-AcDbVertex
-100
-AcDb2dVertex
+AcDb2dPolyline
+ 66
+     1
  10
-13.972
+0.0
  20
-1.6
+0.0
  30
 0.0
   0
@@ -5255,7 +5329,7 @@ VERTEX
   5
 DA
 330
-D8
+D9
 100
 AcDbEntity
   8
@@ -5265,17 +5339,137 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-14.872
+15.175
  20
-1.6
+1.95
+ 30
+0.0
+  0
+VERTEX
+  5
+DB
+330
+D9
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+14.942
+ 20
+1.981
+ 30
+0.0
+  0
+VERTEX
+  5
+DC
+330
+D9
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+14.725
+ 20
+2.071
+ 30
+0.0
+  0
+VERTEX
+  5
+DD
+330
+D9
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+14.539
+ 20
+2.214
+ 30
+0.0
+  0
+VERTEX
+  5
+DE
+330
+D9
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+14.396
+ 20
+2.4
+ 30
+0.0
+  0
+VERTEX
+  5
+DF
+330
+D9
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+14.306
+ 20
+2.617
+ 30
+0.0
+  0
+VERTEX
+  5
+E0
+330
+D9
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+14.275
+ 20
+2.85
  30
 0.0
   0
 SEQEND
   5
-DB
+E1
 330
-D8
+D9
 100
 AcDbEntity
   8
@@ -5283,7 +5477,7 @@ door_swings
   0
 POLYLINE
   5
-DC
+E2
 330
 1F
 100
@@ -5303,9 +5497,319 @@ AcDb2dPolyline
   0
 VERTEX
   5
-DD
+E3
 330
-DC
+E2
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+15.175
+ 20
+2.85
+ 30
+0.0
+  0
+VERTEX
+  5
+E4
+330
+E2
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+15.175
+ 20
+1.95
+ 30
+0.0
+  0
+SEQEND
+  5
+E5
+330
+E2
+100
+AcDbEntity
+  8
+door_swings
+  0
+POLYLINE
+  5
+E6
+330
+1F
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+VERTEX
+  5
+E7
+330
+E6
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+13.001
+ 20
+2.0
+ 30
+0.0
+  0
+VERTEX
+  5
+E8
+330
+E6
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+12.97
+ 20
+1.767
+ 30
+0.0
+  0
+VERTEX
+  5
+E9
+330
+E6
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+12.88
+ 20
+1.55
+ 30
+0.0
+  0
+VERTEX
+  5
+EA
+330
+E6
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+12.737
+ 20
+1.364
+ 30
+0.0
+  0
+VERTEX
+  5
+EB
+330
+E6
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+12.551
+ 20
+1.221
+ 30
+0.0
+  0
+VERTEX
+  5
+EC
+330
+E6
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+12.334
+ 20
+1.131
+ 30
+0.0
+  0
+VERTEX
+  5
+ED
+330
+E6
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+12.101
+ 20
+1.1
+ 30
+0.0
+  0
+SEQEND
+  5
+EE
+330
+E6
+100
+AcDbEntity
+  8
+door_swings
+  0
+POLYLINE
+  5
+EF
+330
+1F
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+VERTEX
+  5
+F0
+330
+EF
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+12.101
+ 20
+2.0
+ 30
+0.0
+  0
+VERTEX
+  5
+F1
+330
+EF
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+13.001
+ 20
+2.0
+ 30
+0.0
+  0
+SEQEND
+  5
+F2
+330
+EF
+100
+AcDbEntity
+  8
+door_swings
+  0
+POLYLINE
+  5
+F3
+330
+1F
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+VERTEX
+  5
+F4
+330
+F3
 100
 AcDbEntity
   8
@@ -5323,9 +5827,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-DE
+F5
 330
-DC
+F3
 100
 AcDbEntity
   8
@@ -5343,9 +5847,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-DF
+F6
 330
-DC
+F3
 100
 AcDbEntity
   8
@@ -5363,9 +5867,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-E0
+F7
 330
-DC
+F3
 100
 AcDbEntity
   8
@@ -5383,9 +5887,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-E1
+F8
 330
-DC
+F3
 100
 AcDbEntity
   8
@@ -5403,9 +5907,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-E2
+F9
 330
-DC
+F3
 100
 AcDbEntity
   8
@@ -5423,9 +5927,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-E3
+FA
 330
-DC
+F3
 100
 AcDbEntity
   8
@@ -5443,9 +5947,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-E4
+FB
 330
-DC
+F3
 100
 AcDbEntity
   8
@@ -5453,7 +5957,7 @@ door_swings
   0
 POLYLINE
   5
-E5
+FC
 330
 1F
 100
@@ -5473,9 +5977,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-E6
+FD
 330
-E5
+FC
 100
 AcDbEntity
   8
@@ -5493,9 +5997,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-E7
+FE
 330
-E5
+FC
 100
 AcDbEntity
   8
@@ -5513,9 +6017,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-E8
+FF
 330
-E5
+FC
 100
 AcDbEntity
   8
@@ -5523,7 +6027,7 @@ door_swings
   0
 POLYLINE
   5
-E9
+100
 330
 1F
 100
@@ -5543,9 +6047,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-EA
+101
 330
-E9
+100
 100
 AcDbEntity
   8
@@ -5555,17 +6059,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-1.128
+1.725
  20
-1.6
+1.95
  30
 0.0
   0
 VERTEX
   5
-EB
+102
 330
-E9
+100
 100
 AcDbEntity
   8
@@ -5575,17 +6079,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-1.158
+1.492
  20
-1.367
+1.981
  30
 0.0
   0
 VERTEX
   5
-EC
+103
 330
-E9
+100
 100
 AcDbEntity
   8
@@ -5595,17 +6099,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-1.248
+1.275
  20
-1.15
+2.071
  30
 0.0
   0
 VERTEX
   5
-ED
+104
 330
-E9
+100
 100
 AcDbEntity
   8
@@ -5615,17 +6119,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-1.391
+1.088
  20
-0.964
+2.214
  30
 0.0
   0
 VERTEX
   5
-EE
+105
 330
-E9
+100
 100
 AcDbEntity
   8
@@ -5635,17 +6139,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-1.578
+0.945
  20
-0.821
+2.4
  30
 0.0
   0
 VERTEX
   5
-EF
+106
 330
-E9
+100
 100
 AcDbEntity
   8
@@ -5655,17 +6159,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-1.795
+0.855
  20
-0.731
+2.617
  30
 0.0
   0
 VERTEX
   5
-F0
+107
 330
-E9
+100
 100
 AcDbEntity
   8
@@ -5675,17 +6179,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-2.028
+0.825
  20
-0.7
+2.85
  30
 0.0
   0
 SEQEND
   5
-F1
+108
 330
-E9
+100
 100
 AcDbEntity
   8
@@ -5693,7 +6197,7 @@ door_swings
   0
 POLYLINE
   5
-F2
+109
 330
 1F
 100
@@ -5713,9 +6217,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-F3
+10A
 330
-F2
+109
 100
 AcDbEntity
   8
@@ -5725,17 +6229,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-2.028
+1.725
  20
-1.6
+2.85
  30
 0.0
   0
 VERTEX
   5
-F4
+10B
 330
-F2
+109
 100
 AcDbEntity
   8
@@ -5745,17 +6249,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-1.128
+1.725
  20
-1.6
+1.95
  30
 0.0
   0
 SEQEND
   5
-F5
+10C
 330
-F2
+109
 100
 AcDbEntity
   8
@@ -5763,7 +6267,7 @@ door_swings
   0
 POLYLINE
   5
-F6
+10D
 330
 1F
 100
@@ -5783,9 +6287,249 @@ AcDb2dPolyline
   0
 VERTEX
   5
-F7
+10E
 330
-F6
+10D
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+2.999
+ 20
+2.0
+ 30
+0.0
+  0
+VERTEX
+  5
+10F
+330
+10D
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.03
+ 20
+1.767
+ 30
+0.0
+  0
+VERTEX
+  5
+110
+330
+10D
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.12
+ 20
+1.55
+ 30
+0.0
+  0
+VERTEX
+  5
+111
+330
+10D
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.263
+ 20
+1.364
+ 30
+0.0
+  0
+VERTEX
+  5
+112
+330
+10D
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.449
+ 20
+1.221
+ 30
+0.0
+  0
+VERTEX
+  5
+113
+330
+10D
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.666
+ 20
+1.131
+ 30
+0.0
+  0
+VERTEX
+  5
+114
+330
+10D
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.899
+ 20
+1.1
+ 30
+0.0
+  0
+SEQEND
+  5
+115
+330
+10D
+100
+AcDbEntity
+  8
+door_swings
+  0
+POLYLINE
+  5
+116
+330
+1F
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+VERTEX
+  5
+117
+330
+116
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.899
+ 20
+2.0
+ 30
+0.0
+  0
+VERTEX
+  5
+118
+330
+116
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+2.999
+ 20
+2.0
+ 30
+0.0
+  0
+SEQEND
+  5
+119
+330
+116
+100
+AcDbEntity
+  8
+door_swings
+  0
+POLYLINE
+  5
+11A
+330
+1F
+100
+AcDbEntity
+  8
+door_swings
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+VERTEX
+  5
+11B
+330
+11A
 100
 AcDbEntity
   8
@@ -5803,9 +6547,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-F8
+11C
 330
-F6
+11A
 100
 AcDbEntity
   8
@@ -5823,9 +6567,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-F9
+11D
 330
-F6
+11A
 100
 AcDbEntity
   8
@@ -5843,9 +6587,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-FA
+11E
 330
-F6
+11A
 100
 AcDbEntity
   8
@@ -5863,9 +6607,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-FB
+11F
 330
-F6
+11A
 100
 AcDbEntity
   8
@@ -5883,9 +6627,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-FC
+120
 330
-F6
+11A
 100
 AcDbEntity
   8
@@ -5903,9 +6647,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-FD
+121
 330
-F6
+11A
 100
 AcDbEntity
   8
@@ -5923,9 +6667,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-FE
+122
 330
-F6
+11A
 100
 AcDbEntity
   8
@@ -5933,7 +6677,7 @@ door_swings
   0
 POLYLINE
   5
-FF
+123
 330
 1F
 100
@@ -5953,9 +6697,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-100
+124
 330
-FF
+123
 100
 AcDbEntity
   8
@@ -5973,9 +6717,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-101
+125
 330
-FF
+123
 100
 AcDbEntity
   8
@@ -5993,9 +6737,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-102
+126
 330
-FF
+123
 100
 AcDbEntity
   8
@@ -6003,7 +6747,7 @@ door_swings
   0
 POLYLINE
   5
-104
+128
 330
 1F
 100
@@ -6025,9 +6769,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-105
+129
 330
-104
+128
 100
 AcDbEntity
   8
@@ -6037,7 +6781,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-11.621
+12.634
  20
 0.0
  30
@@ -6045,9 +6789,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-106
+12A
 330
-104
+128
 100
 AcDbEntity
   8
@@ -6057,7 +6801,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-12.452
+13.067
  20
 0.0
  30
@@ -6065,9 +6809,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-107
+12B
 330
-104
+128
 100
 AcDbEntity
   8
@@ -6077,7 +6821,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-12.452
+13.067
  20
 0.25
  30
@@ -6085,9 +6829,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-108
+12C
 330
-104
+128
 100
 AcDbEntity
   8
@@ -6097,7 +6841,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-11.621
+12.634
  20
 0.25
  30
@@ -6105,9 +6849,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-109
+12D
 330
-104
+128
 100
 AcDbEntity
   8
@@ -6115,7 +6859,7 @@ windows
   0
 POLYLINE
   5
-10A
+12E
 330
 1F
 100
@@ -6137,9 +6881,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-10B
+12F
 330
-10A
+12E
 100
 AcDbEntity
   8
@@ -6149,7 +6893,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-11.125
+10.621
  20
 7.75
  30
@@ -6157,9 +6901,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-10C
+130
 330
-10A
+12E
 100
 AcDbEntity
   8
@@ -6169,7 +6913,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-14.825
+11.581
  20
 7.75
  30
@@ -6177,9 +6921,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-10D
+131
 330
-10A
+12E
 100
 AcDbEntity
   8
@@ -6189,7 +6933,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-14.825
+11.581
  20
 8.0
  30
@@ -6197,9 +6941,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-10E
+132
 330
-10A
+12E
 100
 AcDbEntity
   8
@@ -6209,7 +6953,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-11.125
+10.621
  20
 8.0
  30
@@ -6217,9 +6961,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-10F
+133
 330
-10A
+12E
 100
 AcDbEntity
   8
@@ -6227,7 +6971,7 @@ windows
   0
 POLYLINE
   5
-110
+134
 330
 1F
 100
@@ -6249,9 +6993,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-111
+135
 330
-110
+134
 100
 AcDbEntity
   8
@@ -6261,17 +7005,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-3.548
+12.952
  20
-0.0
+7.75
  30
 0.0
   0
 VERTEX
   5
-112
+136
 330
-110
+134
 100
 AcDbEntity
   8
@@ -6281,17 +7025,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-4.379
+14.899
  20
-0.0
+7.75
  30
 0.0
   0
 VERTEX
   5
-113
+137
 330
-110
+134
 100
 AcDbEntity
   8
@@ -6301,17 +7045,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-4.379
+14.899
  20
-0.25
+8.0
  30
 0.0
   0
 VERTEX
   5
-114
+138
 330
-110
+134
 100
 AcDbEntity
   8
@@ -6321,17 +7065,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-3.548
+12.952
  20
-0.25
+8.0
  30
 0.0
   0
 SEQEND
   5
-115
+139
 330
-110
+134
 100
 AcDbEntity
   8
@@ -6339,7 +7083,7 @@ windows
   0
 POLYLINE
   5
-116
+13A
 330
 1F
 100
@@ -6361,9 +7105,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-117
+13B
 330
-116
+13A
 100
 AcDbEntity
   8
@@ -6373,7 +7117,119 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-1.175
+2.933
+ 20
+0.0
+ 30
+0.0
+  0
+VERTEX
+  5
+13C
+330
+13A
+100
+AcDbEntity
+  8
+windows
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.366
+ 20
+0.0
+ 30
+0.0
+  0
+VERTEX
+  5
+13D
+330
+13A
+100
+AcDbEntity
+  8
+windows
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.366
+ 20
+0.25
+ 30
+0.0
+  0
+VERTEX
+  5
+13E
+330
+13A
+100
+AcDbEntity
+  8
+windows
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+2.933
+ 20
+0.25
+ 30
+0.0
+  0
+SEQEND
+  5
+13F
+330
+13A
+100
+AcDbEntity
+  8
+windows
+  0
+POLYLINE
+  5
+140
+330
+1F
+100
+AcDbEntity
+  8
+windows
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+     1
+  0
+VERTEX
+  5
+141
+330
+140
+100
+AcDbEntity
+  8
+windows
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+4.419
  20
 7.75
  30
@@ -6381,9 +7237,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-118
+142
 330
-116
+140
 100
 AcDbEntity
   8
@@ -6393,7 +7249,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-4.875
+5.379
  20
 7.75
  30
@@ -6401,9 +7257,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-119
+143
 330
-116
+140
 100
 AcDbEntity
   8
@@ -6413,7 +7269,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-4.875
+5.379
  20
 8.0
  30
@@ -6421,9 +7277,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-11A
+144
 330
-116
+140
 100
 AcDbEntity
   8
@@ -6433,7 +7289,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-1.175
+4.419
  20
 8.0
  30
@@ -6441,9 +7297,121 @@ AcDb2dVertex
   0
 SEQEND
   5
-11B
+145
 330
-116
+140
+100
+AcDbEntity
+  8
+windows
+  0
+POLYLINE
+  5
+146
+330
+1F
+100
+AcDbEntity
+  8
+windows
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+     1
+  0
+VERTEX
+  5
+147
+330
+146
+100
+AcDbEntity
+  8
+windows
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+1.101
+ 20
+7.75
+ 30
+0.0
+  0
+VERTEX
+  5
+148
+330
+146
+100
+AcDbEntity
+  8
+windows
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.048
+ 20
+7.75
+ 30
+0.0
+  0
+VERTEX
+  5
+149
+330
+146
+100
+AcDbEntity
+  8
+windows
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.048
+ 20
+8.0
+ 30
+0.0
+  0
+VERTEX
+  5
+14A
+330
+146
+100
+AcDbEntity
+  8
+windows
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+1.101
+ 20
+8.0
+ 30
+0.0
+  0
+SEQEND
+  5
+14B
+330
+146
 100
 AcDbEntity
   8
@@ -6451,7 +7419,7 @@ windows
   0
 MTEXT
   5
-11C
+14C
 330
 1F
 100
@@ -6461,9 +7429,9 @@ text
 100
 AcDbMText
  10
-14.861
+14.725
  20
-0.99
+1.39
  30
 0.0
  40
@@ -6477,7 +7445,7 @@ AcDbMText
  72
      1
   1
-3.20 m²
+5.33 m²
   7
 Default
  73
@@ -6487,7 +7455,7 @@ Default
   0
 MTEXT
   5
-11D
+14D
 330
 1F
 100
@@ -6497,9 +7465,193 @@ text
 100
 AcDbMText
  10
-14.861
+14.725
  20
-1.31
+1.71
+ 30
+0.0
+ 40
+0.2
+ 41
+2.3
+ 46
+0.1419565217391304
+ 71
+     5
+ 72
+     1
+  1
+Storage
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+POLYLINE
+  5
+14F
+330
+1F
+100
+AcDbEntity
+  8
+room
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+     1
+  0
+VERTEX
+  5
+150
+330
+14F
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+13.701
+ 20
+0.25
+ 30
+0.0
+  0
+VERTEX
+  5
+151
+330
+14F
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+15.75
+ 20
+0.25
+ 30
+0.0
+  0
+VERTEX
+  5
+152
+330
+14F
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+15.75
+ 20
+2.85
+ 30
+0.0
+  0
+VERTEX
+  5
+153
+330
+14F
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+13.701
+ 20
+2.85
+ 30
+0.0
+  0
+SEQEND
+  5
+154
+330
+14F
+100
+AcDbEntity
+  8
+room
+  0
+MTEXT
+  5
+155
+330
+1F
+100
+AcDbEntity
+  8
+text
+100
+AcDbMText
+ 10
+12.851
+ 20
+1.39
+ 30
+0.0
+ 40
+0.2
+ 41
+2.252173913043478
+ 46
+0.0865217391304348
+ 71
+     5
+ 72
+     1
+  1
+3.90 m²
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
+156
+330
+1F
+100
+AcDbEntity
+  8
+text
+100
+AcDbMText
+ 10
+12.851
+ 20
+1.71
  30
 0.0
  40
@@ -6523,7 +7675,7 @@ Default
   0
 POLYLINE
   5
-11F
+157
 330
 1F
 100
@@ -6545,9 +7697,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-120
+158
 330
-11F
+157
 100
 AcDbEntity
   8
@@ -6557,7 +7709,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-13.972
+12.101
  20
 0.25
  30
@@ -6565,9 +7717,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-121
+159
 330
-11F
+157
 100
 AcDbEntity
   8
@@ -6577,7 +7729,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-15.75
+13.601
  20
 0.25
  30
@@ -6585,9 +7737,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-122
+15A
 330
-11F
+157
 100
 AcDbEntity
   8
@@ -6597,17 +7749,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-15.75
+13.601
  20
-2.05
+2.85
  30
 0.0
   0
 VERTEX
   5
-123
+15B
 330
-11F
+157
 100
 AcDbEntity
   8
@@ -6617,17 +7769,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-13.972
+12.101
  20
-2.05
+2.85
  30
 0.0
   0
 SEQEND
   5
-124
+15C
 330
-11F
+157
 100
 AcDbEntity
   8
@@ -6635,7 +7787,7 @@ room
   0
 MTEXT
   5
-125
+15D
 330
 1F
 100
@@ -6645,15 +7797,15 @@ text
 100
 AcDbMText
  10
-12.036
+11.101
  20
-1.04
+1.39
  30
 0.0
  40
 0.2
  41
-2.254347826086957
+2.267391304347826
  46
 0.0865217391304348
  71
@@ -6661,7 +7813,7 @@ AcDbMText
  72
      1
   1
-6.98 m²
+4.68 m²
   7
 Default
  73
@@ -6671,7 +7823,7 @@ Default
   0
 MTEXT
   5
-126
+15E
 330
 1F
 100
@@ -6681,9 +7833,193 @@ text
 100
 AcDbMText
  10
-12.036
+11.101
  20
-1.36
+1.71
+ 30
+0.0
+ 40
+0.2
+ 41
+1.276086956521739
+ 46
+0.0832608695652174
+ 71
+     5
+ 72
+     1
+  1
+Hall
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+POLYLINE
+  5
+15F
+330
+1F
+100
+AcDbEntity
+  8
+room
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+     1
+  0
+VERTEX
+  5
+160
+330
+15F
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+10.201
+ 20
+0.25
+ 30
+0.0
+  0
+VERTEX
+  5
+161
+330
+15F
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+12.001
+ 20
+0.25
+ 30
+0.0
+  0
+VERTEX
+  5
+162
+330
+15F
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+12.001
+ 20
+2.85
+ 30
+0.0
+  0
+VERTEX
+  5
+163
+330
+15F
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+10.201
+ 20
+2.85
+ 30
+0.0
+  0
+SEQEND
+  5
+164
+330
+15F
+100
+AcDbEntity
+  8
+room
+  0
+MTEXT
+  5
+165
+330
+1F
+100
+AcDbEntity
+  8
+text
+100
+AcDbMText
+ 10
+11.101
+ 20
+5.19
+ 30
+0.0
+ 40
+0.2
+ 41
+2.252173913043478
+ 46
+0.0865217391304348
+ 71
+     5
+ 72
+     1
+  1
+8.64 m²
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
+166
+330
+1F
+100
+AcDbEntity
+  8
+text
+100
+AcDbMText
+ 10
+11.101
+ 20
+5.51
  30
 0.0
  40
@@ -6707,7 +8043,7 @@ Default
   0
 POLYLINE
   5
-127
+167
 330
 1F
 100
@@ -6729,9 +8065,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-128
+168
 330
-127
+167
 100
 AcDbEntity
   8
@@ -6743,15 +8079,15 @@ AcDb2dVertex
  10
 10.201
  20
-0.25
+2.95
  30
 0.0
   0
 VERTEX
   5
-129
+169
 330
-127
+167
 100
 AcDbEntity
   8
@@ -6761,17 +8097,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-13.872
+12.001
  20
-0.25
+2.95
  30
 0.0
   0
 VERTEX
   5
-12A
+16A
 330
-127
+167
 100
 AcDbEntity
   8
@@ -6781,17 +8117,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-13.872
+12.001
  20
-2.15
+7.75
  30
 0.0
   0
 VERTEX
   5
-12B
+16B
 330
-127
+167
 100
 AcDbEntity
   8
@@ -6803,15 +8139,15 @@ AcDb2dVertex
  10
 10.201
  20
-2.15
+7.75
  30
 0.0
   0
 SEQEND
   5
-12C
+16C
 330
-127
+167
 100
 AcDbEntity
   8
@@ -6819,7 +8155,7 @@ room
   0
 MTEXT
   5
-12D
+16D
 330
 1F
 100
@@ -6829,15 +8165,15 @@ text
 100
 AcDbMText
  10
-12.975
+13.925
  20
-4.31
+4.71
  30
 0.0
  40
 0.2
  41
-2.560869565217391
+2.523913043478261
  46
 0.0865217391304348
  71
@@ -6845,7 +8181,7 @@ AcDbMText
  72
      1
   1
-31.08 m²
+17.52 m²
   7
 Default
  73
@@ -6855,7 +8191,7 @@ Default
   0
 MTEXT
   5
-12E
+16E
 330
 1F
 100
@@ -6865,9 +8201,9 @@ text
 100
 AcDbMText
  10
-12.975
+13.925
  20
-4.63
+5.03
  30
 0.0
  40
@@ -6891,7 +8227,7 @@ Default
   0
 MTEXT
   5
-12F
+16F
 330
 1F
 100
@@ -6901,9 +8237,9 @@ text
 100
 AcDbMText
  10
-12.975
+13.925
  20
-5.27
+5.67
  30
 0.0
  40
@@ -6927,7 +8263,7 @@ Default
   0
 MTEXT
   5
-130
+170
 330
 1F
 100
@@ -6937,9 +8273,9 @@ text
 100
 AcDbMText
  10
-12.975
+13.925
  20
-5.59
+5.99
  30
 0.0
  40
@@ -6963,7 +8299,7 @@ Default
   0
 POLYLINE
   5
-131
+171
 330
 1F
 100
@@ -6985,9 +8321,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-132
+172
 330
-131
+171
 100
 AcDbEntity
   8
@@ -6997,17 +8333,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-10.201
+12.101
  20
-2.15
+2.95
  30
 0.0
   0
 VERTEX
   5
-133
+173
 330
-131
+171
 100
 AcDbEntity
   8
@@ -7019,15 +8355,15 @@ AcDb2dVertex
  10
 15.75
  20
-2.15
+2.95
  30
 0.0
   0
 VERTEX
   5
-134
+174
 330
-131
+171
 100
 AcDbEntity
   8
@@ -7045,9 +8381,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-135
+175
 330
-131
+171
 100
 AcDbEntity
   8
@@ -7057,7 +8393,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-10.201
+12.101
  20
 7.75
  30
@@ -7065,9 +8401,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-136
+176
 330
-131
+171
 100
 AcDbEntity
   8
@@ -7075,7 +8411,7 @@ room
   0
 POLYLINE
   5
-138
+178
 330
 1F
 100
@@ -7097,9 +8433,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-139
+179
 330
-138
+178
 100
 AcDbEntity
   8
@@ -7117,9 +8453,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-13A
+17A
 330
-138
+178
 100
 AcDbEntity
   8
@@ -7137,9 +8473,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-13B
+17B
 330
-138
+178
 100
 AcDbEntity
   8
@@ -7157,9 +8493,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-13C
+17C
 330
-138
+178
 100
 AcDbEntity
   8
@@ -7177,9 +8513,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-13D
+17D
 330
-138
+178
 100
 AcDbEntity
   8
@@ -7187,7 +8523,7 @@ unit_frame
   0
 MTEXT
   5
-13E
+17E
 330
 1F
 100
@@ -7197,9 +8533,9 @@ text
 100
 AcDbMText
  10
-1.139
+1.275
  20
-0.99
+1.39
  30
 0.0
  40
@@ -7213,7 +8549,7 @@ AcDbMText
  72
      1
   1
-3.20 m²
+5.33 m²
   7
 Default
  73
@@ -7223,7 +8559,7 @@ Default
   0
 MTEXT
   5
-13F
+17F
 330
 1F
 100
@@ -7233,9 +8569,193 @@ text
 100
 AcDbMText
  10
-1.139
+1.275
  20
-1.31
+1.71
+ 30
+0.0
+ 40
+0.2
+ 41
+2.3
+ 46
+0.1419565217391304
+ 71
+     5
+ 72
+     1
+  1
+Storage
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+POLYLINE
+  5
+180
+330
+1F
+100
+AcDbEntity
+  8
+room
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+     1
+  0
+VERTEX
+  5
+181
+330
+180
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+0.25
+ 20
+0.25
+ 30
+0.0
+  0
+VERTEX
+  5
+182
+330
+180
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+2.299
+ 20
+0.25
+ 30
+0.0
+  0
+VERTEX
+  5
+183
+330
+180
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+2.299
+ 20
+2.85
+ 30
+0.0
+  0
+VERTEX
+  5
+184
+330
+180
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+0.25
+ 20
+2.85
+ 30
+0.0
+  0
+SEQEND
+  5
+185
+330
+180
+100
+AcDbEntity
+  8
+room
+  0
+MTEXT
+  5
+186
+330
+1F
+100
+AcDbEntity
+  8
+text
+100
+AcDbMText
+ 10
+3.149
+ 20
+1.39
+ 30
+0.0
+ 40
+0.2
+ 41
+2.252173913043478
+ 46
+0.0865217391304348
+ 71
+     5
+ 72
+     1
+  1
+3.90 m²
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
+187
+330
+1F
+100
+AcDbEntity
+  8
+text
+100
+AcDbMText
+ 10
+3.149
+ 20
+1.71
  30
 0.0
  40
@@ -7259,7 +8779,7 @@ Default
   0
 POLYLINE
   5
-140
+188
 330
 1F
 100
@@ -7281,9 +8801,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-141
+189
 330
-140
+188
 100
 AcDbEntity
   8
@@ -7293,7 +8813,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-0.25
+2.399
  20
 0.25
  30
@@ -7301,9 +8821,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-142
+18A
 330
-140
+188
 100
 AcDbEntity
   8
@@ -7313,7 +8833,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-2.028
+3.899
  20
 0.25
  30
@@ -7321,9 +8841,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-143
+18B
 330
-140
+188
 100
 AcDbEntity
   8
@@ -7333,17 +8853,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-2.028
+3.899
  20
-2.05
+2.85
  30
 0.0
   0
 VERTEX
   5
-144
+18C
 330
-140
+188
 100
 AcDbEntity
   8
@@ -7353,17 +8873,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-0.25
+2.399
  20
-2.05
+2.85
  30
 0.0
   0
 SEQEND
   5
-145
+18D
 330
-140
+188
 100
 AcDbEntity
   8
@@ -7371,7 +8891,7 @@ room
   0
 MTEXT
   5
-146
+18E
 330
 1F
 100
@@ -7381,15 +8901,15 @@ text
 100
 AcDbMText
  10
-3.964
+4.899
  20
-1.04
+1.39
  30
 0.0
  40
 0.2
  41
-2.254347826086957
+2.267391304347826
  46
 0.0865217391304348
  71
@@ -7397,7 +8917,7 @@ AcDbMText
  72
      1
   1
-6.98 m²
+4.68 m²
   7
 Default
  73
@@ -7407,7 +8927,7 @@ Default
   0
 MTEXT
   5
-147
+18F
 330
 1F
 100
@@ -7417,9 +8937,193 @@ text
 100
 AcDbMText
  10
-3.964
+4.899
  20
-1.36
+1.71
+ 30
+0.0
+ 40
+0.2
+ 41
+1.276086956521739
+ 46
+0.0832608695652174
+ 71
+     5
+ 72
+     1
+  1
+Hall
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+POLYLINE
+  5
+190
+330
+1F
+100
+AcDbEntity
+  8
+room
+100
+AcDb2dPolyline
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+     1
+  0
+VERTEX
+  5
+191
+330
+190
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.999
+ 20
+0.25
+ 30
+0.0
+  0
+VERTEX
+  5
+192
+330
+190
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+5.799
+ 20
+0.25
+ 30
+0.0
+  0
+VERTEX
+  5
+193
+330
+190
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+5.799
+ 20
+2.85
+ 30
+0.0
+  0
+VERTEX
+  5
+194
+330
+190
+100
+AcDbEntity
+  8
+room
+100
+AcDbVertex
+100
+AcDb2dVertex
+ 10
+3.999
+ 20
+2.85
+ 30
+0.0
+  0
+SEQEND
+  5
+195
+330
+190
+100
+AcDbEntity
+  8
+room
+  0
+MTEXT
+  5
+196
+330
+1F
+100
+AcDbEntity
+  8
+text
+100
+AcDbMText
+ 10
+4.899
+ 20
+5.19
+ 30
+0.0
+ 40
+0.2
+ 41
+2.252173913043478
+ 46
+0.0865217391304348
+ 71
+     5
+ 72
+     1
+  1
+8.64 m²
+  7
+Default
+ 73
+     1
+ 44
+1.0
+  0
+MTEXT
+  5
+197
+330
+1F
+100
+AcDbEntity
+  8
+text
+100
+AcDbMText
+ 10
+4.899
+ 20
+5.51
  30
 0.0
  40
@@ -7443,7 +9147,7 @@ Default
   0
 POLYLINE
   5
-148
+198
 330
 1F
 100
@@ -7465,9 +9169,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-149
+199
 330
-148
+198
 100
 AcDbEntity
   8
@@ -7477,17 +9181,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-2.128
+3.999
  20
-0.25
+2.95
  30
 0.0
   0
 VERTEX
   5
-14A
+19A
 330
-148
+198
 100
 AcDbEntity
   8
@@ -7499,15 +9203,15 @@ AcDb2dVertex
  10
 5.799
  20
-0.25
+2.95
  30
 0.0
   0
 VERTEX
   5
-14B
+19B
 330
-148
+198
 100
 AcDbEntity
   8
@@ -7519,15 +9223,15 @@ AcDb2dVertex
  10
 5.799
  20
-2.15
+7.75
  30
 0.0
   0
 VERTEX
   5
-14C
+19C
 330
-148
+198
 100
 AcDbEntity
   8
@@ -7537,17 +9241,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-2.128
+3.999
  20
-2.15
+7.75
  30
 0.0
   0
 SEQEND
   5
-14D
+19D
 330
-148
+198
 100
 AcDbEntity
   8
@@ -7555,7 +9259,7 @@ room
   0
 MTEXT
   5
-14E
+19E
 330
 1F
 100
@@ -7565,15 +9269,15 @@ text
 100
 AcDbMText
  10
-3.025
+2.075
  20
-4.31
+4.71
  30
 0.0
  40
 0.2
  41
-2.560869565217391
+2.523913043478261
  46
 0.0865217391304348
  71
@@ -7581,7 +9285,7 @@ AcDbMText
  72
      1
   1
-31.08 m²
+17.52 m²
   7
 Default
  73
@@ -7591,7 +9295,7 @@ Default
   0
 MTEXT
   5
-14F
+19F
 330
 1F
 100
@@ -7601,9 +9305,9 @@ text
 100
 AcDbMText
  10
-3.025
+2.075
  20
-4.63
+5.03
  30
 0.0
  40
@@ -7627,7 +9331,7 @@ Default
   0
 MTEXT
   5
-150
+1A0
 330
 1F
 100
@@ -7637,9 +9341,9 @@ text
 100
 AcDbMText
  10
-3.025
+2.075
  20
-5.27
+5.67
  30
 0.0
  40
@@ -7663,7 +9367,7 @@ Default
   0
 MTEXT
   5
-151
+1A1
 330
 1F
 100
@@ -7673,9 +9377,9 @@ text
 100
 AcDbMText
  10
-3.025
+2.075
  20
-5.59
+5.99
  30
 0.0
  40
@@ -7699,7 +9403,7 @@ Default
   0
 POLYLINE
   5
-152
+1A2
 330
 1F
 100
@@ -7721,9 +9425,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-153
+1A3
 330
-152
+1A2
 100
 AcDbEntity
   8
@@ -7735,15 +9439,15 @@ AcDb2dVertex
  10
 0.25
  20
-2.15
+2.95
  30
 0.0
   0
 VERTEX
   5
-154
+1A4
 330
-152
+1A2
 100
 AcDbEntity
   8
@@ -7753,17 +9457,17 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-5.799
+3.899
  20
-2.15
+2.95
  30
 0.0
   0
 VERTEX
   5
-155
+1A5
 330
-152
+1A2
 100
 AcDbEntity
   8
@@ -7773,7 +9477,7 @@ AcDbVertex
 100
 AcDb2dVertex
  10
-5.799
+3.899
  20
 7.75
  30
@@ -7781,9 +9485,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-156
+1A6
 330
-152
+1A2
 100
 AcDbEntity
   8
@@ -7801,9 +9505,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-157
+1A7
 330
-152
+1A2
 100
 AcDbEntity
   8
@@ -7811,7 +9515,7 @@ room
   0
 POLYLINE
   5
-158
+1A8
 330
 1F
 100
@@ -7833,9 +9537,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-159
+1A9
 330
-158
+1A8
 100
 AcDbEntity
   8
@@ -7853,9 +9557,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-15A
+1AA
 330
-158
+1A8
 100
 AcDbEntity
   8
@@ -7873,9 +9577,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-15B
+1AB
 330
-158
+1A8
 100
 AcDbEntity
   8
@@ -7893,9 +9597,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-15C
+1AC
 330
-158
+1A8
 100
 AcDbEntity
   8
@@ -7913,9 +9617,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-15D
+1AD
 330
-158
+1A8
 100
 AcDbEntity
   8
@@ -7923,7 +9627,7 @@ unit_frame
   0
 MTEXT
   5
-15E
+1AE
 330
 1F
 100
@@ -7959,7 +9663,7 @@ Default
   0
 MTEXT
   5
-15F
+1AF
 330
 1F
 100
@@ -7995,7 +9699,7 @@ Default
   0
 MTEXT
   5
-160
+1B0
 330
 1F
 100
@@ -8031,7 +9735,7 @@ Default
   0
 POLYLINE
   5
-162
+1B2
 330
 1F
 100
@@ -8053,9 +9757,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-163
+1B3
 330
-162
+1B2
 100
 AcDbEntity
   8
@@ -8073,9 +9777,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-164
+1B4
 330
-162
+1B2
 100
 AcDbEntity
   8
@@ -8093,9 +9797,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-165
+1B5
 330
-162
+1B2
 100
 AcDbEntity
   8
@@ -8113,9 +9817,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-166
+1B6
 330
-162
+1B2
 100
 AcDbEntity
   8
@@ -8133,9 +9837,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-167
+1B7
 330
-162
+1B2
 100
 AcDbEntity
   8
@@ -8143,7 +9847,7 @@ core
   0
 MTEXT
   5
-168
+1B8
 330
 1F
 100
@@ -8179,7 +9883,7 @@ Default
   0
 POLYLINE
   5
-16A
+1BA
 330
 1F
 100
@@ -8201,9 +9905,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-16B
+1BB
 330
-16A
+1BA
 100
 AcDbEntity
   8
@@ -8221,9 +9925,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-16C
+1BC
 330
-16A
+1BA
 100
 AcDbEntity
   8
@@ -8241,9 +9945,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-16D
+1BD
 330
-16A
+1BA
 100
 AcDbEntity
   8
@@ -8261,9 +9965,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-16E
+1BE
 330
-16A
+1BA
 100
 AcDbEntity
   8
@@ -8281,9 +9985,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-16F
+1BF
 330
-16A
+1BA
 100
 AcDbEntity
   8
@@ -8291,7 +9995,7 @@ landing
   0
 MTEXT
   5
-170
+1C0
 330
 1F
 100
@@ -8327,7 +10031,7 @@ Default
   0
 POLYLINE
   5
-172
+1C2
 330
 1F
 100
@@ -8349,9 +10053,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-173
+1C3
 330
-172
+1C2
 100
 AcDbEntity
   8
@@ -8369,9 +10073,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-174
+1C4
 330
-172
+1C2
 100
 AcDbEntity
   8
@@ -8389,9 +10093,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-175
+1C5
 330
-172
+1C2
 100
 AcDbEntity
   8
@@ -8409,9 +10113,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-176
+1C6
 330
-172
+1C2
 100
 AcDbEntity
   8
@@ -8429,9 +10133,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-177
+1C7
 330
-172
+1C2
 100
 AcDbEntity
   8
@@ -8439,7 +10143,7 @@ unassigned
   0
 MTEXT
   5
-178
+1C8
 330
 1F
 100
@@ -8475,7 +10179,7 @@ Default
   0
 MTEXT
   5
-179
+1C9
 330
 1F
 100
@@ -8511,7 +10215,7 @@ Default
   0
 POLYLINE
   5
-17A
+1CA
 330
 1F
 100
@@ -8533,9 +10237,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-17B
+1CB
 330
-17A
+1CA
 100
 AcDbEntity
   8
@@ -8553,9 +10257,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-17C
+1CC
 330
-17A
+1CA
 100
 AcDbEntity
   8
@@ -8573,9 +10277,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-17D
+1CD
 330
-17A
+1CA
 100
 AcDbEntity
   8
@@ -8593,9 +10297,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-17E
+1CE
 330
-17A
+1CA
 100
 AcDbEntity
   8
@@ -8613,9 +10317,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-17F
+1CF
 330
-17A
+1CA
 100
 AcDbEntity
   8
@@ -8623,7 +10327,7 @@ unassigned
   0
 POLYLINE
   5
-181
+1D1
 330
 1F
 100
@@ -8645,9 +10349,9 @@ AcDb2dPolyline
   0
 VERTEX
   5
-182
+1D2
 330
-181
+1D1
 100
 AcDbEntity
   8
@@ -8665,9 +10369,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-183
+1D3
 330
-181
+1D1
 100
 AcDbEntity
   8
@@ -8685,9 +10389,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-184
+1D4
 330
-181
+1D1
 100
 AcDbEntity
   8
@@ -8705,9 +10409,9 @@ AcDb2dVertex
   0
 VERTEX
   5
-185
+1D5
 330
-181
+1D1
 100
 AcDbEntity
   8
@@ -8725,9 +10429,9 @@ AcDb2dVertex
   0
 SEQEND
   5
-186
+1D6
 330
-181
+1D1
 100
 AcDbEntity
   8
@@ -8799,11 +10503,11 @@ ACAD_VISUALSTYLE
   3
 ACDB_RECOMPOSE_DATA
 350
-18B
+1DB
   3
 AcDbVariableDictionary
 350
-187
+1D7
   0
 SUN
   5
@@ -9247,7 +10951,7 @@ X-Ray
   0
 XRECORD
   5
-18B
+1DB
 102
 {ACAD_REACTORS
 330
@@ -9267,7 +10971,7 @@ AcDbXrecord
   0
 DICTIONARY
   5
-187
+1D7
 102
 {ACAD_REACTORS
 330
@@ -9283,23 +10987,23 @@ AcDbDictionary
   3
 CANNOSCALE
 350
-188
+1D8
   3
 CMLEADERSTYLE
 350
-18D
+1DD
   3
 CTABLESTYLE
 350
-18C
+1DC
   3
 CVIEWDETAILSTYLE
 350
-18E
+1DE
   3
 CVIEWSECTIONSTYLE
 350
-18F
+1DF
   0
 ACDBDETAILVIEWSTYLE
   5
@@ -9755,7 +11459,7 @@ Model
  14
 -1.461630434782609
  24
--9.247760869565216
+-8.527760869565217
  34
 0.0
  15
@@ -10553,7 +12257,7 @@ TABLESTYLE
 102
 {ACAD_XDICTIONARY
 360
-189
+1D9
 102
 }
 330
@@ -17031,15 +18735,15 @@ strokes_ogs.tif
   0
 DICTIONARYVAR
   5
-188
+1D8
 102
 {ACAD_REACTORS
 330
-187
+1D7
 102
 }
 330
-187
+1D7
 100
 DictionaryVariables
 280
@@ -17049,15 +18753,15 @@ DictionaryVariables
   0
 DICTIONARYVAR
   5
-18D
+1DD
 102
 {ACAD_REACTORS
 330
-187
+1D7
 102
 }
 330
-187
+1D7
 100
 DictionaryVariables
 280
@@ -17067,15 +18771,15 @@ Standard
   0
 DICTIONARYVAR
   5
-18C
+1DC
 102
 {ACAD_REACTORS
 330
-187
+1D7
 102
 }
 330
-187
+1D7
 100
 DictionaryVariables
 280
@@ -17085,15 +18789,15 @@ Standard
   0
 DICTIONARYVAR
   5
-18E
+1DE
 102
 {ACAD_REACTORS
 330
-187
+1D7
 102
 }
 330
-187
+1D7
 100
 DictionaryVariables
 280
@@ -17103,15 +18807,15 @@ Imperial24
   0
 DICTIONARYVAR
   5
-18F
+1DF
 102
 {ACAD_REACTORS
 330
-187
+1D7
 102
 }
 330
-187
+1D7
 100
 DictionaryVariables
 280
@@ -17121,7 +18825,7 @@ Imperial24
   0
 DICTIONARY
   5
-189
+1D9
 330
 5A
 100
@@ -17133,19 +18837,19 @@ AcDbDictionary
   3
 ACAD_ROUNDTRIP_2008_TABLESTYLE_CELLSTYLEMAP
 360
-18A
+1DA
   0
 CELLSTYLEMAP
   5
-18A
+1DA
 102
 {ACAD_REACTORS
 330
-189
+1D9
 102
 }
 330
-189
+1D9
 100
 AcDbCellStyleMap
  90

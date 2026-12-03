@@ -81,16 +81,20 @@
 <rect x="880.0" y="165.1" width="182.0" height="27.3" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.8"/>
 <rect x="880.0" y="137.8" width="182.0" height="27.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8"/>
 <rect x="880.0" y="110.5" width="182.0" height="27.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8"/>
-<rect x="953.6" y="147.7" width="23.5" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="892.4" y="147.7" width="11.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="925.9" y="147.7" width="11.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="988.3" y="147.7" width="25.3" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="1032.4" y="147.7" width="14.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="953.6" y="120.4" width="23.5" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="892.4" y="120.4" width="11.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="925.9" y="120.4" width="11.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="988.3" y="120.4" width="25.3" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="1032.4" y="120.4" width="14.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="959.9" y="146.9" width="15.2" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="940.7" y="146.9" width="6.4" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="916.7" y="146.9" width="9.6" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="890.1" y="146.9" width="9.6" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="990.3" y="146.9" width="16.0" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1019.7" y="146.9" width="6.7" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1041.5" y="146.9" width="10.0" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="959.9" y="119.6" width="15.2" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="940.7" y="119.6" width="6.4" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="916.7" y="119.6" width="9.6" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="890.1" y="119.6" width="9.6" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="990.3" y="119.6" width="16.0" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1019.7" y="119.6" width="6.7" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1041.5" y="119.6" width="10.0" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
 <line x1="866.0" y1="192.4" x2="1076.0" y2="192.4" stroke="#55635b" stroke-width="1"/>
 <line x1="872.0" y1="192.4" x2="872.0" y2="110.5" stroke="#55635b" stroke-width="0.7"/>
 <text x="868.0" y="151.5" font-size="8.5" text-anchor="middle" fill="#55635b" transform="rotate(-90 868.0 151.5)">10.8 m</text>
@@ -98,12 +102,18 @@
 <rect x="880.0" y="284.1" width="182.0" height="27.3" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.8"/>
 <rect x="880.0" y="256.8" width="182.0" height="27.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8"/>
 <rect x="880.0" y="229.5" width="182.0" height="27.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8"/>
-<rect x="1022.0" y="266.7" width="29.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="890.2" y="266.7" width="29.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="946.9" y="266.7" width="27.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="1022.0" y="239.4" width="29.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="890.2" y="239.4" width="29.7" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
-<rect x="946.9" y="239.4" width="27.8" height="10.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1035.5" y="265.9" width="17.1" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1016.9" y="265.9" width="7.3" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="889.4" y="265.9" width="17.1" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="917.9" y="265.9" width="7.3" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="942.8" y="265.9" width="21.5" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="981.8" y="265.9" width="6.2" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1035.5" y="238.6" width="17.1" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="1016.9" y="238.6" width="7.3" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="889.4" y="238.6" width="17.1" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="917.9" y="238.6" width="7.3" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="942.8" y="238.6" width="21.5" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
+<rect x="981.8" y="238.6" width="6.2" height="11.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8"/>
 <line x1="866.0" y1="311.4" x2="1076.0" y2="311.4" stroke="#55635b" stroke-width="1"/>
 <line x1="872.0" y1="311.4" x2="872.0" y2="229.5" stroke="#55635b" stroke-width="0.7"/>
 <text x="868.0" y="270.5" font-size="8.5" text-anchor="middle" fill="#55635b" transform="rotate(-90 868.0 270.5)">10.8 m</text>
@@ -127,178 +137,258 @@
 <text x="402.1" y="581.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">2.50 ×</text>
 <text x="402.1" y="592.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">5.00 m</text>
 <rect x="143.1" y="718.4" width="450.4" height="205.9" fill="#7fa08a" stroke="#0c4a2c" stroke-width="0.6"/>
-<rect x="445.5" y="718.4" width="148.0" height="205.9" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="519.5" y="802.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Apartment 2BR — 79.29 m²</text>
-<text x="519.5" y="813.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U01</text>
-<text x="519.5" y="824.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
-<text x="519.5" y="835.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Living room</text>
-<text x="519.5" y="846.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">26.06 m²</text>
-<rect x="143.1" y="821.0" width="147.8" height="103.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="217.0" y="870.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bedroom</text>
-<text x="217.0" y="881.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">13.05 m²</text>
-<rect x="294.3" y="821.0" width="147.8" height="103.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="368.2" y="870.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bedroom</text>
-<text x="368.2" y="881.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">13.05 m²</text>
-<rect x="143.1" y="783.4" width="298.9" height="34.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="292.6" y="797.8" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Hall</text>
-<text x="292.6" y="808.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">8.74 m²</text>
-<rect x="241.6" y="718.4" width="200.5" height="61.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="341.8" y="746.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen</text>
-<text x="341.8" y="757.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">10.55 m²</text>
-<rect x="177.3" y="718.4" width="60.8" height="61.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="207.7" y="746.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
-<text x="207.7" y="757.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">3.20 m²</text>
-<rect x="143.1" y="718.4" width="30.8" height="61.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="158.5" y="746.8" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">WC</text>
-<text x="158.5" y="756.2" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">1.62 m²</text>
+<rect x="464.9" y="760.2" width="128.6" height="164.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="529.2" y="822.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Apartment 2BR — 79.29 m²</text>
+<text x="529.2" y="834.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U01</text>
+<text x="529.2" y="845.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
+<text x="529.2" y="856.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Living room</text>
+<text x="529.2" y="867.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">18.05 m²</text>
+<rect x="383.6" y="810.8" width="77.9" height="113.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="422.6" y="864.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen</text>
+<text x="422.6" y="876.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">7.56 m²</text>
+<rect x="263.4" y="810.8" width="116.8" height="113.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="321.8" y="864.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bedroom</text>
+<text x="321.8" y="876.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">11.34 m²</text>
+<rect x="143.1" y="810.8" width="116.8" height="113.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="201.5" y="864.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bedroom</text>
+<text x="201.5" y="876.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">11.34 m²</text>
+<rect x="143.1" y="773.2" width="318.4" height="34.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="302.3" y="787.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Hall</text>
+<text x="302.3" y="798.7" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">9.31 m²</text>
+<rect x="388.5" y="718.4" width="73.0" height="51.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="425.0" y="741.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
+<text x="425.0" y="752.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">3.20 m²</text>
+<rect x="357.8" y="718.4" width="27.4" height="51.3" fill="#e4e4e4" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="357.8" y1="769.7" x2="385.1" y2="718.4" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="357.8" y1="718.4" x2="385.1" y2="769.7" stroke="#0c4a2c" stroke-width="0.6"/>
+<rect x="323.6" y="718.4" width="30.8" height="51.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="338.9" y="741.7" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">WC</text>
+<text x="338.9" y="751.1" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">1.35 m²</text>
+<rect x="143.1" y="718.4" width="177.0" height="51.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="231.6" y="741.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Storage</text>
+<text x="231.6" y="752.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">7.76 m²</text>
+<rect x="464.9" y="718.4" width="128.6" height="38.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="529.2" y="734.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Hall</text>
+<text x="529.2" y="746.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">4.22 m²</text>
 <rect x="600.4" y="718.4" width="346.5" height="205.9" fill="#7fa08a" stroke="#0c4a2c" stroke-width="0.6"/>
-<rect x="600.4" y="718.4" width="159.2" height="205.9" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="679.9" y="802.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Apartment 1BR — 61.00 m²</text>
-<text x="679.9" y="813.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U02</text>
-<text x="679.9" y="824.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
-<text x="679.9" y="835.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Living room</text>
-<text x="679.9" y="846.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">28.02 m²</text>
-<rect x="762.9" y="821.0" width="183.9" height="103.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="854.9" y="870.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bedroom</text>
-<text x="854.9" y="881.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">16.25 m²</text>
-<rect x="762.9" y="783.4" width="183.9" height="34.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="854.9" y="797.8" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Hall</text>
-<text x="854.9" y="808.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">5.38 m²</text>
-<rect x="762.9" y="718.4" width="85.5" height="61.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="805.7" y="746.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen</text>
-<text x="805.7" y="757.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">4.50 m²</text>
-<rect x="851.9" y="718.4" width="60.8" height="61.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="882.3" y="746.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
-<text x="882.3" y="757.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">3.20 m²</text>
-<rect x="916.1" y="718.4" width="30.8" height="61.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="931.5" y="746.8" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">WC</text>
-<text x="931.5" y="756.2" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">1.62 m²</text>
+<rect x="600.4" y="760.2" width="135.1" height="164.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="667.9" y="822.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Apartment 1BR — 61.00 m²</text>
+<text x="667.9" y="834.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U02</text>
+<text x="667.9" y="845.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
+<text x="667.9" y="856.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Living room</text>
+<text x="667.9" y="867.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">18.96 m²</text>
+<rect x="738.9" y="810.8" width="81.8" height="113.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="779.8" y="864.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen</text>
+<text x="779.8" y="876.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">7.94 m²</text>
+<rect x="824.2" y="810.8" width="122.7" height="113.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="885.5" y="864.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bedroom</text>
+<text x="885.5" y="876.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">11.92 m²</text>
+<rect x="738.9" y="773.2" width="208.0" height="34.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="842.9" y="787.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Hall</text>
+<text x="842.9" y="798.7" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">6.08 m²</text>
+<rect x="738.9" y="718.4" width="73.0" height="51.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="775.4" y="741.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
+<text x="775.4" y="752.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">3.20 m²</text>
+<rect x="815.3" y="718.4" width="27.4" height="51.3" fill="#e4e4e4" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="815.3" y1="769.7" x2="842.7" y2="718.4" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="815.3" y1="718.4" x2="842.7" y2="769.7" stroke="#0c4a2c" stroke-width="0.6"/>
+<rect x="846.1" y="718.4" width="30.8" height="51.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="861.5" y="741.7" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">WC</text>
+<text x="861.5" y="751.1" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">1.35 m²</text>
+<rect x="880.3" y="718.4" width="66.6" height="51.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="913.6" y="741.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Storage</text>
+<text x="913.6" y="752.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">2.92 m²</text>
+<rect x="600.4" y="718.4" width="135.1" height="38.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="667.9" y="734.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Hall</text>
+<text x="667.9" y="746.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">4.43 m²</text>
 <rect x="143.1" y="462.6" width="209.4" height="249.0" fill="#7fa08a" stroke="#0c4a2c" stroke-width="0.6"/>
-<rect x="143.1" y="462.6" width="209.4" height="184.0" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="247.8" y="535.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Studio — 44.57 m²</text>
-<text x="247.8" y="546.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U03</text>
-<text x="247.8" y="557.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
-<text x="247.8" y="568.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Main room</text>
-<text x="247.8" y="579.7" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">32.94 m²</text>
-<rect x="207.3" y="646.6" width="145.2" height="65.0" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="279.9" y="676.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen / entry</text>
-<text x="279.9" y="687.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">8.07 m²</text>
-<rect x="143.1" y="650.0" width="60.8" height="61.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="173.5" y="678.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
-<text x="173.5" y="689.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">3.20 m²</text>
+<rect x="143.1" y="462.6" width="144.4" height="164.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="215.3" y="525.3" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Studio — 44.57 m²</text>
+<text x="215.3" y="536.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U03</text>
+<text x="215.3" y="547.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
+<text x="215.3" y="558.7" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Main room</text>
+<text x="215.3" y="569.8" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">20.27 m²</text>
+<rect x="291.0" y="462.6" width="61.6" height="164.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="321.8" y="542.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen / entry</text>
+<text x="321.8" y="553.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">8.64 m²</text>
+<rect x="291.0" y="630.2" width="61.6" height="81.4" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="321.8" y="668.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Hall</text>
+<text x="321.8" y="679.3" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">4.28 m²</text>
+<rect x="236.3" y="630.2" width="51.3" height="81.4" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="261.9" y="668.5" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
+<text x="261.9" y="677.9" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">3.57 m²</text>
+<rect x="205.5" y="630.2" width="27.4" height="81.4" fill="#e4e4e4" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="205.5" y1="711.6" x2="232.8" y2="630.2" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="205.5" y1="630.2" x2="232.8" y2="711.6" stroke="#0c4a2c" stroke-width="0.6"/>
+<rect x="143.1" y="630.2" width="58.9" height="81.4" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="172.6" y="668.5" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">Storage</text>
+<text x="172.6" y="677.9" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">4.10 m²</text>
 <rect x="737.5" y="462.6" width="209.4" height="249.0" fill="#7fa08a" stroke="#0c4a2c" stroke-width="0.6"/>
-<rect x="737.5" y="462.6" width="209.4" height="184.0" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="842.2" y="535.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Studio — 44.57 m²</text>
-<text x="842.2" y="546.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U04</text>
-<text x="842.2" y="557.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
-<text x="842.2" y="568.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Main room</text>
-<text x="842.2" y="579.7" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">32.94 m²</text>
-<rect x="737.5" y="646.6" width="145.2" height="65.0" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="810.1" y="676.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen / entry</text>
-<text x="810.1" y="687.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">8.07 m²</text>
-<rect x="886.1" y="650.0" width="60.8" height="61.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="916.5" y="678.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
-<text x="916.5" y="689.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">3.20 m²</text>
+<rect x="802.4" y="462.6" width="144.4" height="164.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="874.7" y="525.3" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Studio — 44.57 m²</text>
+<text x="874.7" y="536.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U04</text>
+<text x="874.7" y="547.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
+<text x="874.7" y="558.7" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Main room</text>
+<text x="874.7" y="569.8" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">20.27 m²</text>
+<rect x="737.5" y="462.6" width="61.6" height="164.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="768.2" y="542.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen / entry</text>
+<text x="768.2" y="553.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">8.64 m²</text>
+<rect x="737.5" y="630.2" width="61.6" height="81.4" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="768.2" y="668.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Hall</text>
+<text x="768.2" y="679.3" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">4.28 m²</text>
+<rect x="802.4" y="630.2" width="51.3" height="81.4" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="828.1" y="668.5" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
+<text x="828.1" y="677.9" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">3.57 m²</text>
+<rect x="857.2" y="630.2" width="27.4" height="81.4" fill="#e4e4e4" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="857.2" y1="711.6" x2="884.5" y2="630.2" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="857.2" y1="630.2" x2="884.5" y2="711.6" stroke="#0c4a2c" stroke-width="0.6"/>
+<rect x="887.9" y="630.2" width="58.9" height="81.4" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="917.4" y="668.5" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">Storage</text>
+<text x="917.4" y="677.9" font-size="6.84043" text-anchor="middle" fill="#0c4a2c">4.10 m²</text>
 <rect x="451.7" y="462.6" width="278.9" height="194.2" fill="#7fa08a" stroke="#0c4a2c" stroke-width="0.6"/>
-<rect x="451.7" y="462.6" width="278.9" height="129.2" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="591.2" y="507.9" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Studio — 46.30 m²</text>
-<text x="591.2" y="519.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U05</text>
-<text x="591.2" y="530.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
-<text x="591.2" y="541.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Main room</text>
-<text x="591.2" y="552.3" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">30.81 m²</text>
-<rect x="451.7" y="591.9" width="214.7" height="65.0" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="559.1" y="621.7" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen / entry</text>
-<text x="559.1" y="632.8" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">11.92 m²</text>
-<rect x="669.8" y="595.3" width="60.8" height="61.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
-<text x="700.2" y="623.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
-<text x="700.2" y="634.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">3.20 m²</text>
-<rect x="466.4" y="924.4" width="106.1" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
-<line x1="466.4" y1="928.6" x2="572.6" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
-<rect x="190.4" y="924.4" width="53.2" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
-<line x1="190.4" y1="928.6" x2="243.6" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
-<rect x="341.6" y="924.4" width="53.2" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
-<line x1="341.6" y1="928.6" x2="394.8" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
-<rect x="622.9" y="924.4" width="114.1" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
-<line x1="622.9" y1="928.6" x2="737.0" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
-<rect x="821.8" y="924.4" width="66.2" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
-<line x1="821.8" y1="928.6" x2="888.0" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
-<rect x="180.8" y="454.1" width="134.1" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
-<line x1="180.8" y1="458.4" x2="314.9" y2="458.4" stroke="#2f86d0" stroke-width="1.6"/>
-<rect x="775.1" y="454.1" width="134.1" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
-<line x1="775.1" y1="458.4" x2="909.2" y2="458.4" stroke="#2f86d0" stroke-width="1.6"/>
-<rect x="528.4" y="454.1" width="125.5" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
-<line x1="528.4" y1="458.4" x2="653.9" y2="458.4" stroke="#2f86d0" stroke-width="1.6"/>
-<rect x="461.1" y="711.6" width="30.8" height="6.8" fill="#ffffff" stroke="none"/>
-<line x1="461.1" y1="718.4" x2="461.1" y2="749.2" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="461.1,749.2 469.0,748.2 476.5,745.1 482.8,740.2 487.7,733.8 490.8,726.4 491.8,718.4" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="442.1" y="785.1" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
-<line x1="445.5" y1="815.9" x2="476.3" y2="815.9" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="476.3,815.9 475.2,807.9 472.1,800.5 467.3,794.1 460.9,789.3 453.5,786.2 445.5,785.1" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="256.7" y="817.6" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
-<line x1="287.5" y1="821.0" x2="287.5" y2="851.8" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="287.5,851.8 279.5,850.8 272.1,847.7 265.7,842.8 260.8,836.4 257.7,829.0 256.7,821.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="407.9" y="817.6" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
-<line x1="438.7" y1="821.0" x2="438.7" y2="851.8" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="438.7,851.8 430.7,850.8 423.3,847.7 416.9,842.8 412.0,836.4 408.9,829.0 407.9,821.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="407.9" y="780.0" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
-<line x1="438.7" y1="780.0" x2="438.7" y2="749.2" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="438.7,749.2 430.7,750.3 423.3,753.3 416.9,758.2 412.0,764.6 408.9,772.0 407.9,780.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="203.9" y="780.0" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
-<line x1="234.7" y1="780.0" x2="234.7" y2="749.2" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="234.7,749.2 226.7,750.3 219.3,753.3 212.9,758.2 208.1,764.6 205.0,772.0 203.9,780.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="144.8" y="780.0" width="27.4" height="3.4" fill="#ffffff" stroke="none"/>
-<line x1="144.8" y1="780.0" x2="144.8" y2="752.6" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="144.8,752.6 151.9,753.6 158.5,756.3 164.2,760.6 168.5,766.3 171.3,772.9 172.2,780.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="516.7" y="462.6" width="213.9" height="139.5" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="623.7" y="513.0" font-size="8.55053" text-anchor="middle" fill="#0c4a2c" font-weight="bold">Studio — 46.30 m²</text>
+<text x="623.7" y="524.1" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">L1-U05</text>
+<text x="623.7" y="535.2" font-size="8.55053" text-anchor="middle" fill="#0c4a2c"></text>
+<text x="623.7" y="546.4" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Main room</text>
+<text x="623.7" y="557.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">25.51 m²</text>
+<rect x="451.7" y="462.6" width="61.6" height="139.5" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="482.5" y="529.7" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Kitchen / entry</text>
+<text x="482.5" y="540.8" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">7.34 m²</text>
+<rect x="451.7" y="605.6" width="61.6" height="51.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="482.5" y="628.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Hall</text>
+<text x="482.5" y="639.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">2.70 m²</text>
+<rect x="516.7" y="605.6" width="73.0" height="51.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="553.2" y="628.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Bathroom</text>
+<text x="553.2" y="639.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">3.20 m²</text>
+<rect x="593.1" y="605.6" width="27.4" height="51.3" fill="#e4e4e4" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="593.1" y1="656.9" x2="620.5" y2="605.6" stroke="#0c4a2c" stroke-width="0.6"/>
+<line x1="593.1" y1="605.6" x2="620.5" y2="656.9" stroke="#0c4a2c" stroke-width="0.6"/>
+<rect x="623.9" y="605.6" width="106.7" height="51.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.6"/>
+<text x="677.2" y="628.5" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">Storage</text>
+<text x="677.2" y="639.6" font-size="8.55053" text-anchor="middle" fill="#0c4a2c">4.68 m²</text>
+<rect x="494.9" y="924.4" width="68.6" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="494.9" y1="928.6" x2="563.5" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="408.2" y="924.4" width="28.7" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="408.2" y1="928.6" x2="436.9" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="300.2" y="924.4" width="43.1" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="300.2" y1="928.6" x2="343.3" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="180.0" y="924.4" width="43.1" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="180.0" y1="928.6" x2="223.1" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="631.9" y="924.4" width="72.1" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="631.9" y1="928.6" x2="704.0" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="764.7" y="924.4" width="30.2" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="764.7" y1="928.6" x2="794.9" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="862.9" y="924.4" width="45.3" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="862.9" y1="928.6" x2="908.2" y2="928.6" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="176.8" y="454.1" width="77.0" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="176.8" y1="458.4" x2="253.9" y2="458.4" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="305.3" y="454.1" width="32.8" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="305.3" y1="458.4" x2="338.2" y2="458.4" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="836.1" y="454.1" width="77.0" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="836.1" y1="458.4" x2="913.2" y2="458.4" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="751.8" y="454.1" width="32.8" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="751.8" y1="458.4" x2="784.7" y2="458.4" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="575.2" y="454.1" width="97.0" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="575.2" y1="458.4" x2="672.1" y2="458.4" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="468.6" y="454.1" width="27.9" height="8.6" fill="#ffffff" stroke="#2f86d0" stroke-width="1.6"/>
+<line x1="468.6" y1="458.4" x2="496.5" y2="458.4" stroke="#2f86d0" stroke-width="1.6"/>
+<rect x="559.3" y="711.6" width="30.8" height="6.8" fill="#ffffff" stroke="none"/>
+<line x1="590.1" y1="718.4" x2="590.1" y2="749.2" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="590.1,749.2 582.1,748.2 574.7,745.1 568.3,740.2 563.4,733.8 560.4,726.4 559.3,718.4" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="513.8" y="756.8" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="544.6" y1="760.2" x2="544.6" y2="791.0" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="544.6,791.0 536.6,789.9 529.2,786.9 522.8,782.0 518.0,775.6 514.9,768.2 513.8,760.2" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="461.5" y="774.9" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
+<line x1="464.9" y1="774.9" x2="495.7" y2="774.9" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="495.7,774.9 494.7,782.8 491.6,790.3 486.7,796.6 480.3,801.5 472.9,804.6 464.9,805.6" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="407.2" y="807.4" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="407.2" y1="810.8" x2="407.2" y2="841.6" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="407.2,841.6 415.1,840.5 422.6,837.4 428.9,832.5 433.8,826.2 436.9,818.7 437.9,810.8" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="306.4" y="807.4" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="306.4" y1="810.8" x2="306.4" y2="841.6" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="306.4,841.6 314.4,840.5 321.8,837.4 328.2,832.5 333.1,826.2 336.1,818.7 337.2,810.8" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="186.1" y="807.4" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="216.9" y1="810.8" x2="216.9" y2="841.6" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="216.9,841.6 209.0,840.5 201.5,837.4 195.2,832.5 190.3,826.2 187.2,818.7 186.1,810.8" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="409.6" y="769.7" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="440.4" y1="769.7" x2="440.4" y2="739.0" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="440.4,739.0 432.4,740.0 425.0,743.1 418.6,748.0 413.8,754.3 410.7,761.8 409.6,769.7" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="325.3" y="769.7" width="27.4" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="325.3" y1="769.7" x2="325.3" y2="742.4" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="325.3,742.4 332.3,743.3 338.9,746.0 344.6,750.4 349.0,756.1 351.7,762.7 352.6,769.7" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="216.2" y="769.7" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="216.2" y1="769.7" x2="216.2" y2="739.0" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="216.2,739.0 224.2,740.0 231.6,743.1 238.0,748.0 242.9,754.3 246.0,761.8 247.0,769.7" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
 <rect x="650.1" y="711.6" width="30.8" height="6.8" fill="#ffffff" stroke="none"/>
 <line x1="650.1" y1="718.4" x2="650.1" y2="749.2" stroke="#0c4a2c" stroke-width="1.2"/>
 <polyline points="650.1,749.2 658.1,748.2 665.5,745.1 671.9,740.2 676.8,733.8 679.8,726.4 680.9,718.4" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="759.5" y="785.1" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
-<line x1="759.5" y1="815.9" x2="728.7" y2="815.9" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="728.7,815.9 729.8,807.9 732.9,800.5 737.8,794.1 744.1,789.3 751.6,786.2 759.5,785.1" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="766.4" y="817.6" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
-<line x1="766.4" y1="821.0" x2="766.4" y2="851.8" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="766.4,851.8 774.3,850.8 781.8,847.7 788.1,842.8 793.0,836.4 796.1,829.0 797.1,821.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="766.4" y="780.0" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
-<line x1="766.4" y1="780.0" x2="766.4" y2="749.2" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="766.4,749.2 774.3,750.3 781.8,753.3 788.1,758.2 793.0,764.6 796.1,772.0 797.1,780.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="855.3" y="780.0" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
-<line x1="855.3" y1="780.0" x2="855.3" y2="749.2" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="855.3,749.2 863.3,750.3 870.7,753.3 877.1,758.2 881.9,764.6 885.0,772.0 886.1,780.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="917.8" y="780.0" width="27.4" height="3.4" fill="#ffffff" stroke="none"/>
-<line x1="917.8" y1="780.0" x2="917.8" y2="752.6" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="917.8,752.6 924.9,753.6 931.5,756.3 937.2,760.6 941.5,766.3 944.2,772.9 945.2,780.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="652.5" y="756.8" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="683.3" y1="760.2" x2="683.3" y2="791.0" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="683.3,791.0 675.4,789.9 667.9,786.9 661.6,782.0 656.7,775.6 653.6,768.2 652.5,760.2" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="735.5" y="774.9" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
+<line x1="735.5" y1="774.9" x2="704.7" y2="774.9" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="704.7,774.9 705.8,782.8 708.8,790.3 713.7,796.6 720.1,801.5 727.5,804.6 735.5,805.6" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="764.4" y="807.4" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="764.4" y1="810.8" x2="764.4" y2="841.6" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="764.4,841.6 772.4,840.5 779.8,837.4 786.2,832.5 791.1,826.2 794.2,818.7 795.2,810.8" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="870.1" y="807.4" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="870.1" y1="810.8" x2="870.1" y2="841.6" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="870.1,841.6 878.1,840.5 885.5,837.4 891.9,832.5 896.8,826.2 899.9,818.7 900.9,810.8" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="760.0" y="769.7" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="760.0" y1="769.7" x2="760.0" y2="739.0" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="760.0,739.0 768.0,740.0 775.4,743.1 781.8,748.0 786.7,754.3 789.7,761.8 790.8,769.7" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="847.8" y="769.7" width="27.4" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="847.8" y1="769.7" x2="847.8" y2="742.4" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="847.8,742.4 854.9,743.3 861.5,746.0 867.1,750.4 871.5,756.1 874.2,762.7 875.2,769.7" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="898.2" y="769.7" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="929.0" y1="769.7" x2="929.0" y2="739.0" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="929.0,739.0 921.0,740.0 913.6,743.1 907.2,748.0 902.3,754.3 899.2,761.8 898.2,769.7" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
 <rect x="352.5" y="672.3" width="6.8" height="30.8" fill="#ffffff" stroke="none"/>
 <line x1="352.5" y1="672.3" x2="321.8" y2="672.3" stroke="#0c4a2c" stroke-width="1.2"/>
 <polyline points="321.8,672.3 322.8,680.2 325.9,687.7 330.8,694.0 337.2,698.9 344.6,702.0 352.5,703.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="203.9" y="665.4" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
-<line x1="203.9" y1="696.2" x2="173.1" y2="696.2" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="173.1,696.2 174.2,688.2 177.3,680.8 182.2,674.4 188.5,669.5 196.0,666.5 203.9,665.4" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="287.6" y="655.5" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
+<line x1="287.6" y1="686.3" x2="256.8" y2="686.3" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="256.8,686.3 257.8,678.3 260.9,670.9 265.8,664.5 272.2,659.6 279.6,656.6 287.6,655.5" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="157.2" y="626.8" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="188.0" y1="630.2" x2="188.0" y2="661.0" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="188.0,661.0 180.0,660.0 172.6,656.9 166.2,652.0 161.3,645.6 158.3,638.2 157.2,630.2" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
 <rect x="730.6" y="672.3" width="6.8" height="30.8" fill="#ffffff" stroke="none"/>
 <line x1="737.5" y1="672.3" x2="768.2" y2="672.3" stroke="#0c4a2c" stroke-width="1.2"/>
 <polyline points="768.2,672.3 767.2,680.2 764.1,687.7 759.2,694.0 752.8,698.9 745.4,702.0 737.5,703.0" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="882.7" y="665.4" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
-<line x1="886.1" y1="696.2" x2="916.9" y2="696.2" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="916.9,696.2 915.8,688.2 912.7,680.8 907.8,674.4 901.5,669.5 894.0,666.5 886.1,665.4" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="799.0" y="655.5" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
+<line x1="802.4" y1="686.3" x2="833.2" y2="686.3" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="833.2,686.3 832.2,678.3 829.1,670.9 824.2,664.5 817.8,659.6 810.4,656.6 802.4,655.5" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="902.0" y="626.8" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="902.0" y1="630.2" x2="902.0" y2="661.0" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="902.0,661.0 910.0,660.0 917.4,656.9 923.8,652.0 928.7,645.6 931.7,638.2 932.8,630.2" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
 <rect x="456.9" y="656.9" width="30.8" height="6.8" fill="#ffffff" stroke="none"/>
 <line x1="456.9" y1="656.9" x2="456.9" y2="626.1" stroke="#0c4a2c" stroke-width="1.2"/>
 <polyline points="456.9,626.1 464.8,627.1 472.3,630.2 478.6,635.1 483.5,641.5 486.6,648.9 487.6,656.9" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="666.4" y="610.7" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
-<line x1="669.8" y1="610.7" x2="700.6" y2="610.7" stroke="#0c4a2c" stroke-width="1.2"/>
-<polyline points="700.6,610.7 699.5,618.7 696.5,626.1 691.6,632.5 685.2,637.4 677.8,640.4 669.8,641.5" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="513.3" y="615.8" width="3.4" height="30.8" fill="#ffffff" stroke="none"/>
+<line x1="516.7" y1="615.8" x2="547.5" y2="615.8" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="547.5,615.8 546.5,623.8 543.4,631.2 538.5,637.6 532.1,642.5 524.7,645.6 516.7,646.6" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="661.9" y="602.1" width="30.8" height="3.4" fill="#ffffff" stroke="none"/>
+<line x1="661.9" y1="605.6" x2="661.9" y2="636.3" stroke="#0c4a2c" stroke-width="1.2"/>
+<polyline points="661.9,636.3 669.8,635.3 677.2,632.2 683.6,627.3 688.5,621.0 691.6,613.5 692.6,605.6" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
 <rect x="386.8" y="663.7" width="30.8" height="0.0" fill="#ffffff" stroke="none"/>
 <line x1="386.8" y1="663.7" x2="386.8" y2="632.9" stroke="#0c4a2c" stroke-width="1.2"/>
 <polyline points="386.8,632.9 394.7,634.0 402.1,637.1 408.5,641.9 413.4,648.3 416.5,655.7 417.5,663.7" fill="none" stroke="#0c4a2c" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="134.6" y1="951.7" x2="955.4" y2="951.7" stroke="#55635b" stroke-width="0.6"/>
 <line x1="134.6" y1="955.8" x2="134.6" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
 <line x1="143.1" y1="955.8" x2="143.1" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="290.9" y1="955.8" x2="290.9" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="294.3" y1="955.8" x2="294.3" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="442.1" y1="955.8" x2="442.1" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="445.5" y1="955.8" x2="445.5" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="260.0" y1="955.8" x2="260.0" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="263.4" y1="955.8" x2="263.4" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="380.2" y1="955.8" x2="380.2" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="383.6" y1="955.8" x2="383.6" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="461.5" y1="955.8" x2="461.5" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="464.9" y1="955.8" x2="464.9" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
 <line x1="593.5" y1="955.8" x2="593.5" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
 <line x1="600.4" y1="955.8" x2="600.4" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="759.5" y1="955.8" x2="759.5" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="762.9" y1="955.8" x2="762.9" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="735.5" y1="955.8" x2="735.5" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="738.9" y1="955.8" x2="738.9" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="820.7" y1="955.8" x2="820.7" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="824.2" y1="955.8" x2="824.2" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
 <line x1="946.9" y1="955.8" x2="946.9" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
 <line x1="955.4" y1="955.8" x2="955.4" y2="947.6" stroke="#55635b" stroke-width="0.6"/>
 <line x1="134.6" y1="975.7" x2="955.4" y2="975.7" stroke="#55635b" stroke-width="0.6"/>
@@ -307,25 +397,31 @@
 <line x1="134.6" y1="435.3" x2="955.4" y2="435.3" stroke="#55635b" stroke-width="0.6"/>
 <line x1="134.6" y1="439.4" x2="134.6" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="143.1" y1="439.4" x2="143.1" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="287.6" y1="439.4" x2="287.6" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="291.0" y1="439.4" x2="291.0" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="352.5" y1="439.4" x2="352.5" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="359.4" y1="439.4" x2="359.4" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="444.9" y1="439.4" x2="444.9" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="451.7" y1="439.4" x2="451.7" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="513.3" y1="439.4" x2="513.3" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="516.7" y1="439.4" x2="516.7" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="730.6" y1="439.4" x2="730.6" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="737.5" y1="439.4" x2="737.5" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="799.0" y1="439.4" x2="799.0" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="802.4" y1="439.4" x2="802.4" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="946.9" y1="439.4" x2="946.9" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="955.4" y1="439.4" x2="955.4" y2="431.2" stroke="#55635b" stroke-width="0.6"/>
 <line x1="115.8" y1="932.9" x2="115.8" y2="454.1" stroke="#55635b" stroke-width="0.6"/>
 <line x1="111.7" y1="932.9" x2="119.9" y2="932.9" stroke="#55635b" stroke-width="0.6"/>
 <line x1="111.7" y1="924.4" x2="119.9" y2="924.4" stroke="#55635b" stroke-width="0.6"/>
-<line x1="111.7" y1="821.0" x2="119.9" y2="821.0" stroke="#55635b" stroke-width="0.6"/>
-<line x1="111.7" y1="817.6" x2="119.9" y2="817.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="111.7" y1="783.4" x2="119.9" y2="783.4" stroke="#55635b" stroke-width="0.6"/>
-<line x1="111.7" y1="780.0" x2="119.9" y2="780.0" stroke="#55635b" stroke-width="0.6"/>
+<line x1="111.7" y1="810.8" x2="119.9" y2="810.8" stroke="#55635b" stroke-width="0.6"/>
+<line x1="111.7" y1="807.4" x2="119.9" y2="807.4" stroke="#55635b" stroke-width="0.6"/>
+<line x1="111.7" y1="773.2" x2="119.9" y2="773.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="111.7" y1="769.7" x2="119.9" y2="769.7" stroke="#55635b" stroke-width="0.6"/>
 <line x1="111.7" y1="718.4" x2="119.9" y2="718.4" stroke="#55635b" stroke-width="0.6"/>
 <line x1="111.7" y1="711.6" x2="119.9" y2="711.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="111.7" y1="650.0" x2="119.9" y2="650.0" stroke="#55635b" stroke-width="0.6"/>
-<line x1="111.7" y1="646.6" x2="119.9" y2="646.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="111.7" y1="630.2" x2="119.9" y2="630.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="111.7" y1="626.8" x2="119.9" y2="626.8" stroke="#55635b" stroke-width="0.6"/>
 <line x1="111.7" y1="462.6" x2="119.9" y2="462.6" stroke="#55635b" stroke-width="0.6"/>
 <line x1="111.7" y1="454.1" x2="119.9" y2="454.1" stroke="#55635b" stroke-width="0.6"/>
 <line x1="91.8" y1="932.9" x2="91.8" y2="454.1" stroke="#55635b" stroke-width="0.6"/>
@@ -334,37 +430,42 @@
 <line x1="974.2" y1="932.9" x2="974.2" y2="454.1" stroke="#55635b" stroke-width="0.6"/>
 <line x1="970.1" y1="932.9" x2="978.3" y2="932.9" stroke="#55635b" stroke-width="0.6"/>
 <line x1="970.1" y1="924.4" x2="978.3" y2="924.4" stroke="#55635b" stroke-width="0.6"/>
-<line x1="970.1" y1="821.0" x2="978.3" y2="821.0" stroke="#55635b" stroke-width="0.6"/>
-<line x1="970.1" y1="817.6" x2="978.3" y2="817.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="970.1" y1="783.4" x2="978.3" y2="783.4" stroke="#55635b" stroke-width="0.6"/>
-<line x1="970.1" y1="780.0" x2="978.3" y2="780.0" stroke="#55635b" stroke-width="0.6"/>
+<line x1="970.1" y1="810.8" x2="978.3" y2="810.8" stroke="#55635b" stroke-width="0.6"/>
+<line x1="970.1" y1="807.4" x2="978.3" y2="807.4" stroke="#55635b" stroke-width="0.6"/>
+<line x1="970.1" y1="773.2" x2="978.3" y2="773.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="970.1" y1="769.7" x2="978.3" y2="769.7" stroke="#55635b" stroke-width="0.6"/>
 <line x1="970.1" y1="718.4" x2="978.3" y2="718.4" stroke="#55635b" stroke-width="0.6"/>
 <line x1="970.1" y1="711.6" x2="978.3" y2="711.6" stroke="#55635b" stroke-width="0.6"/>
-<line x1="970.1" y1="650.0" x2="978.3" y2="650.0" stroke="#55635b" stroke-width="0.6"/>
-<line x1="970.1" y1="646.6" x2="978.3" y2="646.6" stroke="#55635b" stroke-width="0.6"/>
+<line x1="970.1" y1="630.2" x2="978.3" y2="630.2" stroke="#55635b" stroke-width="0.6"/>
+<line x1="970.1" y1="626.8" x2="978.3" y2="626.8" stroke="#55635b" stroke-width="0.6"/>
 <line x1="970.1" y1="462.6" x2="978.3" y2="462.6" stroke="#55635b" stroke-width="0.6"/>
 <line x1="970.1" y1="454.1" x2="978.3" y2="454.1" stroke="#55635b" stroke-width="0.6"/>
-<text x="217.0" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">4.32</text>
-<text x="368.2" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">4.32</text>
-<text x="519.5" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">4.33</text>
-<text x="679.9" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">4.65</text>
-<text x="854.9" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">5.38</text>
+<text x="201.5" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">3.42</text>
+<text x="321.8" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">3.42</text>
+<text x="422.6" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">2.28</text>
+<text x="529.2" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">3.76</text>
+<text x="667.9" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">3.95</text>
+<text x="779.8" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">2.39</text>
+<text x="885.5" y="948.3" font-size="7.69548" text-anchor="middle" fill="#55635b">3.59</text>
 <text x="545.0" y="972.2" font-size="7.69548" text-anchor="middle" fill="#55635b">24.00</text>
-<text x="247.8" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">6.12</text>
+<text x="215.3" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">4.22</text>
+<text x="321.8" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">1.80</text>
 <text x="402.1" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">2.50</text>
-<text x="591.2" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">8.15</text>
-<text x="842.2" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">6.12</text>
-<text x="112.3" y="872.7" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 872.7)">3.02</text>
-<text x="112.3" y="800.5" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 800.5)">1.00</text>
-<text x="112.3" y="749.2" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 749.2)">1.80</text>
-<text x="112.3" y="680.8" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 680.8)">1.80</text>
-<text x="112.3" y="554.6" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 554.6)">5.38</text>
+<text x="482.5" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">1.80</text>
+<text x="623.7" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">6.25</text>
+<text x="768.2" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">1.80</text>
+<text x="874.7" y="431.9" font-size="7.69548" text-anchor="middle" fill="#55635b">4.22</text>
+<text x="112.3" y="867.6" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 867.6)">3.32</text>
+<text x="112.3" y="790.3" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 790.3)">1.00</text>
+<text x="112.3" y="744.1" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 744.1)">1.50</text>
+<text x="112.3" y="670.9" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 670.9)">2.38</text>
+<text x="112.3" y="544.7" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 112.3 544.7)">4.80</text>
 <text x="88.4" y="693.5" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 88.4 693.5)">14.00</text>
-<text x="970.8" y="872.7" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 872.7)">3.02</text>
-<text x="970.8" y="800.5" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 800.5)">1.00</text>
-<text x="970.8" y="749.2" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 749.2)">1.80</text>
-<text x="970.8" y="680.8" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 680.8)">1.80</text>
-<text x="970.8" y="554.6" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 554.6)">5.38</text>
+<text x="970.8" y="867.6" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 867.6)">3.32</text>
+<text x="970.8" y="790.3" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 790.3)">1.00</text>
+<text x="970.8" y="744.1" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 744.1)">1.50</text>
+<text x="970.8" y="670.9" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 670.9)">2.38</text>
+<text x="970.8" y="544.7" font-size="7.69548" text-anchor="middle" fill="#55635b" transform="rotate(-90 970.8 544.7)">4.80</text>
 <text x="545.0" y="413.0" font-size="10.2606" text-anchor="middle" fill="#55635b">REAR</text>
 <text x="545.0" y="1003.0" font-size="11.1157" text-anchor="middle" fill="#0c4a2c" font-weight="bold">STREET</text>
 <text x="67.9" y="693.5" font-size="10.2606" text-anchor="middle" fill="#55635b" transform="rotate(-90 67.9 693.5)">blind side wall</text>
@@ -419,19 +520,23 @@
 <text x="1404.8" y="432.9" font-size="10" text-anchor="start" fill="#55635b">Level 0 · commercial</text>
 <polygon points="1176.9,384.3 1316.4,464.8 1316.4,440.7 1176.9,360.1" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="1316.4,464.8 1397.8,417.9 1397.8,393.7 1316.4,440.7" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1233.3,410.8 1251.4,421.2 1251.4,411.8 1233.3,401.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1186.4,383.7 1195.5,389.0 1195.5,379.6 1186.4,374.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1212.1,398.6 1221.2,403.8 1221.2,394.4 1212.1,389.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1259.9,426.2 1279.3,437.4 1279.3,428.0 1259.9,416.8" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1293.7,445.7 1305.0,452.2 1305.0,442.8 1293.7,436.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1238.2,413.6 1249.8,420.3 1249.8,410.3 1238.2,403.5" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1223.4,405.1 1228.3,407.9 1228.3,397.9 1223.4,395.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1205.1,394.5 1212.4,398.7 1212.4,388.7 1205.1,384.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1184.7,382.7 1192.0,386.9 1192.0,376.9 1184.7,372.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1261.5,427.1 1273.7,434.1 1273.7,424.1 1261.5,417.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1284.0,440.1 1289.2,443.1 1289.2,433.0 1284.0,430.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1300.7,449.7 1308.4,454.2 1308.4,444.1 1300.7,439.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="1404.8" y="408.8" font-size="10" text-anchor="start" fill="#55635b">Level 1 · homes</text>
 <polygon points="1176.9,360.1 1316.4,440.7 1316.4,416.5 1176.9,336.0" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="1316.4,440.7 1397.8,393.7 1397.8,369.5 1316.4,416.5" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1233.3,386.7 1251.4,397.1 1251.4,387.7 1233.3,377.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1186.4,359.6 1195.5,364.8 1195.5,355.4 1186.4,350.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1212.1,374.4 1221.2,379.6 1221.2,370.2 1212.1,365.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1259.9,402.0 1279.3,413.2 1279.3,403.8 1259.9,392.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1293.7,421.5 1305.0,428.0 1305.0,418.6 1293.7,412.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1238.2,389.5 1249.8,396.2 1249.8,386.1 1238.2,379.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1223.4,380.9 1228.3,383.8 1228.3,373.7 1223.4,370.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1205.1,370.4 1212.4,374.6 1212.4,364.5 1205.1,360.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1184.7,358.6 1192.0,362.8 1192.0,352.7 1184.7,348.5" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1261.5,402.9 1273.7,410.0 1273.7,399.9 1261.5,392.8" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1284.0,415.9 1289.2,418.9 1289.2,408.8 1284.0,405.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="1300.7,425.6 1308.4,430.0 1308.4,419.9 1300.7,415.5" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="1404.8" y="384.6" font-size="10" text-anchor="start" fill="#55635b">Level 2 · homes</text>
 <polygon points="1176.9,336.0 1316.4,416.5 1397.8,369.5 1258.3,289.0" fill="#eef3ef" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <line x1="1167.9" y1="408.5" x2="1167.9" y2="336.0" stroke="#55635b" stroke-width="0.7"/>
@@ -444,83 +549,105 @@
 <text x="1091.0" y="591.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Apartment 2BR — 79.29</text>
 <text x="1091.0" y="603.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">m²</text>
 <text x="1091.0" y="617.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Living room</text>
-<text x="1197.5" y="617.0" font-size="9.5" fill="#1f2a24" text-anchor="end">26.06</text>
-<text x="1091.0" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Bedroom × 2</text>
-<text x="1197.5" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="end">13.05</text>
-<text x="1091.0" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
-<text x="1197.5" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="end">8.74</text>
-<text x="1091.0" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen</text>
-<text x="1197.5" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="end">10.55</text>
+<text x="1197.5" y="617.0" font-size="9.5" fill="#1f2a24" text-anchor="end">18.05</text>
+<text x="1091.0" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen</text>
+<text x="1197.5" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="end">7.56</text>
+<text x="1091.0" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bedroom × 2</text>
+<text x="1197.5" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="end">11.34</text>
+<text x="1091.0" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
+<text x="1197.5" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="end">9.31</text>
 <text x="1091.0" y="667.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
 <text x="1197.5" y="667.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
-<text x="1091.0" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="start">WC</text>
-<text x="1197.5" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="end">1.62</text>
-<text x="1091.0" y="692.0" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
-<text x="1197.5" y="692.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.01</text>
+<text x="1091.0" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Shaft</text>
+<text x="1197.5" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="end">1.20</text>
+<text x="1091.0" y="692.0" font-size="9.5" fill="#1f2a24" text-anchor="start">WC</text>
+<text x="1197.5" y="692.0" font-size="9.5" fill="#1f2a24" text-anchor="end">1.35</text>
+<text x="1091.0" y="704.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Storage</text>
+<text x="1197.5" y="704.5" font-size="9.5" fill="#1f2a24" text-anchor="end">7.76</text>
+<text x="1091.0" y="717.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
+<text x="1197.5" y="717.0" font-size="9.5" fill="#1f2a24" text-anchor="end">4.22</text>
+<text x="1091.0" y="729.5" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
+<text x="1197.5" y="729.5" font-size="9.5" fill="#1f2a24" text-anchor="end">3.95</text>
 <text x="1211.5" y="591.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Apartment 1BR — 61.00</text>
 <text x="1211.5" y="603.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">m²</text>
 <text x="1211.5" y="617.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Living room</text>
-<text x="1318.0" y="617.0" font-size="9.5" fill="#1f2a24" text-anchor="end">28.02</text>
-<text x="1211.5" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Bedroom</text>
-<text x="1318.0" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="end">16.25</text>
-<text x="1211.5" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
-<text x="1318.0" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="end">5.38</text>
-<text x="1211.5" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen</text>
-<text x="1318.0" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="end">4.50</text>
+<text x="1318.0" y="617.0" font-size="9.5" fill="#1f2a24" text-anchor="end">18.96</text>
+<text x="1211.5" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen</text>
+<text x="1318.0" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="end">7.94</text>
+<text x="1211.5" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bedroom</text>
+<text x="1318.0" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="end">11.92</text>
+<text x="1211.5" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
+<text x="1318.0" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="end">6.08</text>
 <text x="1211.5" y="667.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
 <text x="1318.0" y="667.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
-<text x="1211.5" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="start">WC</text>
-<text x="1318.0" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="end">1.62</text>
-<text x="1211.5" y="692.0" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
-<text x="1318.0" y="692.0" font-size="9.5" fill="#1f2a24" text-anchor="end">2.04</text>
+<text x="1211.5" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Shaft</text>
+<text x="1318.0" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="end">1.20</text>
+<text x="1211.5" y="692.0" font-size="9.5" fill="#1f2a24" text-anchor="start">WC</text>
+<text x="1318.0" y="692.0" font-size="9.5" fill="#1f2a24" text-anchor="end">1.35</text>
+<text x="1211.5" y="704.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Storage</text>
+<text x="1318.0" y="704.5" font-size="9.5" fill="#1f2a24" text-anchor="end">2.92</text>
+<text x="1211.5" y="717.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
+<text x="1318.0" y="717.0" font-size="9.5" fill="#1f2a24" text-anchor="end">4.43</text>
+<text x="1211.5" y="729.5" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
+<text x="1318.0" y="729.5" font-size="9.5" fill="#1f2a24" text-anchor="end">3.00</text>
 <text x="1332.0" y="591.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Studio — 44.57 m²  (×</text>
 <text x="1332.0" y="603.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">2)</text>
 <text x="1332.0" y="617.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Main room</text>
-<text x="1438.5" y="617.0" font-size="9.5" fill="#1f2a24" text-anchor="end">32.94</text>
+<text x="1438.5" y="617.0" font-size="9.5" fill="#1f2a24" text-anchor="end">20.27</text>
 <text x="1332.0" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen / entry</text>
-<text x="1438.5" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="end">8.07</text>
-<text x="1332.0" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
-<text x="1438.5" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
-<text x="1332.0" y="654.5" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
-<text x="1438.5" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="end">0.37</text>
+<text x="1438.5" y="629.5" font-size="9.5" fill="#1f2a24" text-anchor="end">8.64</text>
+<text x="1332.0" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
+<text x="1438.5" y="642.0" font-size="9.5" fill="#1f2a24" text-anchor="end">4.28</text>
+<text x="1332.0" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
+<text x="1438.5" y="654.5" font-size="9.5" fill="#1f2a24" text-anchor="end">3.57</text>
+<text x="1332.0" y="667.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Shaft</text>
+<text x="1438.5" y="667.0" font-size="9.5" fill="#1f2a24" text-anchor="end">1.90</text>
+<text x="1332.0" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Storage</text>
+<text x="1438.5" y="679.5" font-size="9.5" fill="#1f2a24" text-anchor="end">4.10</text>
+<text x="1332.0" y="692.0" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
+<text x="1438.5" y="692.0" font-size="9.5" fill="#1f2a24" text-anchor="end">1.81</text>
 <text x="1452.5" y="591.0" font-size="10" fill="#0c4a2c" text-anchor="start" font-weight="bold">Studio — 46.30 m²</text>
 <text x="1452.5" y="605.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Main room</text>
-<text x="1559.0" y="605.0" font-size="9.5" fill="#1f2a24" text-anchor="end">30.81</text>
+<text x="1559.0" y="605.0" font-size="9.5" fill="#1f2a24" text-anchor="end">25.51</text>
 <text x="1452.5" y="617.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Kitchen / entry</text>
-<text x="1559.0" y="617.5" font-size="9.5" fill="#1f2a24" text-anchor="end">11.92</text>
-<text x="1452.5" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
-<text x="1559.0" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
-<text x="1452.5" y="642.5" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
-<text x="1559.0" y="642.5" font-size="9.5" fill="#1f2a24" text-anchor="end">0.37</text>
-<rect x="1085" y="716.5" width="482" height="22" fill="#c9d9cd"/>
-<text x="1326.0" y="731.5" font-size="12" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Floor Area Schedule — typical floor (m²)</text>
-<text x="1091.0" y="753.5" font-size="10" fill="#1f2a24" text-anchor="start">Floor plate</text>
-<text x="1316.0" y="753.5" font-size="10" fill="#1f2a24" text-anchor="end">336.00</text>
-<text x="1091.0" y="767.5" font-size="10" fill="#1f2a24" text-anchor="start">Units (net)</text>
-<text x="1316.0" y="767.5" font-size="10" fill="#1f2a24" text-anchor="end">275.73</text>
-<text x="1091.0" y="781.5" font-size="10" fill="#1f2a24" text-anchor="start">Stair core</text>
-<text x="1316.0" y="781.5" font-size="10" fill="#1f2a24" text-anchor="end">12.50</text>
-<text x="1332.0" y="753.5" font-size="10" fill="#1f2a24" text-anchor="start">Landing / corridor</text>
-<text x="1557.0" y="753.5" font-size="10" fill="#1f2a24" text-anchor="end">15.20</text>
-<text x="1332.0" y="767.5" font-size="10" fill="#1f2a24" text-anchor="start">Other spaces (storage, shafts, unassigned)</text>
-<text x="1557.0" y="767.5" font-size="10" fill="#1f2a24" text-anchor="end">2.20</text>
-<text x="1332.0" y="781.5" font-size="10" fill="#1f2a24" text-anchor="start">Walls</text>
-<text x="1557.0" y="781.5" font-size="10" fill="#1f2a24" text-anchor="end">30.37</text>
-<rect x="1085" y="805.5" width="482" height="22" fill="#0c4a2c"/>
-<text x="1326.0" y="820.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Status — read before using this sheet</text>
-<text x="1091.0" y="842.5" font-size="9" fill="#0c4a2c" text-anchor="start" font-weight="bold">• Floor-plan checks: PASSED (0 fail, 0 warning).</text>
-<text x="1091.0" y="856.5" font-size="9" fill="#1f2a24" text-anchor="start" font-weight="bold">• PRELIMINARY. Generated automatically from zoning data and design rules. Unit sizes, unit mix and</text>
-<text x="1091.0" y="868.0" font-size="9" fill="#1f2a24" text-anchor="start" font-weight="bold">   several design rules are estimates. For architect verification — not for permit.</text>
-<text x="1091.0" y="882.0" font-size="9" fill="#1f2a24" text-anchor="start">• 2.20 m² of the 336.00 m² floor (1%) is used by no home, stair or landing; its use is for the</text>
-<text x="1091.0" y="893.5" font-size="9" fill="#1f2a24" text-anchor="start">   architect to decide.</text>
-<text x="1091.0" y="907.5" font-size="9" fill="#1f2a24" text-anchor="start">• Some kitchens, bathrooms or WCs have no window: a ventilation shaft or mechanical ventilation is</text>
-<text x="1091.0" y="919.0" font-size="9" fill="#1f2a24" text-anchor="start">   needed.</text>
-<text x="1091.0" y="933.0" font-size="9" fill="#1f2a24" text-anchor="start">• Unit sizes and unit mix are &#x27;estimated&#x27; inputs; unit counts are indicative.</text>
-<text x="1091.0" y="947.0" font-size="9" fill="#1f2a24" text-anchor="start">• Total Gross Floor Area uses one floor size for every above-ground level (the buildable footprint) and</text>
-<text x="1091.0" y="958.5" font-size="9" fill="#1f2a24" text-anchor="start">   a rule-based parking area.</text>
-<text x="1091.0" y="972.5" font-size="9" fill="#1f2a24" text-anchor="start">• Plan-adjusted: +2 Studio (46.30 m² each) added by the floor plan in floor area the unit calculation</text>
-<text x="1091.0" y="984.0" font-size="9" fill="#1f2a24" text-anchor="start">   left over; the unit calculation alone gives 8 units, the plan 10. Parking re-sized with the</text>
-<text x="1091.0" y="995.5" font-size="9" fill="#1f2a24" text-anchor="start">   calculation&#x27;s own rule for 10 units: 117.65 -&gt; 147.06 m². Estimated; for the architect to confirm.</text>
-<text x="1091.0" y="1009.5" font-size="9" fill="#55635b" text-anchor="start">… more notes in the check report.</text>
-<text x="1091.0" y="1023.5" font-size="9" fill="#1f2a24" text-anchor="start">• Not yet included on this sheet: rendered views (façade and interior), concept text.</text>
+<text x="1559.0" y="617.5" font-size="9.5" fill="#1f2a24" text-anchor="end">7.34</text>
+<text x="1452.5" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Hall</text>
+<text x="1559.0" y="630.0" font-size="9.5" fill="#1f2a24" text-anchor="end">2.70</text>
+<text x="1452.5" y="642.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Bathroom</text>
+<text x="1559.0" y="642.5" font-size="9.5" fill="#1f2a24" text-anchor="end">3.20</text>
+<text x="1452.5" y="655.0" font-size="9.5" fill="#1f2a24" text-anchor="start">Shaft</text>
+<text x="1559.0" y="655.0" font-size="9.5" fill="#1f2a24" text-anchor="end">1.20</text>
+<text x="1452.5" y="667.5" font-size="9.5" fill="#1f2a24" text-anchor="start">Storage</text>
+<text x="1559.0" y="667.5" font-size="9.5" fill="#1f2a24" text-anchor="end">4.68</text>
+<text x="1452.5" y="680.0" font-size="9.5" fill="#55635b" text-anchor="start">Internal walls</text>
+<text x="1559.0" y="680.0" font-size="9.5" fill="#1f2a24" text-anchor="end">1.67</text>
+<rect x="1085" y="754.0" width="482" height="22" fill="#c9d9cd"/>
+<text x="1326.0" y="769.0" font-size="12" fill="#0c4a2c" text-anchor="middle" font-weight="bold">Floor Area Schedule — typical floor (m²)</text>
+<text x="1091.0" y="791.0" font-size="10" fill="#1f2a24" text-anchor="start">Floor plate</text>
+<text x="1316.0" y="791.0" font-size="10" fill="#1f2a24" text-anchor="end">336.00</text>
+<text x="1091.0" y="805.0" font-size="10" fill="#1f2a24" text-anchor="start">Units (net)</text>
+<text x="1316.0" y="805.0" font-size="10" fill="#1f2a24" text-anchor="end">275.73</text>
+<text x="1091.0" y="819.0" font-size="10" fill="#1f2a24" text-anchor="start">Stair core</text>
+<text x="1316.0" y="819.0" font-size="10" fill="#1f2a24" text-anchor="end">12.50</text>
+<text x="1332.0" y="791.0" font-size="10" fill="#1f2a24" text-anchor="start">Landing / corridor</text>
+<text x="1557.0" y="791.0" font-size="10" fill="#1f2a24" text-anchor="end">15.20</text>
+<text x="1332.0" y="805.0" font-size="10" fill="#1f2a24" text-anchor="start">Other spaces (storage, shafts, unassigned)</text>
+<text x="1557.0" y="805.0" font-size="10" fill="#1f2a24" text-anchor="end">2.20</text>
+<text x="1332.0" y="819.0" font-size="10" fill="#1f2a24" text-anchor="start">Walls</text>
+<text x="1557.0" y="819.0" font-size="10" fill="#1f2a24" text-anchor="end">30.37</text>
+<rect x="1085" y="843.0" width="482" height="22" fill="#0c4a2c"/>
+<text x="1326.0" y="858.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Status — read before using this sheet</text>
+<text x="1091.0" y="880.0" font-size="9" fill="#0c4a2c" text-anchor="start" font-weight="bold">• Floor-plan checks: PASSED (0 fail, 0 warning).</text>
+<text x="1091.0" y="894.0" font-size="9" fill="#1f2a24" text-anchor="start" font-weight="bold">• PRELIMINARY. Generated automatically from zoning data and design rules. Unit sizes, unit mix and</text>
+<text x="1091.0" y="905.5" font-size="9" fill="#1f2a24" text-anchor="start" font-weight="bold">   several design rules are estimates. For architect verification — not for permit.</text>
+<text x="1091.0" y="919.5" font-size="9" fill="#1f2a24" text-anchor="start">• 2.20 m² of the 336.00 m² floor (1%) is used by no home, stair or landing; its use is for the</text>
+<text x="1091.0" y="931.0" font-size="9" fill="#1f2a24" text-anchor="start">   architect to decide.</text>
+<text x="1091.0" y="945.0" font-size="9" fill="#1f2a24" text-anchor="start">• Light and air: every kitchen, living room and bedroom has a facade window; every bathroom and WC has</text>
+<text x="1091.0" y="956.5" font-size="9" fill="#1f2a24" text-anchor="start">   a window or a ventilation shaft (5 shaft(s) of at least 0.80 x 1.00 m, stacked floor to floor) —</text>
+<text x="1091.0" y="968.0" font-size="9" fill="#1f2a24" text-anchor="start">   Casablanca Arrêté Municipal Permanent arts. 32 and 63.</text>
+<text x="1091.0" y="982.0" font-size="9" fill="#1f2a24" text-anchor="start">• Unit sizes and unit mix are &#x27;estimated&#x27; inputs; unit counts are indicative.</text>
+<text x="1091.0" y="996.0" font-size="9" fill="#1f2a24" text-anchor="start">• Total Gross Floor Area uses one floor size for every above-ground level (the buildable footprint) and</text>
+<text x="1091.0" y="1007.5" font-size="9" fill="#1f2a24" text-anchor="start">   a rule-based parking area.</text>
+<text x="1091.0" y="1021.5" font-size="9" fill="#55635b" text-anchor="start">… more notes in the check report.</text>
+<text x="1091.0" y="1035.5" font-size="9" fill="#1f2a24" text-anchor="start">• Not yet included on this sheet: rendered views (façade and interior), concept text.</text>
 </svg>

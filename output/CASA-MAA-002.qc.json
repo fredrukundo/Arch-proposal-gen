@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-002",
-  "brief_schema_version": "1.8",
-  "result_schema_version": "1.0",
+  "brief_schema_version": "1.9",
+  "result_schema_version": "1.1",
   "generator": "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms) (version 0.4)",
   "is_illustrative_sample": false,
   "levels_checked": [
@@ -11,23 +11,23 @@
   "findings": [],
   "generator_warnings": [
     "Level 1: Unassigned common area: 2.20 m² of the 336.00 m² floor belongs to no unit, core or circulation.",
-    "Level 1: Entrance doors are assumed at the middle of each unit's wall on the landing. Stair flights are not drawn.",
+    "Level 1: Entrance doors start at the middle of each unit's wall on the landing and may move along it where the room layout needs (travel distance re-measured). Stair flights are not drawn.",
     "Level 1: Side walls are treated as blind party walls; daylight comes from the street and the rear.",
     "Level 1: Walls between units and around the landing use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
-    "Level 1: L1-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U01 (Apartment 2BR): Bathroom, WC ventilated by a shaft (min. 0.8 x 1 m, Arrete Municipal Permanent art. 32), stacked floor to floor.",
     "Level 1: L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
-    "Level 1: L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U02 (Apartment 1BR): Bathroom, WC ventilated by a shaft (min. 0.8 x 1 m, Arrete Municipal Permanent art. 32), stacked floor to floor.",
     "Level 1: L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
-    "Level 1: L1-U03 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 1: L1-U04 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
+    "Level 1: L1-U03 (Studio): Bathroom ventilated by a shaft (min. 0.8 x 1 m, Arrete Municipal Permanent art. 32), stacked floor to floor.",
+    "Level 1: L1-U04 (Studio): Bathroom ventilated by a shaft (min. 0.8 x 1 m, Arrete Municipal Permanent art. 32), stacked floor to floor.",
     "Level 1: Leftover 2.20 m²: shaft -- service shaft (ventilation, pipes); not reachable.",
     "Level 1: L1-U05 (Studio, 46.30 m²) is ADDED BY THE PLAN in the floor area the unit calculation left over; it is included in the unit counts.",
     "Level 1: An unassigned area of 2.20 m² touches no common circulation and cannot be reached (it could serve as a shaft or be added to a flat)."
   ],
   "not_checked": [
     "Brief level(s) [-1, 0, 2] are not in this result -- not checked.",
-    "Doors and wet-area adjacency/stacking: no fields in the return contract (schema 1.0).",
-    "Doors inside units, and whether every room can be reached: not checked.",
+    "Doors inside units, whether every room can be reached and where WC doors open: not in the return contract (enforced by the generator and its tests, not by these checks).",
+    "Wet-area adjacency and stacking floor to floor: not in the return contract.",
     "Measurements are taken as reported by the generator; outlines are not re-measured."
   ],
   "fail_count": 0,

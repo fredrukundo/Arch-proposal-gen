@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "brief_id": "CASA-MAA-005",
-  "brief_schema_version": "1.8",
-  "result_schema_version": "1.0",
+  "brief_schema_version": "1.9",
+  "result_schema_version": "1.1",
   "generator": "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms) (version 0.4)",
   "is_illustrative_sample": false,
   "levels_checked": [
@@ -11,69 +11,236 @@
   ],
   "findings": [
     {
+      "severity": "fail",
+      "check": "program.unit_count",
+      "level": 1,
+      "subject": "level",
+      "message": "Units drawn {} do not match the program's {'apartment_1BR': 1, 'apartment_2BR': 1, 'studio': 1} for this level.",
+      "measured": {},
+      "required": {
+        "apartment_1BR": 1,
+        "apartment_2BR": 1,
+        "studio": 1
+      },
+      "rule": null,
+      "rule_status": null,
+      "rule_source": null
+    },
+    {
+      "severity": "fail",
+      "check": "program.unplaced_units",
+      "level": 1,
+      "subject": "level",
+      "message": "1 x apartment_1BR reported as not placed: no arrangement fits: 1 unit(s) on the street side, core 2.5 x 5 m: zone behind the street row is 5.10 m deep; landing + core need 6.4 m 1 unit(s) on the street side, core 5 x 2.5 m: central zone is 4.07 m wide; the core needs 5 m 2 unit(s) on the street side, core 2.5 x 5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) 2 unit(s) on the street side, core 5 x 2.5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): corridor band 2.88 m: no room for a 2.5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): the street row needs units 9.46 m deep (maximum 9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (band): corridor band 2.88 m: no room for a 5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (slot): apartment_2BR has 9.17 m of facade; its rooms need 10.10 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): -0.30 m left for the corridor; it needs 1.4 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): -0.45 m left for the corridor; it needs 1.4 m",
+      "measured": 1,
+      "required": 0,
+      "rule": null,
+      "rule_status": null,
+      "rule_source": null
+    },
+    {
+      "severity": "fail",
+      "check": "program.unplaced_units",
+      "level": 1,
+      "subject": "level",
+      "message": "1 x apartment_2BR reported as not placed: no arrangement fits: 1 unit(s) on the street side, core 2.5 x 5 m: zone behind the street row is 5.10 m deep; landing + core need 6.4 m 1 unit(s) on the street side, core 5 x 2.5 m: central zone is 4.07 m wide; the core needs 5 m 2 unit(s) on the street side, core 2.5 x 5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) 2 unit(s) on the street side, core 5 x 2.5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): corridor band 2.88 m: no room for a 2.5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): the street row needs units 9.46 m deep (maximum 9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (band): corridor band 2.88 m: no room for a 5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (slot): apartment_2BR has 9.17 m of facade; its rooms need 10.10 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): -0.30 m left for the corridor; it needs 1.4 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): -0.45 m left for the corridor; it needs 1.4 m",
+      "measured": 1,
+      "required": 0,
+      "rule": null,
+      "rule_status": null,
+      "rule_source": null
+    },
+    {
+      "severity": "fail",
+      "check": "program.unplaced_units",
+      "level": 1,
+      "subject": "level",
+      "message": "1 x studio reported as not placed: no arrangement fits: 1 unit(s) on the street side, core 2.5 x 5 m: zone behind the street row is 5.10 m deep; landing + core need 6.4 m 1 unit(s) on the street side, core 5 x 2.5 m: central zone is 4.07 m wide; the core needs 5 m 2 unit(s) on the street side, core 2.5 x 5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) 2 unit(s) on the street side, core 5 x 2.5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): corridor band 2.88 m: no room for a 2.5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): the street row needs units 9.46 m deep (maximum 9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (band): corridor band 2.88 m: no room for a 5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (slot): apartment_2BR has 9.17 m of facade; its rooms need 10.10 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): -0.30 m left for the corridor; it needs 1.4 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): -0.45 m left for the corridor; it needs 1.4 m",
+      "measured": 1,
+      "required": 0,
+      "rule": null,
+      "rule_status": null,
+      "rule_source": null
+    },
+    {
+      "severity": "fail",
+      "check": "core.stair_count",
+      "level": 1,
+      "subject": "core",
+      "message": "0 stair(s) drawn; 1 required.",
+      "measured": 0,
+      "required": 1,
+      "rule": "core.stair_count",
+      "rule_status": "verified",
+      "rule_source": "Morocco Decree 2-14-499 (2014), residential fire safety regulation, section 3.7.1.1 §2 (as cited by the Daba.Dar architect, 2026-10-20); https://www.auo.org.ma/Textes/2.14.499-ar.pdf"
+    },
+    {
       "severity": "warning",
+      "check": "core.size",
+      "level": 1,
+      "subject": "core",
+      "message": "Core drawn 0 x 0 m is smaller than the brief's 2.5 x 5 m (either orientation).",
+      "measured": [
+        0.0,
+        0.0
+      ],
+      "required": [
+        2.5,
+        5.0
+      ],
+      "rule": "core.core_width_m",
+      "rule_status": "estimated",
+      "rule_source": "Derived from Morocco Decree 2-14-499 (residential fire safety regulation), section 3.7.1.2 'Dimension des escaliers': straight stair = two flights of 1.20 m minimum width each + 0.10 m central void -> 2.50 m clear. Read from the French text published at https://www.sgg.gov.ma/portals/0/AvantProjet/85/Avp_dec_2.14.499_Fr.pdf (headed 'Projet de décret'). Recorded 2026-11-10 at the user's request to use a standard Moroccan size."
+    },
+    {
+      "severity": "fail",
       "check": "circulation.typology",
       "level": 1,
       "subject": "circulation",
-      "message": "Corridor typology 'single_loaded' used; the brief prefers 'point_access' (a permitted alternative -- a deviation, not a rule breach).",
-      "measured": "single_loaded",
+      "message": "Corridor typology 'none_drawn' used; the brief prescribes 'point_access'.",
+      "measured": "none_drawn",
       "required": "point_access",
       "rule": "circulation.corridor_typology",
       "rule_status": "configured",
       "rule_source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)"
     },
     {
+      "severity": "fail",
+      "check": "circulation.min_width",
+      "level": 1,
+      "subject": "circulation",
+      "message": "Narrowest clear circulation width is 0 m; the minimum is 1.4 m.",
+      "measured": 0.0,
+      "required": 1.4,
+      "rule": "circulation.corridor_min_clear_width_m",
+      "rule_status": "configured",
+      "rule_source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)"
+    },
+    {
+      "severity": "fail",
+      "check": "program.unit_count",
+      "level": 2,
+      "subject": "level",
+      "message": "Units drawn {} do not match the program's {'apartment_1BR': 1, 'apartment_2BR': 1, 'studio': 1} for this level.",
+      "measured": {},
+      "required": {
+        "apartment_1BR": 1,
+        "apartment_2BR": 1,
+        "studio": 1
+      },
+      "rule": null,
+      "rule_status": null,
+      "rule_source": null
+    },
+    {
+      "severity": "fail",
+      "check": "program.unplaced_units",
+      "level": 2,
+      "subject": "level",
+      "message": "1 x apartment_1BR reported as not placed: no arrangement fits: 1 unit(s) on the street side, core 2.5 x 5 m: zone behind the street row is 5.10 m deep; landing + core need 6.4 m 1 unit(s) on the street side, core 5 x 2.5 m: central zone is 4.07 m wide; the core needs 5 m 2 unit(s) on the street side, core 2.5 x 5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) 2 unit(s) on the street side, core 5 x 2.5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): corridor band 2.88 m: no room for a 2.5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): the street row needs units 9.46 m deep (maximum 9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (band): corridor band 2.88 m: no room for a 5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (slot): apartment_2BR has 9.17 m of facade; its rooms need 10.10 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): -0.30 m left for the corridor; it needs 1.4 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): -0.45 m left for the corridor; it needs 1.4 m",
+      "measured": 1,
+      "required": 0,
+      "rule": null,
+      "rule_status": null,
+      "rule_source": null
+    },
+    {
+      "severity": "fail",
+      "check": "program.unplaced_units",
+      "level": 2,
+      "subject": "level",
+      "message": "1 x apartment_2BR reported as not placed: no arrangement fits: 1 unit(s) on the street side, core 2.5 x 5 m: zone behind the street row is 5.10 m deep; landing + core need 6.4 m 1 unit(s) on the street side, core 5 x 2.5 m: central zone is 4.07 m wide; the core needs 5 m 2 unit(s) on the street side, core 2.5 x 5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) 2 unit(s) on the street side, core 5 x 2.5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): corridor band 2.88 m: no room for a 2.5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): the street row needs units 9.46 m deep (maximum 9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (band): corridor band 2.88 m: no room for a 5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (slot): apartment_2BR has 9.17 m of facade; its rooms need 10.10 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): -0.30 m left for the corridor; it needs 1.4 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): -0.45 m left for the corridor; it needs 1.4 m",
+      "measured": 1,
+      "required": 0,
+      "rule": null,
+      "rule_status": null,
+      "rule_source": null
+    },
+    {
+      "severity": "fail",
+      "check": "program.unplaced_units",
+      "level": 2,
+      "subject": "level",
+      "message": "1 x studio reported as not placed: no arrangement fits: 1 unit(s) on the street side, core 2.5 x 5 m: zone behind the street row is 5.10 m deep; landing + core need 6.4 m 1 unit(s) on the street side, core 5 x 2.5 m: central zone is 4.07 m wide; the core needs 5 m 2 unit(s) on the street side, core 2.5 x 5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) 2 unit(s) on the street side, core 5 x 2.5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): corridor band 2.88 m: no room for a 2.5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): the street row needs units 9.46 m deep (maximum 9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (band): corridor band 2.88 m: no room for a 5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (slot): apartment_2BR has 9.17 m of facade; its rooms need 10.10 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): -0.30 m left for the corridor; it needs 1.4 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): -0.45 m left for the corridor; it needs 1.4 m",
+      "measured": 1,
+      "required": 0,
+      "rule": null,
+      "rule_status": null,
+      "rule_source": null
+    },
+    {
+      "severity": "fail",
+      "check": "core.stair_count",
+      "level": 2,
+      "subject": "core",
+      "message": "0 stair(s) drawn; 1 required.",
+      "measured": 0,
+      "required": 1,
+      "rule": "core.stair_count",
+      "rule_status": "verified",
+      "rule_source": "Morocco Decree 2-14-499 (2014), residential fire safety regulation, section 3.7.1.1 §2 (as cited by the Daba.Dar architect, 2026-10-20); https://www.auo.org.ma/Textes/2.14.499-ar.pdf"
+    },
+    {
       "severity": "warning",
+      "check": "core.size",
+      "level": 2,
+      "subject": "core",
+      "message": "Core drawn 0 x 0 m is smaller than the brief's 2.5 x 5 m (either orientation).",
+      "measured": [
+        0.0,
+        0.0
+      ],
+      "required": [
+        2.5,
+        5.0
+      ],
+      "rule": "core.core_width_m",
+      "rule_status": "estimated",
+      "rule_source": "Derived from Morocco Decree 2-14-499 (residential fire safety regulation), section 3.7.1.2 'Dimension des escaliers': straight stair = two flights of 1.20 m minimum width each + 0.10 m central void -> 2.50 m clear. Read from the French text published at https://www.sgg.gov.ma/portals/0/AvantProjet/85/Avp_dec_2.14.499_Fr.pdf (headed 'Projet de décret'). Recorded 2026-11-10 at the user's request to use a standard Moroccan size."
+    },
+    {
+      "severity": "fail",
       "check": "circulation.typology",
       "level": 2,
       "subject": "circulation",
-      "message": "Corridor typology 'single_loaded' used; the brief prefers 'point_access' (a permitted alternative -- a deviation, not a rule breach).",
-      "measured": "single_loaded",
+      "message": "Corridor typology 'none_drawn' used; the brief prescribes 'point_access'.",
+      "measured": "none_drawn",
       "required": "point_access",
       "rule": "circulation.corridor_typology",
+      "rule_status": "configured",
+      "rule_source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)"
+    },
+    {
+      "severity": "fail",
+      "check": "circulation.min_width",
+      "level": 2,
+      "subject": "circulation",
+      "message": "Narrowest clear circulation width is 0 m; the minimum is 1.4 m.",
+      "measured": 0.0,
+      "required": 1.4,
+      "rule": "circulation.corridor_min_clear_width_m",
       "rule_status": "configured",
       "rule_source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)"
     }
   ],
   "generator_warnings": [
-    "Level 1: Corridor layout (single-loaded): units open onto a corridor, not a stair landing. The corridor has no window: it needs artificial light and ventilation.",
-    "Level 1: Unassigned common area: 8.39 m² of the 275.00 m² floor belongs to no unit, core or corridor (the unit program uses 178.84 m²); its use is for the architect to decide.",
-    "Level 1: Entrance doors are placed on each unit's corridor wall, as close to the nearest stair as the door allows. Stair flights are not drawn.",
-    "Level 1: Side walls are treated as blind party walls; daylight comes from the street only (the corridor runs behind the units).",
-    "Level 1: Walls between units and around the corridor use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
-    "Level 1: The corridor is 1.94 m wide, wider than the 1.4 m minimum: 13.30 m² of it could become light wells or shared space.",
-    "Level 1: L1-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 1: L1-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
-    "Level 1: L1-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 1: L1-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
-    "Level 1: L1-U03 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 1: Leftover 8.39 m²: enclosed -- enclosed, not reachable from the circulation; could be joined to L1-U01 or L1-U02 by the architect (that would change the flat's area, so it is not done here).",
-    "Level 2: Corridor layout (single-loaded): units open onto a corridor, not a stair landing. The corridor has no window: it needs artificial light and ventilation.",
-    "Level 2: Unassigned common area: 8.39 m² of the 275.00 m² floor belongs to no unit, core or corridor (the unit program uses 178.84 m²); its use is for the architect to decide.",
-    "Level 2: Entrance doors are placed on each unit's corridor wall, as close to the nearest stair as the door allows. Stair flights are not drawn.",
-    "Level 2: Side walls are treated as blind party walls; daylight comes from the street only (the corridor runs behind the units).",
-    "Level 2: Walls between units and around the corridor use walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption awaiting architect confirmation.",
-    "Level 2: The corridor is 1.94 m wide, wider than the 1.4 m minimum: 13.30 m² of it could become light wells or shared space.",
-    "Level 2: L2-U01 (Apartment 2BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 2: L2-U01: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
-    "Level 2: L2-U02 (Apartment 1BR): no window in Kitchen, Bathroom, WC -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 2: L2-U02: the door between hall#1 and toilet#1 is 0.80 m wide (the wall is too short for 0.9 m).",
-    "Level 2: L2-U03 (Studio): no window in Kitchen / entry, Bathroom -- a ventilation shaft or mechanical ventilation is needed.",
-    "Level 2: Leftover 8.39 m²: enclosed -- enclosed, not reachable from the circulation; could be joined to L2-U01 or L2-U02 by the architect (that would change the flat's area, so it is not done here)."
+    "Level 1: Nothing was drawn for this level: no arrangement fits: 1 unit(s) on the street side, core 2.5 x 5 m: zone behind the street row is 5.10 m deep; landing + core need 6.4 m 1 unit(s) on the street side, core 5 x 2.5 m: central zone is 4.07 m wide; the core needs 5 m 2 unit(s) on the street side, core 2.5 x 5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) 2 unit(s) on the street side, core 5 x 2.5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): corridor band 2.88 m: no room for a 2.5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): the street row needs units 9.46 m deep (maximum 9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (band): corridor band 2.88 m: no room for a 5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (slot): apartment_2BR has 9.17 m of facade; its rooms need 10.10 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): -0.30 m left for the corridor; it needs 1.4 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): -0.45 m left for the corridor; it needs 1.4 m",
+    "Level 2: Nothing was drawn for this level: no arrangement fits: 1 unit(s) on the street side, core 2.5 x 5 m: zone behind the street row is 5.10 m deep; landing + core need 6.4 m 1 unit(s) on the street side, core 5 x 2.5 m: central zone is 4.07 m wide; the core needs 5 m 2 unit(s) on the street side, core 2.5 x 5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) 2 unit(s) on the street side, core 5 x 2.5 m: units behind the street row would be 4.71 m deep (allowed 5-9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): corridor band 2.88 m: no room for a 2.5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): the street row needs units 9.46 m deep (maximum 9 m) single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (band): corridor band 2.88 m: no room for a 5 m deep core and a 1.4 m corridor single_loaded, 3 unit(s) on the street, 1 stair(s), core 2.5 x 5 m (slot): apartment_2BR has 9.17 m of facade; its rooms need 10.10 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (band): -0.30 m left for the corridor; it needs 1.4 m double_loaded, 1 unit(s) on the street, 1 stair(s), core 5 x 2.5 m (slot): -0.45 m left for the corridor; it needs 1.4 m"
   ],
   "not_checked": [
     "Brief level(s) [-1, 0, 3] are not in this result -- not checked.",
-    "Doors and wet-area adjacency/stacking: no fields in the return contract (schema 1.0).",
-    "Doors inside units, and whether every room can be reached: not checked.",
+    "Doors inside units, whether every room can be reached and where WC doors open: not in the return contract (enforced by the generator and its tests, not by these checks).",
+    "Wet-area adjacency and stacking floor to floor: not in the return contract.",
     "Measurements are taken as reported by the generator; outlines are not re-measured."
   ],
-  "fail_count": 0,
+  "fail_count": 14,
   "warning_count": 2,
-  "passed": true,
+  "passed": false,
   "requires_architect_review": true,
   "review_reasons": [
+    "14 check(s) FAILED -- the plan does not match the program/rules.",
     "2 warning(s) against estimated rules or brief deviations.",
-    "The generator reported 24 warning(s).",
+    "The generator reported 2 warning(s).",
     "The Design Brief itself is flagged for architect review."
   ]
 }

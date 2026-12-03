@@ -1,0 +1,769 @@
+{
+  "schema_version": "1.9",
+  "brief_id": "CASA-MAA-005",
+  "site": {
+    "plot_id": "CASA-MAA-005",
+    "width_m": 15.0,
+    "depth_m": 25.0,
+    "area_m2": 374.0,
+    "front_setback_m": 0.0,
+    "rear_setback_m": 4.0,
+    "side_setback_m": 0.0,
+    "buildable_width_m": 11.0,
+    "buildable_depth_m": 25.0,
+    "footprint_area_m2": 275.0,
+    "footprint_source": "setback",
+    "street_frontage_m": 25.0,
+    "front_to_back_m": 15.0,
+    "buildable_street_frontage_m": 25.0,
+    "buildable_front_to_back_m": 11.0,
+    "plate_street_frontage_m": 25.0,
+    "plate_front_to_back_m": 11.0,
+    "plate_source": "setback_rectangle"
+  },
+  "building": {
+    "above_ground_levels": 4,
+    "floor_to_floor_m": 3.6,
+    "realized_height_m": 14.4,
+    "has_underground": true,
+    "typical_levels": [
+      1,
+      2
+    ],
+    "typical_floor_repeat_count": 2,
+    "top_floor_condition": "none"
+  },
+  "levels": [
+    {
+      "level": -1,
+      "level_role": "underground",
+      "use": "parking",
+      "gross_floor_area_m2": 176.47,
+      "repeats_typical_floor": false,
+      "units": [],
+      "commercial_gross_area_m2": null
+    },
+    {
+      "level": 0,
+      "level_role": "ground_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 275.0,
+      "repeats_typical_floor": false,
+      "units": [
+        {
+          "typology_id": "apartment_1BR",
+          "count": 1,
+          "target_net_area_m2": 59.17,
+          "net_area_range_m2": {
+            "min": 50,
+            "typical": 58,
+            "max": 65
+          }
+        },
+        {
+          "typology_id": "apartment_2BR",
+          "count": 1,
+          "target_net_area_m2": 76.67,
+          "net_area_range_m2": {
+            "min": 65,
+            "typical": 75,
+            "max": 85
+          }
+        },
+        {
+          "typology_id": "studio",
+          "count": 1,
+          "target_net_area_m2": 43,
+          "net_area_range_m2": {
+            "min": 35,
+            "typical": 42,
+            "max": 48
+          }
+        }
+      ],
+      "commercial_gross_area_m2": null
+    },
+    {
+      "level": 1,
+      "level_role": "typical_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 275.0,
+      "repeats_typical_floor": true,
+      "units": [
+        {
+          "typology_id": "apartment_1BR",
+          "count": 1,
+          "target_net_area_m2": 59.17,
+          "net_area_range_m2": {
+            "min": 50,
+            "typical": 58,
+            "max": 65
+          }
+        },
+        {
+          "typology_id": "apartment_2BR",
+          "count": 1,
+          "target_net_area_m2": 76.67,
+          "net_area_range_m2": {
+            "min": 65,
+            "typical": 75,
+            "max": 85
+          }
+        },
+        {
+          "typology_id": "studio",
+          "count": 1,
+          "target_net_area_m2": 43,
+          "net_area_range_m2": {
+            "min": 35,
+            "typical": 42,
+            "max": 48
+          }
+        }
+      ],
+      "commercial_gross_area_m2": null
+    },
+    {
+      "level": 2,
+      "level_role": "typical_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 275.0,
+      "repeats_typical_floor": true,
+      "units": [
+        {
+          "typology_id": "apartment_1BR",
+          "count": 1,
+          "target_net_area_m2": 59.17,
+          "net_area_range_m2": {
+            "min": 50,
+            "typical": 58,
+            "max": 65
+          }
+        },
+        {
+          "typology_id": "apartment_2BR",
+          "count": 1,
+          "target_net_area_m2": 76.67,
+          "net_area_range_m2": {
+            "min": 65,
+            "typical": 75,
+            "max": 85
+          }
+        },
+        {
+          "typology_id": "studio",
+          "count": 1,
+          "target_net_area_m2": 43,
+          "net_area_range_m2": {
+            "min": 35,
+            "typical": 42,
+            "max": 48
+          }
+        }
+      ],
+      "commercial_gross_area_m2": null
+    },
+    {
+      "level": 3,
+      "level_role": "top_floor",
+      "use": "residential",
+      "gross_floor_area_m2": 275.0,
+      "repeats_typical_floor": false,
+      "units": [
+        {
+          "typology_id": "apartment_1BR",
+          "count": 1,
+          "target_net_area_m2": 59.17,
+          "net_area_range_m2": {
+            "min": 50,
+            "typical": 58,
+            "max": 65
+          }
+        },
+        {
+          "typology_id": "apartment_2BR",
+          "count": 1,
+          "target_net_area_m2": 76.67,
+          "net_area_range_m2": {
+            "min": 65,
+            "typical": 75,
+            "max": 85
+          }
+        },
+        {
+          "typology_id": "studio",
+          "count": 1,
+          "target_net_area_m2": 43,
+          "net_area_range_m2": {
+            "min": 35,
+            "typical": 42,
+            "max": 48
+          }
+        }
+      ],
+      "commercial_gross_area_m2": null
+    }
+  ],
+  "unit_modules": [
+    {
+      "typology_id": "studio",
+      "label": "Studio",
+      "net_area_range_m2": {
+        "min": 35,
+        "typical": 42,
+        "max": 48
+      },
+      "readiness": "estimated",
+      "room_program": {
+        "typology_id": "studio",
+        "rooms": [
+          {
+            "room_type": "main_room",
+            "count": 1,
+            "enclosed": null,
+            "notes": "One undivided room for living, dining and sleeping. No minimum area or width for this room kind exists in room_rules."
+          },
+          {
+            "room_type": "kitchen",
+            "count": 1,
+            "enclosed": false,
+            "notes": "Open counter inside the main room, not a separate room. room_rules.kitchen_min_area_m2 is written for a separate kitchen; no rule exists for an open counter."
+          },
+          {
+            "room_type": "bathroom",
+            "count": 1,
+            "enclosed": null,
+            "notes": null
+          }
+        ],
+        "status": "estimated",
+        "source": "MVP/DAR SALA - Residential Green Building - July 2026.pdf, page 3, 'Floor Plan (Level 1)' -- rooms inferred from furniture/fixture symbols (the plan has no room names); reading in docs/room_lists/README.md. Dar Sala 'Studio A' (44.15 m2) list adopted unchanged for this rule set by the user, 2026-11-11.",
+        "notes": "No balcony (user decision 2026-11-11: no balconies in the first floor plans; no balcony rule or size exists).",
+        "open_points": []
+      }
+    },
+    {
+      "typology_id": "apartment_1BR",
+      "label": "Apartment 1BR",
+      "net_area_range_m2": {
+        "min": 50,
+        "typical": 58,
+        "max": 65
+      },
+      "readiness": "estimated",
+      "room_program": {
+        "typology_id": "apartment_1BR",
+        "rooms": [
+          {
+            "room_type": "living",
+            "count": 1,
+            "enclosed": null,
+            "notes": null
+          },
+          {
+            "room_type": "bedroom",
+            "count": 1,
+            "enclosed": null,
+            "notes": null
+          },
+          {
+            "room_type": "kitchen",
+            "count": 1,
+            "enclosed": true,
+            "notes": "Separate closed kitchen: a Dar.AI decision (the reference drawing is unclear). Closed kitchens are the usual preference in Moroccan homes, and room_rules.kitchen_min_area_m2 is written for one."
+          },
+          {
+            "room_type": "bathroom",
+            "count": 1,
+            "enclosed": null,
+            "notes": null
+          },
+          {
+            "room_type": "toilet",
+            "count": 1,
+            "enclosed": null,
+            "notes": "The reference shows two small wet rooms; read here as one bathroom + one separate WC (a Dar.AI decision: two full bathrooms are excessive at 50-65 m2)."
+          }
+        ],
+        "status": "estimated",
+        "source": "MVP/DAR SALA - Residential Green Building - July 2026.pdf, page 3, 'Floor Plan (Level 1)', 'Appart Type A' (72.80 m2) -- rooms inferred from furniture/fixture symbols; reading in docs/room_lists/README.md. The user chose the Type A list (2026-11-11). Its two points the drawing left unclear were then decided by Dar.AI at the user's request ('as an expert architect designer in Morocco, make the right decision'; plan approved 2026-11-11): a separate closed kitchen, and the two wet rooms read as one bathroom + one separate WC. Not confirmed by an architect.",
+        "notes": "Type A is 72.80 m2; this rule set's one-bedroom is 50-65 m2, so rooms will be tighter than in the reference. The balcony of Type A is not carried over (user decision 2026-11-11: no balconies for now).",
+        "open_points": []
+      }
+    },
+    {
+      "typology_id": "apartment_2BR",
+      "label": "Apartment 2BR",
+      "net_area_range_m2": {
+        "min": 65,
+        "typical": 75,
+        "max": 85
+      },
+      "readiness": "estimated",
+      "room_program": {
+        "typology_id": "apartment_2BR",
+        "rooms": [
+          {
+            "room_type": "living",
+            "count": 1,
+            "enclosed": null,
+            "notes": null
+          },
+          {
+            "room_type": "bedroom",
+            "count": 2,
+            "enclosed": null,
+            "notes": null
+          },
+          {
+            "room_type": "kitchen",
+            "count": 1,
+            "enclosed": true,
+            "notes": null
+          },
+          {
+            "room_type": "bathroom",
+            "count": 1,
+            "enclosed": null,
+            "notes": null
+          },
+          {
+            "room_type": "toilet",
+            "count": 1,
+            "enclosed": null,
+            "notes": "Separate WC without shower. No minimum area for this room kind exists in room_rules."
+          }
+        ],
+        "status": "estimated",
+        "source": "User decision 2026-11-11 (a Dar.AI suggestion the user accepted; NOT read from a drawing): the Dar Sala 'Appart Type B' list (two bedrooms each with a bathroom, a third wet room, a kitchen; 100.60-110 m2) was judged too large for this rule set's 65-85 m2 two-bedroom, so a reduced list is used. Reference reading in docs/room_lists/README.md.",
+        "notes": "No balcony (user decision 2026-11-11). The separate kitchen follows the reference's right-wing Type B, where a kitchen room with hob and sink is clearly drawn.",
+        "open_points": []
+      }
+    }
+  ],
+  "total_units": 12,
+  "rules": {
+    "core": {
+      "stair_count": {
+        "value": 1,
+        "status": "verified",
+        "source": "Morocco Decree 2-14-499 (2014), residential fire safety regulation, section 3.7.1.1 §2 (as cited by the Daba.Dar architect, 2026-10-20); https://www.auo.org.ma/Textes/2.14.499-ar.pdf",
+        "unit": "count",
+        "notes": "Stairs per building by height. Up to R+4 (5 above-ground levels incl. ground) one stair may be used subject to all other requirements (travel distance, fire classification); R+5 and above (6+ levels) require an additional rescue staircase. The one-stair case still needs the max_travel_distance_m check on each generated plan. Resolved from height schedule for 4 above-ground level(s): [{'max_levels': 5, 'value': 1}, {'max_levels': None, 'value': 2}]."
+      },
+      "stair_type": {
+        "value": "dog_leg",
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": null,
+        "notes": "e.g. dog_leg, straight, scissor. Typical compact two-flight stair with intermediate landing; protected enclosure and stretcher manoeuvrability still required."
+      },
+      "elevator_required": {
+        "value": false,
+        "status": "configured",
+        "source": "Daba.Dar architect default, 2026-11-06: elevator only for R+4 and above (not a statutory requirement)",
+        "unit": "boolean",
+        "notes": "Default by height: up to R+3 (4 above-ground levels incl. ground) no elevator; R+4 and above (5+ levels) elevator required. A design default, not a cited regulation -- local permit and universal-access rules (Law 10-03 / Decree 2-11-246) must still be checked per project. Resolved from height schedule for 4 above-ground level(s): [{'max_levels': 4, 'value': False}, {'max_levels': None, 'value': True}]."
+      },
+      "core_width_m": {
+        "value": 2.5,
+        "status": "estimated",
+        "source": "Derived from Morocco Decree 2-14-499 (residential fire safety regulation), section 3.7.1.2 'Dimension des escaliers': straight stair = two flights of 1.20 m minimum width each + 0.10 m central void -> 2.50 m clear. Read from the French text published at https://www.sgg.gov.ma/portals/0/AvantProjet/85/Avp_dec_2.14.499_Fr.pdf (headed 'Projet de décret'). Recorded 2026-11-10 at the user's request to use a standard Moroccan size.",
+        "unit": "m",
+        "notes": "CLEAR stair width for a building WITHOUT a lift (walls excluded). Used in place of core_width_m when core.elevator_required resolves to false. Marked estimated, not verified, because the source read is the published draft text and the architect has not confirmed it; a stair-only core has no lift shaft or service risers included. Resolved for a building WITHOUT an elevator: taken from core.core_width_no_elevator_m (the with-elevator value was 5.5)."
+      },
+      "core_depth_m": {
+        "value": 5.0,
+        "status": "estimated",
+        "source": "Landings: Morocco Decree 2-14-499 section 3.7.1.2 (two landings of 1.25 m). Flight length: Dar.AI assumption 2026-11-10, NOT from the decree (which gives no step sizes) -- 3.6 m floor-to-floor in two flights, 0.18 m risers and 0.28 m treads -> 10 risers / 9 treads = 2.52 m per flight. Total 1.25 + 2.52 + 1.25 = 5.02, recorded as 5.0 m. Approved by the user as 'estimated' on 2026-11-10; architect to confirm.",
+        "unit": "m",
+        "notes": "CLEAR stair length for a building WITHOUT a lift (walls excluded). Used in place of core_depth_m when core.elevator_required resolves to false. The flight length depends on the floor-to-floor height (3.6 m assumed, as in Casablanca Maârif) and on step sizes the architect must confirm. Resolved for a building WITHOUT an elevator: taken from core.core_depth_no_elevator_m (the with-elevator value was 5.8)."
+      },
+      "core_width_no_elevator_m": {
+        "value": 2.5,
+        "status": "estimated",
+        "source": "Derived from Morocco Decree 2-14-499 (residential fire safety regulation), section 3.7.1.2 'Dimension des escaliers': straight stair = two flights of 1.20 m minimum width each + 0.10 m central void -> 2.50 m clear. Read from the French text published at https://www.sgg.gov.ma/portals/0/AvantProjet/85/Avp_dec_2.14.499_Fr.pdf (headed 'Projet de décret'). Recorded 2026-11-10 at the user's request to use a standard Moroccan size.",
+        "unit": "m",
+        "notes": "CLEAR stair width for a building WITHOUT a lift (walls excluded). Used in place of core_width_m when core.elevator_required resolves to false. Marked estimated, not verified, because the source read is the published draft text and the architect has not confirmed it; a stair-only core has no lift shaft or service risers included."
+      },
+      "core_depth_no_elevator_m": {
+        "value": 5.0,
+        "status": "estimated",
+        "source": "Landings: Morocco Decree 2-14-499 section 3.7.1.2 (two landings of 1.25 m). Flight length: Dar.AI assumption 2026-11-10, NOT from the decree (which gives no step sizes) -- 3.6 m floor-to-floor in two flights, 0.18 m risers and 0.28 m treads -> 10 risers / 9 treads = 2.52 m per flight. Total 1.25 + 2.52 + 1.25 = 5.02, recorded as 5.0 m. Approved by the user as 'estimated' on 2026-11-10; architect to confirm.",
+        "unit": "m",
+        "notes": "CLEAR stair length for a building WITHOUT a lift (walls excluded). Used in place of core_depth_m when core.elevator_required resolves to false. The flight length depends on the floor-to-floor height (3.6 m assumed, as in Casablanca Maârif) and on step sizes the architect must confirm."
+      }
+    },
+    "circulation": {
+      "corridor_typology": {
+        "value": "point_access",
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": null,
+        "notes": "point_access, single_loaded or double_loaded. Baseline for narrow Moroccan urban plots such as the 8 x 16 m footprint in the brief. Switch to single_loaded or double_loaded based on floor plate geometry and approved means of egress."
+      },
+      "corridor_min_clear_width_m": {
+        "value": 1.4,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": "m",
+        "notes": "Clear unobstructed corridor width. Conservative design target; not established here as a universally applicable residential legal minimum. Accessibility/egress review required."
+      },
+      "max_travel_distance_m": {
+        "value": 15,
+        "status": "verified",
+        "source": "Morocco Decree 2-14-499 (2014), residential fire safety regulation, section 3.7.1.1 §4; https://www.auo.org.ma/Textes/2.14.499-ar.pdf",
+        "unit": "m",
+        "notes": "Apartment entry to door of nearest staircase, along travel path. Legal maximum 15 m measured along circulation from apartment door to nearest stair enclosure door. Recheck routing for each generated plan."
+      },
+      "max_units_per_landing": {
+        "value": 4,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-23, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); Bucket 15 plan approved by the user 2026-11-23 -- NOT from a regulation and NOT confirmed by an architect. Basis: one stair landing serves at most two units on each side (the landing-access layout of the floor-plan generator).",
+        "unit": "units",
+        "notes": "Above this many units on a residential floor, corridor_typology resolves to double_loaded and unit_access to from_corridor (Daba.Dar's own corridor note: 'Switch to single_loaded or double_loaded based on floor plate geometry'). Architect to confirm."
+      }
+    },
+    "entrances": {
+      "primary_entrance_side": {
+        "value": "front",
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": null,
+        "notes": "front, side or rear plot edge. Default from street frontage; reverse for landlocked/access-restricted plots or approved site layouts."
+      },
+      "unit_access": {
+        "value": "from_landing",
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": null,
+        "notes": "from_corridor or from_landing. Consistent with point_access default; if corridor_typology changes, automatically change to from_corridor."
+      }
+    },
+    "unit_placement": {
+      "frontage_preference": {
+        "value": [
+          "apartment_2BR",
+          "apartment_1BR",
+          "studio"
+        ],
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
+        "unit": null,
+        "notes": "Ordered apartment typology IDs receiving street facade priority. IDs aligned to the unit-mix tables (data/unit_mix/morocco/*.json) on 2026-10-20; the architect's original list was ['2br','1br','studio']. Salé's table uses different IDs (apartment_A/B, penthouse) and is flagged in its briefs. Prioritize daylight, cross-ventilation and views over street-facing order."
+      },
+      "permissible_rotations_deg": {
+        "value": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": "deg",
+        "notes": "Unit module rotations. Allow rotations only if access door, wet-stack alignment, orientation and window placement remain feasible."
+      },
+      "unit_min_depth_m": {
+        "value": 5.0,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
+        "unit": "m",
+        "notes": "Conceptual minimum unit depth from external facade. Working geometric lower bound, not legal minimum; compact studio exceptions may require architect review."
+      },
+      "unit_max_depth_m": {
+        "value": 9.0,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
+        "unit": "m",
+        "notes": "Conceptual maximum unit depth from daylit facade; verify room daylight individually. Feasibility cap, not proof of daylight compliance. Rooms that lack windows at depth require redesign or compliant lightwell."
+      },
+      "ces_footprint_shape": {
+        "value": "full_frontage_reduced_depth",
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-23, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); Bucket 15 plan approved by the user 2026-11-23 -- NOT from a regulation and NOT confirmed by an architect. Basis: keeping the whole street frontage keeps the street facade continuous; reducing the depth deepens the rear yard, giving the rear units more light. The simplest buildable shape.",
+        "unit": null,
+        "notes": "A CES-governed footprint has an area but no shape. This turns it into a plate: the full buildable street frontage, depth = footprint area / frontage. Other shapes (courtyard, L) are possible and not explored. Architect to confirm."
+      }
+    },
+    "room_rules": {
+      "bedroom_min_area_m2": {
+        "value": 9.0,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 63 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "m2",
+        "notes": "'Tout local d'habitation permanente doit avoir au moins 9 m2'. Same value as the earlier Daba.Dar recommendation; now sourced."
+      },
+      "bedroom_min_width_m": {
+        "value": 2.5,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": "m",
+        "notes": "Smallest clear bedroom dimension. Clear furniture-compatible dimension. One Moroccan minimum-habitability document references 2.30 m for habitable rooms but applicability varies; use 2.50 m as target."
+      },
+      "living_min_area_m2": {
+        "value": 14.0,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 63 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "m2",
+        "notes": "'Les pièces dites salles communes ou living-room auront au moins 14 m2'. Was 12 m2 (Daba.Dar recommendation) until 2026-11-23."
+      },
+      "living_min_width_m": {
+        "value": 3.0,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": "m",
+        "notes": "Smallest clear living room dimension. Clear dimension to support furniture and circulation; project design choice."
+      },
+      "kitchen_min_area_m2": {
+        "value": 6.0,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 63 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "m2",
+        "notes": "'Les cuisines doivent avoir une surface de 6 m2 au minimum' (a one-room flat: see studio_kitchen_min_area_m2). Was 4.5 m2 (Daba.Dar recommendation) until 2026-11-23."
+      },
+      "bathroom_min_area_m2": {
+        "value": 3.2,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": "m2",
+        "notes": "Clear bathroom area including WC where applicable. Bathroom with WC/shower target; design larger accessible bathrooms separately."
+      },
+      "kitchen_min_width_m": {
+        "value": 1.8,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: a single-run worktop (0.60 m) with a 1.20 m clear passage.",
+        "unit": "m",
+        "notes": "Smallest clear dimension of a separate (enclosed) kitchen. Architect to confirm."
+      },
+      "bathroom_min_width_m": {
+        "value": 1.5,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: room for a basin, WC and shower in a row or an L.",
+        "unit": "m",
+        "notes": "Smallest clear dimension of a bathroom. Architect to confirm."
+      },
+      "toilet_min_area_m2": {
+        "value": 1.26,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: 0.90 m x 1.40 m clear, a common compact separate-WC size.",
+        "unit": "m2",
+        "notes": "Separate WC without shower. Architect to confirm; an accessible WC needs more."
+      },
+      "toilet_min_width_m": {
+        "value": 0.9,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: 0.90 m x 1.40 m clear, a common compact separate-WC size.",
+        "unit": "m",
+        "notes": "Smallest clear dimension of a separate WC. Architect to confirm."
+      },
+      "main_room_min_area_m2": {
+        "value": 14.0,
+        "status": "estimated",
+        "source": "Dar.AI reading of Casablanca's Arrêté Municipal Permanent, art. 63, approved by the user 2026-11-23 (Bucket 17): a studio's single room is read as the flat's 'salle commune ou living-room' (at least 14 m2); the same article gives one-room flats ('garçonnières') a smaller kitchen, so it expects them. The reading is Dar.AI's, NOT confirmed by an architect. Was 21 m2 (living 12 + bedroom 9, a Dar.AI derivation) until 2026-11-23.",
+        "unit": "m2",
+        "notes": "A studio's single living + sleeping room."
+      },
+      "main_room_min_width_m": {
+        "value": 3.0,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: equal to living_min_width_m of this rule set.",
+        "unit": "m",
+        "notes": "Smallest clear dimension of a studio's main room. Derived, not independently sourced."
+      },
+      "hall_min_width_m": {
+        "value": 1.0,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: a clear internal hall of 1.00 m, usual in compact Moroccan apartments.",
+        "unit": "m",
+        "notes": "Clear width of the hall/corridor INSIDE a dwelling. Not the common corridor (circulation.corridor_min_clear_width_m). Accessible units need more; architect to confirm."
+      },
+      "internal_door_width_m": {
+        "value": 0.9,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-11 -- NOT from a regulation and NOT confirmed by an architect. Basis: a 0.90 m door leaf opening.",
+        "unit": "m",
+        "notes": "Opening width of doors inside a dwelling and of the entrance door, for drawing. Architect to confirm."
+      },
+      "studio_kitchen_min_area_m2": {
+        "value": 4.0,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 63 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "m2",
+        "notes": "Kitchen of a one-room flat ('appartements constitués par une seule pièce ... la cuisine pourra avoir une surface de 4 m2'). Applies to the studio's kitchen zone."
+      },
+      "habitable_room_max_depth_ratio": {
+        "value": 2.0,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 63 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "ratio",
+        "notes": "'La profondeur des pièces habitables ne pourra dépasser le double de la hauteur ... entre le plancher et le sommet de la baie éclairante': room depth from its window wall <= this ratio x (window sill + window height). CHECKED only (Bucket 16); the layouts are not yet designed for it."
+      },
+      "toilet_door_forbidden_into": {
+        "value": [
+          "kitchen",
+          "kitchen_open",
+          "living",
+          "bedroom",
+          "main_room"
+        ],
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 73 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": null,
+        "notes": "'La porte d'entrée [d'un cabinet d'aisances] ne peut s'ouvrir ni dans une cuisine, ni dans aucune pièce d'habitation.' Applied to WCs; a studio's bathroom (which contains the WC) opens onto its entry zone."
+      }
+    },
+    "wet_areas": {
+      "stack_wet_areas_vertically": {
+        "value": true,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": "boolean",
+        "notes": "Wet room plumbing locations aligned floor to floor. Preferred cost-efficient drainage / plumbing stack; mixed-use ground floor and transfer levels can require offsets."
+      },
+      "kitchen_bathroom_adjacent": {
+        "value": true,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": "boolean",
+        "notes": "Preferred shared service wall; not a strict condition if plan constraints intervene. Preferred sharing of service wall; do not invalidate feasible units solely for missing adjacency."
+      }
+    },
+    "daylight_openings": {
+      "rooms_requiring_facade_opening": {
+        "value": [
+          "bedroom",
+          "living",
+          "main_room",
+          "kitchen"
+        ],
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 63 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": null,
+        "notes": "Habitable rooms: 'au moins une fenêtre s'ouvrant directement à l'air libre'; kitchens: 'éclairées et aérées par une ouverture vitrée ... s'ouvrant directement à l'air libre et avoir au moins 4 m de vue directe'. A light well narrower than court_min_width_m does not count for these rooms (art. 31). Kitchen and main room added 2026-11-23 (was bedroom + living, Daba.Dar recommendation)."
+      },
+      "min_window_to_floor_area_ratio": {
+        "value": 0.1667,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
+        "unit": "ratio",
+        "notes": "Concept design glazing / floor ratio; not a legal Moroccan national minimum. 1/6 conceptual window-to-floor ratio; NOT a verified nationwide Moroccan glazing prescription. Verify local regulation and whether it uses glazing, gross opening, operable or clear area. RTCM applies separately."
+      },
+      "window_height_m": {
+        "value": 1.5,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, approved by the user 2026-11-23 (Bucket 17) -- NOT from a regulation and NOT confirmed by an architect. Basis: usual Moroccan window proportions; with the 0.90 m sill the top of the window is at 2.40 m, well inside a 3.6 m storey. It sets the depth a living room or bedroom may have (room_rules.habitable_room_max_depth_ratio x 2.40 m = 4.80 m, Arrêté Municipal Permanent art. 63). Was 1.40 m until 2026-11-23.",
+        "unit": "m",
+        "notes": "Glazed height: turns the required window AREA into a width, and with the sill gives the top of the window. Architect to confirm."
+      },
+      "window_sill_height_m": {
+        "value": 0.9,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-13, decided at the user's request ('as an expert architect designer in Morocco, make the right decision'); plan approved by the user 2026-11-13 -- NOT from a regulation and NOT confirmed by an architect. Basis: a 0.90 m sill, a common height for a habitable-room window.",
+        "unit": "m",
+        "notes": "Height of the window sill above the finished floor. Used only to place windows in the 3D model and elevations. Architect to confirm."
+      },
+      "light_well_min_width_m": {
+        "value": 1.5,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-23, at the user's request (turn the spare corridor strip of CASA-MAA-003 into light wells; design decisions delegated: 'as an expert architect designer in Morocco, make the right decision') -- NOT from a regulation and NOT confirmed by an architect.",
+        "unit": "m",
+        "notes": "Smallest clear dimension of a light well open to the sky, serving kitchens, bathrooms and WCs only (not living rooms or bedrooms). Moroccan rules on light wells ('courettes') for the plot's zone must be checked; a narrow well over several storeys gives ventilation more than daylight. Architect to confirm. Since 2026-11-23: serves bathrooms and WCs only; kitchens need the facade or a court of court_min_width_m (art. 31)."
+      },
+      "kitchen_min_window_area_m2": {
+        "value": 1.0,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 63 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "m2",
+        "notes": "Kitchen glazed opening 'd'au moins 1 m de superficie' (read as 1 m2). The ratio of min_window_to_floor_area_ratio is also applied; the larger governs."
+      },
+      "court_min_width_m": {
+        "value": 4.0,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 31 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "m",
+        "notes": "A courtyard lighting habitable rooms or kitchens: 'la largeur de la cour ne pouvant être inférieure à 4,00 m'. Its area depends on the facade height (table not in the copy read): a court is therefore not yet used by the generator; light wells narrower than this serve bathrooms and WCs only."
+      },
+      "ventilation_shaft_min_width_m": {
+        "value": 0.8,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 32 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "m",
+        "notes": "'Les gaines de ventilation ... auront une section minimale de 0,80 x 1,00 m, seront visitables ... un appel d'air dans leur point bas. Seuls les W.C., cabinets de toilette ou salles de bains pourront s'y aérer.'"
+      },
+      "ventilation_shaft_min_depth_m": {
+        "value": 1.0,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, art. 32 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "m",
+        "notes": "See ventilation_shaft_min_width_m."
+      },
+      "wet_rooms_require_ventilation": {
+        "value": true,
+        "status": "verified",
+        "source": "Arrêté Municipal Permanent portant règlement général de voirie et de construction à Casablanca, arts. 32, 33 and 73 (copy published by the Ordre des Architectes, ordrearchicentre.org/wp-content/uploads/2017/05/AMP-CASA.pdf; text read by Dar.AI 2026-11-23). The copy is undated: that it is still in force, and how it combines with the national building regulation and the Agence Urbaine / commune rules, is for the architect to confirm. A Casablanca text, applied to every city until local rules are digitized (user decision 2026-11-23).",
+        "unit": "boolean",
+        "notes": "Every bathroom and WC is ventilated: a window to the open air (art. 73 for WCs, >= 8 dm2), a ventilation shaft (art. 32) or an aeration chimney (art. 33). The generator uses a window on the facade or a light well, else a shaft of the minimum section."
+      }
+    },
+    "accessibility": {
+      "accessible_common_areas": {
+        "value": true,
+        "status": "verified",
+        "source": "Morocco Decree 2-11-246 applying Law 10-03, Article 6 (collective housing accessibility); Article 8 main-entrance provisions; https://www.aumk.ma/sites/default/files/2020-07/Decret_2-11-246_relative_aux_accessibilites%5B1%5D.pdf",
+        "unit": "boolean",
+        "notes": "Main entrance, lobby and communal circulation accessible. Accessibility is an applicable obligation; exact technical provisions and route geometry must be checked for each project."
+      },
+      "accessible_unit_share": {
+        "value": 0.1,
+        "status": "configured",
+        "source": "Daba.Dar concept-design recommendation, 2026-10-20 (not a statutory minimum)",
+        "unit": "ratio",
+        "notes": "Project target, not a verified statutory Moroccan housing quota. 10% inclusive-design target, not claimed legal residential quota. The decree 2-11-246 Art 7 one-in-ten example refers to facilities in public accommodation, not ordinary apartments."
+      }
+    },
+    "walls": {
+      "exterior_wall_thickness_m": {
+        "value": 0.25,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
+        "unit": "m",
+        "notes": "Concept thickness includes selected wall build-up; energy/fire/acoustic checks needed. Assumed 25 cm assembly; confirm structural, seismic RPS 2000, thermal RTCM, fire and acoustic details."
+      },
+      "interior_wall_thickness_m": {
+        "value": 0.1,
+        "status": "estimated",
+        "source": "Architectural programming assumption for Dar.AI MVP, 2026-10-20 (not verified regulation)",
+        "unit": "m",
+        "notes": "Concept partition thickness; fire/acoustic partitions may differ. Assumed nominal 10 cm partition; structural and compartmentation walls require separate rules."
+      },
+      "unit_separating_wall_thickness_m": {
+        "value": 0.2,
+        "status": "estimated",
+        "source": "Dar.AI design assumption, 2026-11-11, decided at the user's request ('as an expert architect designer in Morocco, make the right decision') -- NOT from a regulation and NOT confirmed by an architect. Basis: common Moroccan residential practice of a 20 cm masonry wall (hollow block, or a double partition with a gap) between two dwellings and around the stair, for sound and fire separation; a 10 cm partition is used only inside a dwelling.",
+        "unit": "m",
+        "notes": "Wall between two dwellings, and between a dwelling and the common parts (stair core, landing). Architect to confirm the thickness and build-up. Added because the 0.10 m interior_wall_thickness_m is not acceptable between dwellings."
+      }
+    }
+  },
+  "provenance": {
+    "development_program_schema_version": "1.1",
+    "rule_set_id": "affordable_midrise_residential",
+    "rule_set_version": "0.12",
+    "rule_set_source": "affordable_midrise.json",
+    "phase_a_validation": "not_benchmarked",
+    "unit_mix_readiness": "estimated",
+    "program_warnings": [
+      "Phase A result for this plot is computed from digitized zoning data but not checked against a real benchmark.",
+      "Phase B unit-mix inputs are 'estimated', not fully validated market data -- unit counts are indicative.",
+      "Phase B: Small plot (floor 275 m2 < 300 m2): no commercial ground floor -- ground floor is residential with the typical-floor unit mix"
+    ],
+    "rules_requiring_review": []
+  },
+  "review": {
+    "requires_architect_review": true,
+    "reasons": [
+      "Development Program carries 3 warning(s) (see provenance.program_warnings)."
+    ]
+  }
+}

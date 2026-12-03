@@ -5,40 +5,13 @@
 <polygon points="53.3,350.1 475.8,594.0 475.8,550.1 53.3,306.2" fill="#c9d9cd" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="475.8,594.0 729.3,447.6 729.3,403.7 475.8,550.1" fill="#b3c6b8" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="736.3" y="428.7" font-size="10" text-anchor="start" fill="#55635b">Level 0 · commercial</text>
-<polygon points="53.3,306.2 475.8,550.1 475.8,506.2 53.3,262.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="475.8,550.1 729.3,403.7 729.3,359.8 475.8,506.2" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="113.8,330.1 147.3,349.4 147.3,332.4 113.8,313.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="60.4,299.3 79.4,310.3 79.4,293.2 60.4,282.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="89.3,316.0 108.4,327.0 108.4,309.9 89.3,298.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="149.4,350.7 182.8,370.0 182.8,352.9 149.4,333.6" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="188.3,373.1 207.3,384.1 207.3,367.0 188.3,356.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="217.2,389.8 236.3,400.8 236.3,383.7 217.2,372.8" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="248.8,408.1 274.7,423.0 274.7,405.9 248.8,391.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="286.8,430.0 308.4,442.4 308.4,425.4 286.8,412.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="320.3,449.3 361.9,473.3 361.9,456.3 320.3,432.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="373.5,480.1 415.1,504.1 415.1,487.0 373.5,463.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="426.8,510.8 468.4,534.8 468.4,517.8 426.8,493.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="736.3" y="384.8" font-size="10" text-anchor="start" fill="#55635b">Level 1 · homes</text>
-<polygon points="53.3,262.3 475.8,506.2 475.8,462.3 53.3,218.4" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="475.8,506.2 729.3,359.8 729.3,315.9 475.8,462.3" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="113.8,286.2 147.3,305.5 147.3,288.5 113.8,269.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="60.4,255.4 79.4,266.4 79.4,249.3 60.4,238.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="89.3,272.1 108.4,283.1 108.4,266.0 89.3,255.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="149.4,306.7 182.8,326.0 182.8,309.0 149.4,289.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="188.3,329.2 207.3,340.2 207.3,323.1 188.3,312.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="217.2,345.9 236.3,356.9 236.3,339.8 217.2,328.8" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="248.8,364.2 274.7,379.1 274.7,362.0 248.8,347.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="286.8,386.1 308.4,398.5 308.4,381.5 286.8,369.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="320.3,405.4 361.9,429.4 361.9,412.3 320.3,388.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="373.5,436.2 415.1,460.2 415.1,443.1 373.5,419.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="426.8,466.9 468.4,490.9 468.4,473.9 426.8,449.8" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="736.3" y="340.9" font-size="10" text-anchor="start" fill="#55635b">Level 2 · homes</text>
+<polygon points="53.3,306.2 475.8,550.1 475.8,506.2 53.3,262.3" fill="#fbf6e3" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="475.8,550.1 729.3,403.7 729.3,359.8 475.8,506.2" fill="#efe8cc" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="736.3" y="384.8" font-size="10" text-anchor="start" fill="#55635b">Level 1 · not designed</text>
+<polygon points="53.3,262.3 475.8,506.2 475.8,462.3 53.3,218.4" fill="#fbf6e3" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="475.8,506.2 729.3,359.8 729.3,315.9 475.8,462.3" fill="#efe8cc" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="736.3" y="340.9" font-size="10" text-anchor="start" fill="#55635b">Level 2 · not designed</text>
 <polygon points="53.3,218.4 475.8,462.3 729.3,315.9 306.8,72.0" fill="#eef3ef" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="152.9,163.9 227.3,206.9 243.9,197.3 169.5,154.3" fill="#9fb6c6" stroke="#55635b" stroke-width="0.6" stroke-linejoin="round"/>
-<polygon points="263.2,227.6 393.4,302.8 410.0,293.2 279.8,218.0" fill="#9fb6c6" stroke="#55635b" stroke-width="0.6" stroke-linejoin="round"/>
-<polygon points="412.4,313.7 446.7,333.5 463.3,323.9 429.0,304.2" fill="#9fb6c6" stroke="#55635b" stroke-width="0.6" stroke-linejoin="round"/>
-<polygon points="482.6,354.2 516.9,374.0 533.4,364.5 499.2,344.7" fill="#9fb6c6" stroke="#55635b" stroke-width="0.6" stroke-linejoin="round"/>
-<polygon points="535.9,385.0 570.1,404.8 586.7,395.2 552.4,375.4" fill="#9fb6c6" stroke="#55635b" stroke-width="0.6" stroke-linejoin="round"/>
 <line x1="44.3" y1="350.1" x2="44.3" y2="218.4" stroke="#55635b" stroke-width="0.7"/>
 <text x="39.3" y="287.2" font-size="10" text-anchor="end" fill="#55635b">10.8 m</text>
 <text x="256.6" y="488.0" font-size="10" text-anchor="end" fill="#55635b">40 m</text>
@@ -52,8 +25,8 @@
 <text x="480" y="640" font-size="11" fill="#55635b">floor without a layout</text>
 <rect x="675" y="630" width="14" height="10" fill="#cfe3f5" stroke="#2f86d0"/>
 <text x="695" y="640" font-size="11" fill="#55635b">window</text>
-<text x="30" y="664" font-size="10.5" fill="#55635b">• The commercial ground floor is a plain volume: it has no layout, so no shop front or building entrance is shown.</text>
-<text x="30" y="680" font-size="10.5" fill="#55635b">• The building&#x27;s depth (24 m) is a proposed shape: zoning fixes the footprint area, not its shape (an estimated Dar.AI assumption).</text>
-<text x="30" y="696" font-size="10.5" fill="#55635b">• Massing model only: no balconies, facade design, materials or roof design. Side walls are blank party walls; the underground level is not modelled.</text>
-<text x="30" y="712" font-size="10.5" fill="#55635b">• 5 light well(s) open to the sky are cut through the levels with the generated plan.</text>
+<text x="30" y="664" font-size="10.5" fill="#55635b">• No floor plan was generated for this plot: every level is a plain volume.</text>
+<text x="30" y="680" font-size="10.5" fill="#55635b">• The commercial ground floor is a plain volume: it has no layout, so no shop front or building entrance is shown.</text>
+<text x="30" y="696" font-size="10.5" fill="#55635b">• The building&#x27;s depth (24 m) is a proposed shape: zoning fixes the footprint area, not its shape (an estimated Dar.AI assumption).</text>
+<text x="30" y="712" font-size="10.5" fill="#55635b">• Massing model only: no balconies, facade design, materials or roof design. Side walls are blank party walls; the underground level is not modelled.</text>
 </svg>

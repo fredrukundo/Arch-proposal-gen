@@ -4,23 +4,23 @@
 <polygon points="183.3,435.8 457.2,594.0 662.7,475.4 388.8,317.2" fill="#f1f4f1" stroke="#9aa8a0" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
 <polygon points="183.3,435.8 457.2,594.0 457.2,522.8 183.3,364.6" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="457.2,594.0 594.2,514.9 594.2,443.7 457.2,522.8" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="244.0,453.1 258.3,461.3 258.3,433.6 244.0,425.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="382.3,532.9 396.5,541.1 396.5,513.4 382.3,505.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="233.5,447.0 240.9,451.3 240.9,421.6 233.5,417.4" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="399.6,542.9 407.0,547.2 407.0,517.6 399.6,513.3" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="601.2" y="482.3" font-size="10" text-anchor="start" fill="#55635b">Level 0 · homes</text>
 <polygon points="183.3,364.6 457.2,522.8 457.2,451.6 183.3,293.5" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="457.2,522.8 594.2,443.7 594.2,372.5 457.2,451.6" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="244.0,381.9 258.3,390.1 258.3,362.5 244.0,354.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="382.3,461.7 396.5,469.9 396.5,442.3 382.3,434.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="233.5,375.8 240.9,380.1 240.9,350.5 233.5,346.2" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="399.6,471.7 407.0,476.0 407.0,446.4 399.6,442.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="601.2" y="411.1" font-size="10" text-anchor="start" fill="#55635b">Level 1 · homes</text>
 <polygon points="183.3,293.5 457.2,451.6 457.2,380.5 183.3,222.3" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="457.2,451.6 594.2,372.5 594.2,301.4 457.2,380.5" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="244.0,310.7 258.3,319.0 258.3,291.3 244.0,283.1" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="382.3,390.5 396.5,398.8 396.5,371.1 382.3,362.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="233.5,304.7 240.9,308.9 240.9,279.3 233.5,275.0" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="399.6,400.6 407.0,404.8 407.0,375.2 399.6,370.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="601.2" y="340.0" font-size="10" text-anchor="start" fill="#55635b">Level 2 · homes</text>
 <polygon points="183.3,222.3 457.2,380.5 457.2,309.3 183.3,151.1" fill="#ffffff" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="457.2,380.5 594.2,301.4 594.2,230.2 457.2,309.3" fill="#e3e9e5" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="244.0,239.6 258.3,247.8 258.3,220.1 244.0,211.9" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="382.3,319.4 396.5,327.6 396.5,299.9 382.3,291.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="233.5,233.5 240.9,237.8 240.9,208.1 233.5,203.8" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="399.6,329.4 407.0,333.7 407.0,304.0 399.6,299.7" fill="#cfe3f5" stroke="#2f86d0" stroke-width="0.8" stroke-linejoin="round"/>
 <text x="601.2" y="268.8" font-size="10" text-anchor="start" fill="#55635b">Level 3 · homes</text>
 <polygon points="183.3,151.1 457.2,309.3 594.2,230.2 320.3,72.0" fill="#eef3ef" stroke="#0c4a2c" stroke-width="0.8" stroke-linejoin="round"/>
 <line x1="174.3" y1="435.8" x2="174.3" y2="151.1" stroke="#55635b" stroke-width="0.7"/>
