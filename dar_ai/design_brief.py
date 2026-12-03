@@ -375,6 +375,48 @@ def _rule_feasibility_reasons(
     return reasons
 
 
+def _resolve_circulation(
+    rules: dict[str, dict[str, RuleValue]], program: DevelopmentProgram
+) -> tuple[dict[str, dict[str, RuleValue]], list[str]]:
+    """Switch corridor_typology to double_loaded (and unit_access to
+    from_corridor) when a residential floor has more units than one landing
+    serves. Daba.Dar's corridor_typology note anticipates the switch ("Switch
+    to single_loaded or double_loaded based on floor plate geometry"); the
+    threshold is circulation.max_units_per_landing, so a switched value takes
+    that rule's status. Returns (rules, review reasons)."""
+    limit = rules["circulation"]["max_units_per_landing"]
+    most = max((sum(u.count for u in l.units) for l in program.levels), default=0)
+    if limit.value is None or most <= limit.value:
+        return rules, []
+    note = (f"Resolved for this building: {most} units on a floor, more than "
+            f"circulation.max_units_per_landing ({limit.value}).")
+    resolved = {family: dict(family_rules) for family, family_rules in rules.items()}
+    for family, name, value in (("circulation", "corridor_typology", "double_loaded"),
+                                ("entrances", "unit_access", "from_corridor")):
+        rule = resolved[family][name]
+        resolved[family][name] = dataclasses.replace(
+            rule, value=value, status=limit.status,
+            source=f"{rule.source} | switched by {limit.source}",
+            notes=f"{rule.notes} {note}" if rule.notes else note,
+        )
+    return resolved, [
+        f"Circulation switched to a double-loaded corridor: {most} units on a floor, more than "
+        f"{limit.value} per landing (corridor_typology was '{rules['circulation']['corridor_typology'].value}')."
+    ]
+
+
+def _floor_plate(env, rules: dict[str, dict[str, RuleValue]]) -> tuple[float, float, str]:
+    """(street frontage, front-to-back depth, source) of the plate the design uses."""
+    frontage, depth = env.buildable_depth_m, env.buildable_width_m
+    rect = frontage * depth
+    if env.footprint_source == "ces" and env.footprint_area_m2 < rect - 1e-9 and frontage > 0:
+        shape = rules["unit_placement"]["ces_footprint_shape"].value
+        if shape == "full_frontage_reduced_depth":
+            return frontage, round(env.footprint_area_m2 / frontage, 4), \
+                "ces_full_frontage_reduced_depth"
+    return frontage, depth, "setback_rectangle"
+
+
 def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> DesignBrief:
     env = program.envelope
     ranges = {t.typology_id: t.net_area_m2 for t in program.typologies}
@@ -402,6 +444,8 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
 
     brief_rules = _resolve_height_schedules(rules.rules, program.building.above_ground_levels)
     brief_rules = _resolve_core_for_elevator(brief_rules)
+    brief_rules, circulation_reasons = _resolve_circulation(brief_rules, program)
+    plate_frontage, plate_depth, plate_source = _floor_plate(env, brief_rules)
 
     rules_requiring_review = [
         f"{family}.{name}"
@@ -429,8 +473,11 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
             f"Footprint is CES-governed: {env.footprint_area_m2:g} m² inside a "
             f"{env.buildable_width_m:g} x {env.buildable_depth_m:g} m setback rectangle "
             f"({setback_rect_m2:g} m²). Phase A fixes the area, not the shape -- the "
-            f"footprint outline must be chosen by the designer."
+            f"footprint outline must be chosen by the designer. Proposed plate "
+            f"(unit_placement.ces_footprint_shape, estimated): {plate_frontage:g} m along the "
+            f"street x {plate_depth:g} m deep."
         )
+    reasons.extend(circulation_reasons)
     reasons.extend(
         _rule_feasibility_reasons(brief_rules, env.buildable_width_m, env.buildable_depth_m)
     )
@@ -469,6 +516,9 @@ def build_design_brief(program: DevelopmentProgram, rules: ArchRuleLibrary) -> D
             front_to_back_m=program.plot.width_m,
             buildable_street_frontage_m=env.buildable_depth_m,
             buildable_front_to_back_m=env.buildable_width_m,
+            plate_street_frontage_m=plate_frontage,
+            plate_front_to_back_m=plate_depth,
+            plate_source=plate_source,
         ),
         building=BriefBuilding(
             above_ground_levels=program.building.above_ground_levels,

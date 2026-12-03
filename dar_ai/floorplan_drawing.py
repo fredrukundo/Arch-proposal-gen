@@ -25,8 +25,9 @@ GREEN = "#0c4a2c"
 @dataclass(frozen=True)
 class PlanShape:
     # "plate", "unit" (a unit drawn as one block), "unit_frame" (a unit whose
-    # rooms are drawn: its outline, filled as partitions), "room", "core",
-    # "landing", "unassigned"
+    # rooms are drawn: its outline, filled as partitions), "room", "shaft"
+    # (a ventilation shaft inside a unit, drawn crossed), "core", "landing",
+    # "unassigned"
     kind: str
     rect: Rect
     lines: tuple[str, ...]    # label lines, top to bottom
@@ -51,22 +52,42 @@ def plan_shapes(layout: FloorLayout) -> list[PlanShape]:
     if not layout.placed:
         return [PlanShape("plate", layout.plate, ())]
     shapes = [PlanShape("plate", layout.plate, ())]
-    for r in layout.unassigned:
+    uses = {i: label for i, label, _ in layout.leftover_uses}
+    for i, r in enumerate(layout.unassigned):
+        name = uses.get(i, "Unassigned")
         if r.width < 2.0:                         # narrow: two short lines
-            lines = ("Unassigned", f"{r.area:.2f} m²")
+            lines = (name, f"{r.area:.2f} m²")
         elif r.depth < 1.5:                       # shallow: one line
-            lines = (f"Unassigned {r.area:.2f} m²",)
-        else:
+            lines = (f"{name} {r.area:.2f} m²",)
+        elif name == "Unassigned":
             lines = ("Unassigned", "common area", f"{r.area:.2f} m²")
+        else:
+            lines = (name, f"{r.area:.2f} m²")
         shapes.append(PlanShape("unassigned", r, lines))
+    name = "Landing" if layout.circulation_kind == "point_access" else "Corridor"
     shapes.append(PlanShape(
         "landing", layout.landing,
-        (f"Landing  {layout.landing.width:.2f} × {layout.landing.depth:.2f} m",),
+        (f"{name}  {layout.landing.width:.2f} × {layout.landing.depth:.2f} m",),
     ))
-    shapes.append(PlanShape(
-        "core", layout.core,
-        ("Stair", f"{layout.core.width:.2f} ×", f"{layout.core.depth:.2f} m"),
-    ))
+    for r in layout.circulation_extra:
+        shapes.append(PlanShape("landing", r, ()))
+    for o in layout.options:                # drawn over its unassigned area
+        shapes.append(PlanShape("option", o.unit.rect, ()))
+        biggest = max(o.rooms.rooms, key=lambda room: room.rect.area)
+        for room in o.rooms.rooms:
+            lines = (room.label, f"{room.rect.area:.2f} m²")
+            if room is biggest:
+                lines = ("OPTION — not in the program", f"+1 {o.label} — {o.area_m2:.2f} m²",
+                         "") + lines
+            shapes.append(PlanShape("option_room", room.rect, lines))
+    for r in layout.light_wells:
+        lines = (("Light well", f"{r.area:.2f} m²") if r.width >= 2.0
+                 else ("Light", "well"))
+        shapes.append(PlanShape("light_well", r, lines))
+    for core in [layout.core] + list(layout.extra_cores):
+        shapes.append(PlanShape(
+            "core", core, ("Stair", f"{core.width:.2f} ×", f"{core.depth:.2f} m"),
+        ))
     for u in layout.units:
         unit_rooms = layout.rooms.get(u.unit_id)
         if unit_rooms is None or not unit_rooms.rooms:
@@ -78,6 +99,9 @@ def plan_shapes(layout: FloorLayout) -> list[PlanShape]:
         shapes.append(PlanShape("unit_frame", u.rect, ()))
         biggest = max(unit_rooms.rooms, key=lambda room: room.rect.area)
         for room in unit_rooms.rooms:
+            if room.room_type == "shaft":
+                shapes.append(PlanShape("shaft", room.rect, ()))
+                continue
             lines = (room.label, f"{room.rect.area:.2f} m²")
             if room is biggest:       # the unit's caption sits in its largest room
                 lines = (f"{u.label} — {u.rect.area:.2f} m²", u.unit_id, "") + lines
@@ -89,12 +113,16 @@ def plan_windows(layout: FloorLayout) -> list[PlanWindow]:
     """Windows as rectangles through the outer wall they sit in."""
     windows = []
     plate = layout.plate
-    for unit_rooms in layout.rooms.values():
+    all_rooms = list(layout.rooms.values()) + [o.rooms for o in layout.options]
+    for unit_rooms in all_rooms:
         for room in unit_rooms.rooms:
             if room.window is None:
                 continue
             (x0, y), (x1, _) = room.window
-            if y < plate.depth / 2:          # street wall: from the plate edge to the room
+            if getattr(room, "window_through", None):   # onto a light well
+                y0, y1 = room.window_through
+                windows.append(PlanWindow(Rect(x0, y0, x1, y1)))
+            elif y < plate.depth / 2:        # street wall: from the plate edge to the room
                 windows.append(PlanWindow(Rect(x0, plate.y0, x1, y)))
             else:                            # rear wall
                 windows.append(PlanWindow(Rect(x0, y, x1, plate.y1)))
@@ -110,13 +138,22 @@ def plan_doors(layout: FloorLayout) -> list[PlanDoor]:
         PlanDoor(u.door[0], u.door[1], "unit") for u in layout.units
         if not (layout.rooms.get(u.unit_id) and layout.rooms[u.unit_id].doors)
     ]
-    doors.append(PlanDoor(layout.stair_door[0], layout.stair_door[1], "stair"))
+    if not layout.common_doors:          # stair doors are drawn as real doors when known
+        for sx, sy in [layout.stair_door] + list(layout.extra_stair_doors):
+            doors.append(PlanDoor(sx, sy, "stair"))
     return doors
 
 
 def plan_door_symbols(layout: FloorLayout) -> list:
-    """Every drawn door (dar_ai.room_layout.PlacedDoor) on the floor."""
-    return [door for unit_rooms in layout.rooms.values() for door in unit_rooms.doors]
+    """Every drawn door (dar_ai.room_layout.PlacedDoor) on the floor: the
+    flats' doors and the common parts' doors (stairs, unassigned areas)."""
+    doors = [door for unit_rooms in layout.rooms.values() for door in unit_rooms.doors]
+    # an option's own entrance replaces the common door into the area it occupies
+    hosted = {f"unassigned#{o.host_index + 1}" for o in layout.options}
+    doors += [d for d in layout.common_doors if d.connects[1] not in hosted]
+    for o in layout.options:
+        doors += list(o.rooms.doors)
+    return doors
 
 
 # Dimension chains sit outside the plate, in plan metres.
@@ -172,8 +209,9 @@ def schedule_rows(layout: FloorLayout) -> list[tuple[str, str]]:
         ("floor_plate_m2", "Floor plate"),
         ("units_net_m2", "Units (net)"),
         ("stair_core_m2", "Stair core"),
-        ("landing_m2", "Landing"),
-        ("unassigned_common_area_m2", "Unassigned common area"),
+        ("landing_m2", "Landing / corridor"),
+        ("unassigned_common_area_m2", "Other spaces (storage, shafts, unassigned)"),
+        ("light_wells_m2", "Light wells (open to the sky)"),
         ("walls_m2", "Walls"),
     ]
     return [(label, f"{layout.area_schedule[key]:.2f}") for key, label in names
@@ -183,7 +221,8 @@ def schedule_rows(layout: FloorLayout) -> list[tuple[str, str]]:
 # --- SVG -------------------------------------------------------------------------
 
 _FILL = {"unit": "#ffffff", "room": "#ffffff", "unit_frame": "#7fa08a", "core": "#dfe7e1",
-         "landing": "#eef3ef", "unassigned": "#fbf6e3"}
+         "landing": "#eef3ef", "unassigned": "#fbf6e3", "light_well": "#dcebf7",
+         "option": "#a9c0a0", "option_room": "#f6faf2", "shaft": "#e4e4e4"}
 _WINDOW = "#2f86d0"
 _SCALE = 40.0          # px per metre
 _MARGIN = 110.0        # left/right: dimension chains + side labels
@@ -218,8 +257,14 @@ def plan_svg_elements(layout: FloorLayout, X, Y, scale: float) -> list[str]:
     for s in plan_shapes(layout):
         if s.kind == "plate":
             continue
-        extra = {"stroke_dasharray": "6 4"} if s.kind == "unassigned" else {}
+        extra = ({"stroke_dasharray": "6 4"} if s.kind in ("unassigned", "option", "option_room")
+                 else {})
         out.append(rect(s.rect, fill=_FILL[s.kind], stroke=GREEN, stroke_width=0.6, **extra))
+        if s.kind == "shaft":  # a ventilation shaft: crossed, as on architects' plans
+            for (ax, ay), (bx, by) in (((s.rect.x0, s.rect.y0), (s.rect.x1, s.rect.y1)),
+                                       ((s.rect.x0, s.rect.y1), (s.rect.x1, s.rect.y0))):
+                out.append(f'<line x1="{X(ax):.1f}" y1="{Y(ay):.1f}" x2="{X(bx):.1f}" '
+                           f'y2="{Y(by):.1f}" stroke="{GREEN}" stroke-width="0.6"/>')
         if s.kind == "core":   # symbolic treads only -- flights are not designed yet
             n = 8
             for i in range(1, n):
@@ -228,10 +273,10 @@ def plan_svg_elements(layout: FloorLayout, X, Y, scale: float) -> list[str]:
                            f'y2="{Y(y):.1f}" stroke="{GREEN}" stroke-width="0.4" opacity="0.5"/>')
         cx, cy = X((s.rect.x0 + s.rect.x1) / 2), Y((s.rect.y0 + s.rect.y1) / 2)
         size = 13 if s.kind == "unit" else 10
-        if s.kind in ("room", "unassigned") and s.rect.width * 40.0 < 70:
+        if s.kind in ("room", "unassigned", "option_room") and s.rect.width * 40.0 < 70:
             size = 8                                   # narrow rooms (WC) and slivers
         size *= k
-        captioned = s.kind == "room" and len(s.lines) > 2
+        captioned = s.kind in ("room", "option_room") and len(s.lines) > 2
         start = cy - (len(s.lines) - 1) * (size + 3 * k) / 2
         for i, line in enumerate(s.lines):
             weight = ' font-weight="bold"' if ((s.kind == "unit" or captioned) and i == 0) else ""

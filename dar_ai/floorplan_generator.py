@@ -53,16 +53,19 @@ COORDINATES: x runs along the street (0 .. buildable_street_frontage_m),
 y runs from the street (0) to the rear (buildable_front_to_back_m). Metres.
 """
 
+import dataclasses
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from .design_brief_schemas import BriefLevel, DesignBrief
 from .geometry_result import GEOMETRY_RESULT_SCHEMA_VERSION
 
-GENERATOR_NAME = "dar_ai.floorplan_generator (landing-access template, blocks + rooms)"
+GENERATOR_NAME = "dar_ai.floorplan_generator (landing / corridor templates, blocks + rooms)"
 # 0.2 (2026-11-11): rooms inside each unit (dar_ai/room_layout.py).
 # 0.3 (2026-11-11): doors, with a reachability check.
-GENERATOR_VERSION = "0.3"
+# 0.4 (2026-11-23): the brief's floor plate (incl. a proposed shape for CES
+# footprints) and corridor layouts (dar_ai/corridor_layout.py).
+GENERATOR_VERSION = "0.4"
 
 # Generator heuristic, not a brief rule -- see the module docstring.
 DOOR_CONTACT_MIN_M = 1.0
@@ -110,8 +113,13 @@ class PlacedUnit:
     facades: tuple[str, ...]       # which of "street" / "rear" the unit touches
     depth_from_facade_m: float
     door: tuple[float, float]      # assumed door position, on the landing edge
-    landing_contact_m: float       # length of wall shared with the landing
+    landing_contact_m: float       # length of wall shared with the landing / corridor
     travel_distance_to_stair_m: float
+    # The circulation rectangle the unit opens onto (corridor layouts). None
+    # in the landing template, where it is FloorLayout.landing.
+    access: "Rect | None" = None
+    # (x0, x1, y) stretches of the unit's back wall that face a light well
+    well_spans: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -136,6 +144,25 @@ class FloorLayout:
     # unit_id -> UnitRooms (dar_ai/room_layout.py); a unit whose rooms could
     # not be drawn has template None and a warning.
     rooms: dict = field(default_factory=dict)
+    # "point_access" (landing template), "single_loaded" or "double_loaded".
+    # In corridor layouts `landing` is the main corridor and
+    # `circulation_extra` the strips beside a corridor-band core.
+    circulation_kind: str = "point_access"
+    circulation_extra: list = field(default_factory=list)
+    # A second stair core (corridor layouts, only when the travel distance
+    # needs it) and its door.
+    extra_cores: list = field(default_factory=list)
+    extra_stair_doors: list = field(default_factory=list)
+    # light wells open to the sky (corridor layouts, Bucket 15b)
+    light_wells: list = field(default_factory=list)
+    # doors of the common parts: stair doors, doors into unassigned areas
+    common_doors: list = field(default_factory=list)
+    # one more flat that could fit in an unassigned area (dar_ai/
+    # extra_unit_options.py); dar_ai/plan_adjustment.run_design promotes it
+    # into `units` and the building's numbers
+    options: list = field(default_factory=list)
+    # (unassigned index, use label, explanation) for every leftover area
+    leftover_uses: list = field(default_factory=list)
 
 
 class _Infeasible(Exception):
@@ -172,9 +199,12 @@ def _required_facade_width(brief: DesignBrief, typology_id: str) -> float:
     needs = brief.rules["daylight_openings"]["rooms_requiring_facade_opening"].value
     if module is None or module.room_program is None or not needs:
         return 0.0
+    rr = brief.rules["room_rules"]
     min_width = {
-        "bedroom": brief.rules["room_rules"]["bedroom_min_width_m"].value,
-        "living": brief.rules["room_rules"]["living_min_width_m"].value,
+        "bedroom": rr["bedroom_min_width_m"].value,
+        "living": rr["living_min_width_m"].value,
+        "kitchen": rr["kitchen_min_width_m"].value,       # on the facade since Bucket 16
+        "main_room": rr["main_room_min_width_m"].value,
     }
     widths = [
         min_width[r.room_type]
@@ -188,10 +218,10 @@ def _required_facade_width(brief: DesignBrief, typology_id: str) -> float:
     return sum(widths) + partition * (len(widths) - 1)
 
 
-def _try_layout(brief: DesignBrief, level: BriefLevel, units, k: int, core_wd: tuple[float, float]):
+def _try_layout(brief: DesignBrief, level: BriefLevel, units, k: int, core_wd: tuple[float, float],
+                plate: "Rect", rear_facade: bool):
     """Place `units` with the first k on the street side. Raises _Infeasible."""
-    site = brief.site
-    W, D = site.buildable_street_frontage_m, site.buildable_front_to_back_m
+    W, D = plate.width, plate.depth
     te = _rule(brief, "walls", "exterior_wall_thickness_m")
     ts = _rule(brief, "walls", "unit_separating_wall_thickness_m")
     landing_depth = _rule(brief, "circulation", "corridor_min_clear_width_m")
@@ -199,7 +229,6 @@ def _try_layout(brief: DesignBrief, level: BriefLevel, units, k: int, core_wd: t
     dmax = _rule(brief, "unit_placement", "unit_max_depth_m")
     max_travel = _rule(brief, "circulation", "max_travel_distance_m")
     core_w, core_d = core_wd
-    rear_facade = site.rear_setback_m > 0
 
     X0, X1, Y0, Y1 = te, W - te, te, D - te
     inner_w = X1 - X0
@@ -221,7 +250,12 @@ def _try_layout(brief: DesignBrief, level: BriefLevel, units, k: int, core_wd: t
                 f"street-side units need a depth of {fill_depth:.2f} m to fit the frontage "
                 f"(maximum unit depth {dmax:g} m)"
             )
-        df = max(fill_depth, dmin)
+        # deep enough for the apartment room templates (Bucket 15); the width
+        # this frees at the row's end is reported as unassigned
+        from .corridor_layout import _is_apartment, apartment_min_depth
+        floor = (apartment_min_depth(brief)
+                 if any(_is_apartment(brief, u[0]) for u in front) else 0.0)
+        df = min(max(fill_depth, dmin, floor), dmax)
         widths = [a / df for _, _, a in front]
         front_rects.append(Rect(X0, Y0, X0 + widths[0], Y0 + df))
         if len(front) == 2:
@@ -333,50 +367,44 @@ def generate_floor_layout(brief: DesignBrief, level_number: int) -> FloorLayout:
     if level is None:
         raise ValueError(f"brief '{brief.brief_id}' has no level {level_number}")
     site = brief.site
-    plate = Rect(0.0, 0.0, site.buildable_street_frontage_m, site.buildable_front_to_back_m)
+    plate = Rect(0.0, 0.0, site.plate_street_frontage_m or site.buildable_street_frontage_m,
+                 site.plate_front_to_back_m or site.buildable_front_to_back_m)
+    # a rear facade exists when there is open ground behind the plate
+    rear_facade = site.rear_setback_m > 0 or plate.depth < site.buildable_front_to_back_m - 1e-6
 
     def not_placed(reasons: list[str]) -> FloorLayout:
         return FloorLayout(level=level.level, level_role=level.level_role, plate=plate,
-                           placed=False, unplaced_reasons=reasons,
-                           rear_facade=site.rear_setback_m > 0)
+                           placed=False, unplaced_reasons=reasons, rear_facade=rear_facade)
 
     if not level.units:
         return not_placed([f"level {level.level} ({level.use}) has no residential units to place"])
 
     # --- can this template be used at all? -------------------------------------------
     blockers: list[str] = []
-    if site.footprint_source != "setback":
-        blockers.append(
-            f"the footprint is governed by '{site.footprint_source}', which fixes its area "
-            f"({site.footprint_area_m2:g} m²) but not its shape -- no floor plate to lay out"
-        )
-    typology = brief.rules["circulation"]["corridor_typology"].value
-    access = brief.rules["entrances"]["unit_access"].value
-    if typology != "point_access" or access != "from_landing":
-        blockers.append(
-            f"the brief prescribes '{typology}' / '{access}'; this generator only does "
-            f"landing access (point_access / from_landing)"
-        )
     stairs = brief.rules["core"]["stair_count"].value
     if stairs != 1:
-        blockers.append(f"the brief prescribes {stairs} stairs; this template has one core")
+        blockers.append(f"the brief prescribes {stairs} stairs; the generator draws one core")
     units = _expand_units(brief, level)
-    if len(units) > 4:
-        blockers.append(
-            f"{len(units)} units on the floor; one landing serves at most 4 in this template"
-        )
     if blockers:
         return not_placed(blockers)
+    typology = brief.rules["circulation"]["corridor_typology"].value
+    per_landing = brief.rules["circulation"]["max_units_per_landing"].value or 4
+    use_landing = typology == "point_access" and len(units) <= min(per_landing, 4)
+    corridor_kinds = (["double_loaded", "single_loaded"] if typology == "double_loaded"
+                      else ["single_loaded", "double_loaded"])
 
     core_w = brief.rules["core"]["core_width_m"].value
     core_d = brief.rules["core"]["core_depth_m"].value
     n = len(units)
     attempts: list[str] = []
-    for k in range(max(0, n - 2), min(2, n) + 1):
+    if not use_landing:
+        attempts.append(f"landing access not used: {n} units on the floor, corridor typology "
+                        f"'{typology}'")
+    for k in (range(max(0, n - 2), min(2, n) + 1) if use_landing else []):
         for core_wd in ((core_w, core_d), (core_d, core_w)):
             try:
                 placed, core, landing, stair_door, unassigned, rear_facade, n_front = _try_layout(
-                    brief, level, units, k, core_wd
+                    brief, level, units, k, core_wd, plate, rear_facade
                 )
             except _Infeasible as e:
                 attempts.append(
@@ -400,7 +428,8 @@ def generate_floor_layout(brief: DesignBrief, level_number: int) -> FloorLayout:
                 f"{plate.area:.2f} m² floor belongs to no unit, core or landing (the unit "
                 f"program uses {unit_area:.2f} m²). It is gathered beside the stair; its use "
                 f"(light well, shared space, larger landing) is for the architect to decide.",
-                "Entrance doors are assumed at the middle of each unit's wall on the landing. "
+                "Entrance doors start at the middle of each unit's wall on the landing and may "
+                "move along it where the room layout needs (travel distance re-measured). "
                 "Stair flights are not drawn.",
                 "Side walls are treated as blind party walls; daylight comes from the street"
                 + (" and the rear." if rear_facade else " only (rear setback is 0)."),
@@ -408,17 +437,238 @@ def generate_floor_layout(brief: DesignBrief, level_number: int) -> FloorLayout:
                 "walls.unit_separating_wall_thickness_m, an estimated Dar.AI assumption "
                 "awaiting architect confirmation.",
             ]
+            warnings += _plate_warnings(brief)
             from .room_layout import layout_unit_rooms   # late import: it imports this module
             rooms = {u.unit_id: layout_unit_rooms(brief, u, landing) for u in placed}
+            roomless = [w for ur in rooms.values() if ur.template is None for w in ur.warnings]
+            if roomless:
+                # a flat without rooms has no entrance door, light or air: never drawn
+                attempts.append(f"{k} unit(s) on the street side, core {core_wd[0]:g} x "
+                                f"{core_wd[1]:g} m: " + " ".join(roomless))
+                continue
             for unit_rooms in rooms.values():
                 warnings.extend(unit_rooms.warnings)
-            return FloorLayout(
+            placed = _apply_moved_doors(placed, rooms)
+            return _with_common_doors(brief, FloorLayout(
                 level=level.level, level_role=level.level_role, plate=plate, placed=True,
                 units=placed, core=core, landing=landing, stair_door=stair_door,
                 unassigned=unassigned, rear_facade=rear_facade, area_schedule=schedule,
                 warnings=warnings, front_units=n_front, rooms=rooms,
+            ))
+
+    # --- corridor layouts -------------------------------------------------------------
+    from .corridor_layout import corridor_plans   # late import: it imports this module
+    plans, corridor_reasons = corridor_plans(brief, level, units, plate, rear_facade,
+                                             corridor_kinds)
+    room_reasons: list[str] = []
+    for plan in plans:                 # best first; the first whose flats all get rooms
+        layout = _corridor_layout(brief, level, plate, plan)
+        roomless = [w for ur in layout.rooms.values() if ur.template is None for w in ur.warnings]
+        if not roomless:
+            return layout
+        if len(room_reasons) < 3:
+            room_reasons.append(f"{plan.kind}, {len(plan.cores)} stair(s): " + " ".join(roomless))
+    if plans:
+        return not_placed(
+            [f"the units fit on the floor, but in none of the {len(plans)} arrangement(s) "
+             f"tried does every flat get its rooms with an entrance door, a facade window for "
+             f"each kitchen, living room and bedroom, and air for each bathroom and WC:"]
+            + room_reasons)
+    return not_placed(["no arrangement fits:"] + attempts + corridor_reasons)
+
+
+def _apply_moved_doors(units: list, rooms: dict) -> list:
+    """Units whose room layout slid the entrance door along their wall on the
+    circulation get that door; the travel distance grows by the length the
+    door moved (an upper bound -- it may in fact get shorter)."""
+    out = []
+    for u in units:
+        moved = rooms[u.unit_id].door
+        if moved is None:
+            out.append(u)
+            continue
+        dx, dy = moved[0] - min(max(u.door[0], u.rect.x0), u.rect.x1), \
+            moved[1] - min(max(u.door[1], u.rect.y0), u.rect.y1)
+        out.append(dataclasses.replace(
+            u, door=(u.door[0] + dx, u.door[1] + dy),
+            travel_distance_to_stair_m=u.travel_distance_to_stair_m + abs(dx) + abs(dy)))
+    return out
+
+
+def _common_doors(brief: DesignBrief, layout: "FloorLayout") -> tuple[list, list[str]]:
+    """Doors of the common parts (Bucket 15b): a door from the circulation into
+    each stair core (swinging into the stair, the escape direction), and into
+    each unassigned area that touches the circulation. An unassigned area that
+    touches no circulation cannot be reached: it is reported, not given a door
+    through a flat. Returns (doors, warnings)."""
+    from .room_layout import PlacedDoor, _door_between, _NoLayout   # late import
+    width = brief.rules["room_rules"]["internal_door_width_m"].value or 0.9
+    ts = brief.rules["walls"]["unit_separating_wall_thickness_m"].value or 0.2
+    circulation = [layout.landing] + list(layout.circulation_extra)
+    doors, warnings = [], []
+
+    def facing(a: "Rect", b: "Rect") -> bool:
+        gap_x = max(a.x0 - b.x1, b.x0 - a.x1)
+        gap_y = max(a.y0 - b.y1, b.y0 - a.y1)
+        over_x = min(a.x1, b.x1) - max(a.x0, b.x0)
+        over_y = min(a.y1, b.y1) - max(a.y0, b.y0)
+        return ((-1e-6 <= gap_y <= ts + 1e-6 and over_x >= width + 0.2)
+                or (-1e-6 <= gap_x <= ts + 1e-6 and over_y >= width + 0.2))
+
+    cores = [(layout.core, layout.stair_door)] + list(zip(layout.extra_cores, layout.extra_stair_doors))
+    for i, (core, stair_door) in enumerate(cores):
+        for c in circulation:
+            if facing(core, c):
+                try:
+                    doors.append(_door_between(c, core, width, "stair", ("circulation", f"stair#{i + 1}"),
+                                               into=core, at=stair_door))
+                    break
+                except _NoLayout:
+                    continue
+    for i, area in enumerate(layout.unassigned):
+        c = next((c for c in circulation if facing(area, c)), None)
+        if c is None:
+            warnings.append(
+                f"An unassigned area of {area.area:.2f} m² touches no common circulation and "
+                f"cannot be reached (it could serve as a shaft or be added to a flat)."
             )
-    return not_placed(["no arrangement of the landing-access template fits:"] + attempts)
+            continue
+        try:
+            doors.append(_door_between(c, area, width, "common", ("circulation", f"unassigned#{i + 1}"),
+                                       into=area, prefer="center"))
+        except _NoLayout:
+            warnings.append(f"No door could be placed into the {area.area:.2f} m² unassigned area.")
+    return doors, warnings
+
+
+# Leftover areas below this size reached from the circulation are a technical
+# cupboard rather than a storage room (a Dar.AI labelling threshold).
+STORAGE_MIN_M2 = 4.0
+
+
+def _leftover_uses(layout: "FloorLayout", doors: list) -> list:
+    """A use for every leftover (unassigned) area that holds no flat
+    (Bucket 15c, user request: "check carefully if the leftover can be used
+    for something else"). Labels only -- areas and the program do not change:
+      * reached from the landing / corridor by a door: a common STORAGE room
+        (>= STORAGE_MIN_M2) or a TECHNICAL cupboard (meters, risers);
+      * not reachable (touches no circulation): a SERVICE SHAFT when it is
+        small or narrow; otherwise ENCLOSED, with what the architect could do
+        (join it to the neighbouring flat it touches -- which would change
+        that flat's area, so it is not done here).
+    A door from the stair enclosure into such a space is never proposed
+    (stair enclosures open onto circulation only)."""
+    reached = {d.connects[1] for d in doors if d.kind == "common"}
+    uses = []
+    for i, area in enumerate(layout.unassigned):
+        if f"unassigned#{i + 1}" in reached:
+            if area.area >= STORAGE_MIN_M2:
+                uses.append((i, "Storage", "common storage room, door from the "
+                             + ("landing" if layout.circulation_kind == "point_access" else "corridor")))
+            else:
+                uses.append((i, "Technical", "technical cupboard (meters, risers)"))
+            continue
+        narrow = min(area.width, area.depth) < 1.2 or area.area < 4.0
+        if narrow:
+            uses.append((i, "Shaft", "service shaft (ventilation, pipes); not reachable"))
+            continue
+        neighbours = []
+        for u in layout.units:
+            gap_x = max(area.x0 - u.rect.x1, u.rect.x0 - area.x1)
+            gap_y = max(area.y0 - u.rect.y1, u.rect.y0 - area.y1)
+            over_x = min(area.x1, u.rect.x1) - max(area.x0, u.rect.x0)
+            over_y = min(area.y1, u.rect.y1) - max(area.y0, u.rect.y0)
+            if (0 <= gap_x <= 0.25 and over_y > 1.0) or (0 <= gap_y <= 0.25 and over_x > 1.0):
+                neighbours.append(u.unit_id)
+        hint = (f"could be joined to {' or '.join(neighbours)} by the architect (that would change "
+                f"the flat's area, so it is not done here)" if neighbours else "no use proposed")
+        uses.append((i, "Enclosed", f"enclosed, not reachable from the circulation; {hint}"))
+    return uses
+
+
+def _with_common_doors(brief: DesignBrief, layout: "FloorLayout") -> "FloorLayout":
+    """Adds the common parts' doors, the extra-flat options and a use for
+    every leftover area that holds no flat."""
+    import dataclasses as _dc
+    from .extra_unit_options import find_extra_unit_options   # late import
+    doors, warnings = _common_doors(brief, layout)
+    # an area that is not reachable is reported by its use below, not twice
+    warnings = [w for w in warnings if "cannot be reached" not in w]
+    layout = _dc.replace(layout, common_doors=doors, warnings=list(layout.warnings) + warnings)
+    options = find_extra_unit_options(brief, layout)
+    hosts = {o.host_index for o in options}
+    uses = [u for u in _leftover_uses(layout, doors) if u[0] not in hosts]
+    use_notes = [f"Leftover {layout.unassigned[i].area:.2f} m²: {label.lower()} -- {why}."
+                 for i, label, why in uses]
+    return _dc.replace(layout, options=options, leftover_uses=uses,
+                       warnings=list(layout.warnings) + [n for o in options for n in o.notes]
+                       + use_notes)
+
+
+def _plate_warnings(brief: DesignBrief) -> list[str]:
+    site = brief.site
+    if site.plate_source != "ces_full_frontage_reduced_depth":
+        return []
+    return [
+        f"Proposed floor plate: the footprint is fixed by CES at {site.footprint_area_m2:g} m² "
+        f"but zoning gives no shape. The plan uses the full {site.plate_street_frontage_m:g} m "
+        f"street frontage and a reduced depth of {site.plate_front_to_back_m:g} m "
+        f"(unit_placement.ces_footprint_shape, an estimated Dar.AI assumption)."
+    ]
+
+
+def _corridor_layout(brief: DesignBrief, level: BriefLevel, plate: "Rect", plan) -> "FloorLayout":
+    circulation = [plan.corridor] + plan.extra_circulation
+    unit_area = sum(u.rect.area for u in plan.units)
+    unassigned_area = sum(r.area for r in plan.unassigned)
+    circ_area = sum(r.area for r in circulation)
+    core_area = sum(r.area for r in plan.cores)
+    well_area = sum(r.area for r in plan.light_wells)
+    walls = plate.area - unit_area - core_area - circ_area - unassigned_area - well_area
+    schedule = {
+        "floor_plate_m2": round(plate.area, 2),
+        "units_net_m2": round(unit_area, 2),
+        "stair_core_m2": round(core_area, 2),
+        "landing_m2": round(circ_area, 2),
+        "unassigned_common_area_m2": round(unassigned_area, 2),
+        "light_wells_m2": round(well_area, 2),
+        "walls_m2": round(walls, 2),
+    }
+    name = {"single_loaded": "single-loaded", "double_loaded": "double-loaded"}[plan.kind]
+    cw = brief.rules["circulation"]["corridor_min_clear_width_m"].value
+    warnings = [
+        f"Corridor layout ({name}): units open onto a corridor, not a stair landing. "
+        f"The corridor has no window: it needs artificial light and ventilation.",
+        f"Unassigned common area: {unassigned_area:.2f} m² of the {plate.area:.2f} m² floor "
+        f"belongs to no unit, core or corridor (the unit program uses {unit_area:.2f} m²); its "
+        f"use is for the architect to decide.",
+        "Entrance doors are placed on each unit's corridor wall, as close to the nearest stair "
+        "as the door allows. Stair flights are not drawn.",
+        "Side walls are treated as blind party walls; daylight comes from the street"
+        + (" and the rear." if plan.rear_facade else " only (the corridor runs behind the units)."),
+        "Walls between units and around the corridor use walls.unit_separating_wall_thickness_m, "
+        "an estimated Dar.AI assumption awaiting architect confirmation.",
+    ]
+    if plan.corridor_excess_m2 > 0.5:
+        warnings.append(
+            f"The corridor is {plan.corridor.depth:.2f} m wide, wider than the {cw:g} m minimum: "
+            f"{plan.corridor_excess_m2:.2f} m² of it could become light wells or shared space."
+        )
+    warnings += list(plan.notes)
+    warnings += _plate_warnings(brief)
+    from .room_layout import layout_unit_rooms   # late import: it imports this module
+    rooms = {u.unit_id: layout_unit_rooms(brief, u, u.access or plan.corridor) for u in plan.units}
+    for unit_rooms in rooms.values():
+        warnings.extend(unit_rooms.warnings)
+    return _with_common_doors(brief, FloorLayout(
+        level=level.level, level_role=level.level_role, plate=plate, placed=True,
+        units=_apply_moved_doors(plan.units, rooms), core=plan.cores[0], landing=plan.corridor,
+        stair_door=plan.stair_doors[0], unassigned=plan.unassigned,
+        rear_facade=plan.rear_facade, area_schedule=schedule, warnings=warnings,
+        front_units=plan.n_front, rooms=rooms, circulation_kind=plan.kind,
+        circulation_extra=list(plan.extra_circulation), extra_cores=list(plan.cores[1:]),
+        extra_stair_doors=list(plan.stair_doors[1:]), light_wells=list(plan.light_wells),
+    ))
 
 
 def _level_to_dict(brief: DesignBrief, layout: FloorLayout) -> dict:
@@ -432,8 +682,8 @@ def _level_to_dict(brief: DesignBrief, layout: FloorLayout) -> dict:
             "level_role": layout.level_role,
             # Nothing was drawn. The plate reported is the brief's buildable
             # rectangle/area; the core and circulation are reported as absent.
-            "footprint": {"width_m": site.buildable_street_frontage_m,
-                          "depth_m": site.buildable_front_to_back_m,
+            "footprint": {"width_m": layout.plate.width,
+                          "depth_m": layout.plate.depth,
                           "area_m2": site.footprint_area_m2},
             "core": {"stair_count": 0, "elevator_present": False, "width_m": 0, "depth_m": 0,
                      "components_fit_inside_core": True},
@@ -450,6 +700,10 @@ def _level_to_dict(brief: DesignBrief, layout: FloorLayout) -> dict:
 
     named = [(u.unit_id, u.rect) for u in layout.units]
     named += [("core", layout.core), ("circulation", layout.landing)]
+    named += [(f"circulation{i + 2}", r) for i, r in enumerate(layout.circulation_extra)]
+    named += [(f"core{i + 2}", r) for i, r in enumerate(layout.extra_cores)]
+    named += [(f"light_well{i + 1}", r) for i, r in enumerate(layout.light_wells)]
+    circulation_rects = [layout.landing] + list(layout.circulation_extra)
     return {
         "level": layout.level,
         "level_role": layout.level_role,
@@ -458,15 +712,15 @@ def _level_to_dict(brief: DesignBrief, layout: FloorLayout) -> dict:
             "area_m2": round(layout.plate.area, 2), "outline": layout.plate.outline(),
         },
         "core": {
-            "stair_count": 1,
+            "stair_count": 1 + len(layout.extra_cores),
             "elevator_present": bool(rules["core"]["elevator_required"].value),
             "width_m": round(layout.core.width, 3), "depth_m": round(layout.core.depth, 3),
             "components_fit_inside_core": True,
             "outline": layout.core.outline(),
         },
         "circulation": {
-            "corridor_typology": "point_access",
-            "min_clear_width_m": round(min(layout.landing.width, layout.landing.depth), 3),
+            "corridor_typology": layout.circulation_kind,
+            "min_clear_width_m": round(min(min(r.width, r.depth) for r in circulation_rects), 3),
         },
         "units": [
             {
@@ -481,13 +735,25 @@ def _level_to_dict(brief: DesignBrief, layout: FloorLayout) -> dict:
                         "room_type": room.room_type,
                         "area_m2": round(room.rect.area, 2),
                         "min_width_m": round(room.min_width, 3),
-                        "has_facade_opening": room.window is not None,
+                        "has_facade_opening": room.vent == "facade",
                         "window_area_m2": round(room.window_area_m2, 2),
+                        "opens_onto": room.vent or "none",
+                        # facade windows are on walls along the street, so the
+                        # depth from the window wall is the room's y extent
+                        "depth_from_window_m": (round(room.rect.depth, 3)
+                                                if room.vent == "facade" else None),
                         "outline": room.rect.outline(),
                     }
-                    for room in layout.rooms[u.unit_id].rooms
+                    for room in layout.rooms[u.unit_id].rooms if room.room_type != "shaft"
                 ],
                 "outline": u.rect.outline(),
+                "has_entrance_door": any(d.kind == "entrance"
+                                         for d in layout.rooms[u.unit_id].doors),
+                "ventilation_shafts": [
+                    {"width_m": round(min(s.rect.width, s.rect.depth), 3),
+                     "depth_m": round(max(s.rect.width, s.rect.depth), 3)}
+                    for s in layout.rooms[u.unit_id].rooms if s.room_type == "shaft"
+                ],
             }
             for u in layout.units
         ],
@@ -498,6 +764,24 @@ def _level_to_dict(brief: DesignBrief, layout: FloorLayout) -> dict:
         "_layout": {
             "placed": True,
             "landing_outline": layout.landing.outline(),
+            "circulation_kind": layout.circulation_kind,
+            "circulation_extra_outlines": [r.outline() for r in layout.circulation_extra],
+            "extra_core_outlines": [r.outline() for r in layout.extra_cores],
+            "light_well_outlines": [r.outline() for r in layout.light_wells],
+            # OPTIONS -- not part of the program, the units above or QC
+            "extra_unit_options": [
+                {"typology_id": o.typology_id, "label": o.label,
+                 "net_area_m2": round(o.area_m2, 2), "outline": o.unit.rect.outline(),
+                 "floors_with_this_plan": o.floors, "room_template": o.rooms.template,
+                 "rooms": [{"room_type": r.room_type, "area_m2": round(r.rect.area, 2),
+                            "outline": r.rect.outline()} for r in o.rooms.rooms],
+                 "notes": o.notes}
+                for o in layout.options
+            ],
+            "common_doors": [
+                {"kind": d.kind, "connects": list(d.connects), "width_m": round(d.width, 3),
+                 "opening": d.gap.outline()} for d in layout.common_doors
+            ],
             "unassigned_outlines": [r.outline() for r in layout.unassigned],
             "stair_door": [round(v, 3) for v in layout.stair_door],
             "units": {

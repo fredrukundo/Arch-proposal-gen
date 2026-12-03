@@ -51,7 +51,7 @@ from pathlib import Path
 
 from .design_brief_schemas import DesignBrief
 
-GEOMETRY_RESULT_SCHEMA_VERSION = "1.0"
+GEOMETRY_RESULT_SCHEMA_VERSION = "1.1"
 
 Point = tuple[float, float]
 
@@ -95,9 +95,14 @@ class ResultRoom:
     room_type: str               # e.g. "bedroom", "living", "kitchen", "bathroom" (names as in the brief's rules)
     area_m2: float               # clear area, excluding walls
     min_width_m: float           # smallest clear dimension
-    has_facade_opening: bool     # room touches the exterior (or a lightwell) and has an opening there
-    window_area_m2: float        # 0 when has_facade_opening is false
+    has_facade_opening: bool     # room has a window on a FACADE (since 1.1 a light-well window is not one)
+    window_area_m2: float        # area of its window (facade or light well); 0 when it has none
     outline: list[Point] | None = None
+    # Since 1.1 (optional): how the room gets light / air -- "facade",
+    # "light_well", "shaft" or "none"; and, for a room with a facade window,
+    # its depth measured from that window wall.
+    opens_onto: str | None = None
+    depth_from_window_m: float | None = None
 
 
 @dataclass(frozen=True)
@@ -110,6 +115,13 @@ class ResultUnit:
     depth_from_facade_m: float              # deepest point of the unit measured from its daylit facade
     rooms: list[ResultRoom] = field(default_factory=list)
     outline: list[Point] | None = None
+    # Since 1.1 (optional): the unit has an entrance door from the common
+    # circulation; ventilation shafts inside the unit (width x depth, metres).
+    has_entrance_door: bool | None = None
+    ventilation_shafts: list[tuple[float, float]] = field(default_factory=list)
+
+
+OPENS_ONTO = ("facade", "light_well", "shaft", "none")
 
 
 @dataclass(frozen=True)
@@ -193,6 +205,20 @@ class _Reader:
             raise self._bad(key, "true/false")
         return v
 
+    def optional_number(self, key: str) -> float | None:
+        v = self._get(key, required=False)
+        if v is None:
+            return None
+        if not _is_number(v) or v < 0:
+            raise self._bad(key, "a number >= 0 or null")
+        return float(v)
+
+    def optional_choice(self, key: str, choices: tuple[str, ...]) -> str | None:
+        v = self._get(key, required=False)
+        if v is not None and v not in choices:
+            raise self._bad(key, f"one of {list(choices)} or null")
+        return v
+
     def integer(self, key: str) -> int:
         v = self._get(key)
         if not isinstance(v, int) or isinstance(v, bool) or v < 0:
@@ -245,9 +271,18 @@ def _room(obj, where: str) -> ResultRoom:
         room_type=r.text("room_type"), area_m2=r.number("area_m2"),
         min_width_m=r.number("min_width_m"), has_facade_opening=r.boolean("has_facade_opening"),
         window_area_m2=r.number("window_area_m2"), outline=r.outline(),
+        opens_onto=r.optional_choice("opens_onto", OPENS_ONTO),
+        depth_from_window_m=r.optional_number("depth_from_window_m"),
     )
     r.done()
     return room
+
+
+def _shaft(obj, where: str) -> tuple[float, float]:
+    r = _Reader(obj, where)
+    out = (r.number("width_m"), r.number("depth_m"))
+    r.done()
+    return out
 
 
 def _unit(obj, where: str) -> ResultUnit:
@@ -260,6 +295,9 @@ def _unit(obj, where: str) -> ResultUnit:
         depth_from_facade_m=r.number("depth_from_facade_m"),
         rooms=[_room(x, f"{where}.rooms[{i}]") for i, x in enumerate(r.array("rooms"))],
         outline=r.outline(),
+        has_entrance_door=r.boolean("has_entrance_door", required=False),
+        ventilation_shafts=[_shaft(x, f"{where}.ventilation_shafts[{i}]")
+                            for i, x in enumerate(r.array("ventilation_shafts", required=False))],
     )
     r.done()
     return unit

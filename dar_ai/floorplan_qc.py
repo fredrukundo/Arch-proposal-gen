@@ -47,7 +47,7 @@ is never evidence about a design.
 from dataclasses import asdict, dataclass, field
 from typing import Any, Literal
 
-from .design_brief_schemas import DesignBrief, RuleValue
+from .design_brief_schemas import RULE_SPECS, DesignBrief, RuleValue
 from .geometry_result import GeometryResult, ResultLevel
 
 FLOORPLAN_QC_SCHEMA_VERSION = "1.0"
@@ -75,7 +75,12 @@ _ROOM_MINIMUMS: dict[str, list[tuple[str, str, str]]] = {
     "main_room": [("main_room_min_area_m2", "area_m2", "room.min_area"),
                   ("main_room_min_width_m", "min_width_m", "room.min_width")],
     "hall": [("hall_min_width_m", "min_width_m", "room.min_width")],
+    # a studio's open kitchen zone (Arrete Municipal Permanent art. 63: 4 m2
+    # in a one-room flat)
+    "kitchen_open": [("studio_kitchen_min_area_m2", "area_m2", "room.min_area")],
 }
+_HABITABLE = ("living", "bedroom", "main_room")
+_WET = ("bathroom", "toilet")
 
 
 def _drawn_room_type(room_type: str, enclosed: bool | None) -> tuple[str, ...]:
@@ -259,10 +264,19 @@ class _Checker:
         circ = lvl.circulation
         typ = self.rule("circulation", "corridor_typology")
         if typ is not None and circ.corridor_typology != typ.value:
-            self.add_by_rule("circulation", "corridor_typology", "circulation.typology", lvl.level,
-                             "circulation",
-                             f"Corridor typology '{circ.corridor_typology}' used; the brief "
-                             f"prescribes '{typ.value}'.", measured=circ.corridor_typology)
+            allowed = RULE_SPECS["circulation"]["corridor_typology"][1]
+            if circ.corridor_typology in allowed:
+                # another permitted typology: a deviation from the brief that breaks no rule
+                self.add("warning", "circulation.typology", lvl.level, "circulation",
+                         f"Corridor typology '{circ.corridor_typology}' used; the brief prefers "
+                         f"'{typ.value}' (a permitted alternative -- a deviation, not a rule "
+                         f"breach).", measured=circ.corridor_typology, required=typ.value,
+                         family="circulation", name="corridor_typology")
+            else:
+                self.add_by_rule("circulation", "corridor_typology", "circulation.typology",
+                                 lvl.level, "circulation",
+                                 f"Corridor typology '{circ.corridor_typology}' used; the brief "
+                                 f"prescribes '{typ.value}'.", measured=circ.corridor_typology)
         width = self.rule("circulation", "corridor_min_clear_width_m")
         if width is not None and circ.min_clear_width_m < width.value - LENGTH_TOLERANCE_M:
             self.add_by_rule("circulation", "corridor_min_clear_width_m", "circulation.min_width",
@@ -277,13 +291,37 @@ class _Checker:
         dmax = self.rule("unit_placement", "unit_max_depth_m")
         needs_opening = self.rule("daylight_openings", "rooms_requiring_facade_opening")
         ratio = self.rule("daylight_openings", "min_window_to_floor_area_ratio")
+        kit_win = self.rule("daylight_openings", "kitchen_min_window_area_m2")
+        wet_vent = self.rule("daylight_openings", "wet_rooms_require_ventilation")
+        shaft_w = self.rule("daylight_openings", "ventilation_shaft_min_width_m")
+        shaft_d = self.rule("daylight_openings", "ventilation_shaft_min_depth_m")
+        depth_ratio = self.rule("room_rules", "habitable_room_max_depth_ratio")
+        sill = self.rule("daylight_openings", "window_sill_height_m")
+        win_h = self.rule("daylight_openings", "window_height_m")
+        lit = set(needs_opening.value) if needs_opening is not None else set()
+        if "kitchen" in lit:
+            lit.add("kitchen_open")           # a studio's open kitchen zone is its kitchen
         without_rooms = 0
+        vent_unknown = 0
 
         for u in lvl.units:
             if not u.connected_to_circulation:
                 self.add("fail", "unit.connected", lvl.level, u.unit_id,
                          "Unit is not connected to the common circulation.",
                          measured=False, required=True)
+            if u.has_entrance_door is False:
+                self.add("fail", "unit.entrance_door", lvl.level, u.unit_id,
+                         "Unit has no entrance door from the common circulation.",
+                         measured=False, required=True)
+            for i, (sw, sd) in enumerate(u.ventilation_shafts):
+                for rule, name, measured in ((shaft_w, "ventilation_shaft_min_width_m", sw),
+                                             (shaft_d, "ventilation_shaft_min_depth_m", sd)):
+                    if rule is not None and measured < rule.value - LENGTH_TOLERANCE_M:
+                        self.add_by_rule("daylight_openings", name, "unit.shaft_size", lvl.level,
+                                         f"{u.unit_id}/shaft#{i + 1}",
+                                         f"Ventilation shaft is {sw:g} x {sd:g} m; the minimum "
+                                         f"section is {shaft_w.value:g} x {shaft_d.value:g} m.",
+                                         measured=measured)
             if travel is not None and u.travel_distance_to_stair_m > travel.value + LENGTH_TOLERANCE_M:
                 self.add_by_rule("circulation", "max_travel_distance_m", "unit.travel_distance",
                                  lvl.level, u.unit_id,
@@ -312,6 +350,16 @@ class _Checker:
                              f"{rng.min:g}-{rng.max:g} m² (unit-mix data: {module.readiness}).",
                              measured=u.net_area_m2, required=[rng.min, rng.max])
 
+            if not u.rooms and module is not None and module.room_program is not None:
+                self.findings.append(QCFinding(
+                    severity=_severity_for(module.room_program.status), check="unit.required_rooms",
+                    level=lvl.level, subject=u.unit_id,
+                    message=f"{u.typology_id} has no rooms drawn; its room list requires "
+                            f"{sum(r.count for r in module.room_program.rooms)} rooms.",
+                    measured={}, required={r.room_type: r.count for r in module.room_program.rooms},
+                    rule=f"unit_room_programs.{u.typology_id}",
+                    rule_status=module.room_program.status, rule_source=module.room_program.source,
+                ))
             if not u.rooms:
                 without_rooms += 1
             elif module is None or module.room_program is None:
@@ -356,7 +404,38 @@ class _Checker:
                         self.add_by_rule("room_rules", rule_name, check, lvl.level, subject,
                                          f"{room.room_type} {what} is {measured:g} {unit}; the "
                                          f"minimum is {r.value:g} {unit}.", measured=measured)
-                if needs_opening is not None and room.room_type in needs_opening.value:
+                if room.room_type in ("kitchen", "kitchen_open") and room.has_facade_opening \
+                        and kit_win is not None \
+                        and room.window_area_m2 + AREA_TOLERANCE_M2 < kit_win.value:
+                    self.add_by_rule("daylight_openings", "kitchen_min_window_area_m2",
+                                     "room.kitchen_window", lvl.level, subject,
+                                     f"kitchen window is {room.window_area_m2:g} m²; the minimum is "
+                                     f"{kit_win.value:g} m².", measured=room.window_area_m2)
+                if room.room_type in _WET and wet_vent is not None and wet_vent.value:
+                    if room.opens_onto is None:
+                        vent_unknown += 1
+                    elif room.opens_onto == "none":
+                        self.add_by_rule("daylight_openings", "wet_rooms_require_ventilation",
+                                         "room.ventilation", lvl.level, subject,
+                                         f"{room.room_type} has no window and no ventilation shaft.",
+                                         measured="none")
+                    elif room.opens_onto == "shaft" and not u.ventilation_shafts:
+                        self.add_by_rule("daylight_openings", "wet_rooms_require_ventilation",
+                                         "room.ventilation", lvl.level, subject,
+                                         f"{room.room_type} is reported as ventilated by a shaft, "
+                                         f"but the unit reports no shaft.", measured="shaft")
+                if room.room_type in _HABITABLE and room.depth_from_window_m is not None \
+                        and None not in (depth_ratio, sill, win_h):
+                    limit = depth_ratio.value * (sill.value + win_h.value)
+                    if room.depth_from_window_m > limit + LENGTH_TOLERANCE_M:
+                        self.add_by_rule("room_rules", "habitable_room_max_depth_ratio",
+                                         "room.depth_to_window", lvl.level, subject,
+                                         f"{room.room_type} is {room.depth_from_window_m:g} m deep "
+                                         f"from its window wall; the maximum is {limit:g} m "
+                                         f"({depth_ratio.value:g} x the {sill.value + win_h.value:g} m "
+                                         f"height to the top of the window).",
+                                         measured=room.depth_from_window_m)
+                if room.room_type in lit:
                     if not room.has_facade_opening:
                         self.add_by_rule("daylight_openings", "rooms_requiring_facade_opening",
                                          "room.facade_opening", lvl.level, subject,
@@ -370,6 +449,11 @@ class _Checker:
                                          f"{room.room_type} window area {room.window_area_m2:g} m² "
                                          f"on {room.area_m2:g} m² floor = {actual:.3f}; the minimum "
                                          f"ratio is {ratio.value:g}.", measured=round(actual, 4))
+        if vent_unknown:
+            self.not_checked.append(
+                f"Level {lvl.level}: {vent_unknown} bathroom(s)/WC(s) do not report how they are "
+                f"ventilated (opens_onto) -- ventilation not checked for them."
+            )
         if without_rooms:
             self.not_checked.append(
                 f"Level {lvl.level}: {without_rooms} unit(s) reported no rooms -- room and "
@@ -413,8 +497,9 @@ def run_floorplan_qc(result: GeometryResult, brief: DesignBrief) -> QCReport:
     if missing:
         not_checked.append(f"Brief level(s) {missing} are not in this result -- not checked.")
     not_checked += [
-        "Doors and wet-area adjacency/stacking: no fields in the return contract (schema 1.0).",
-        "Doors inside units, and whether every room can be reached: not checked.",
+        "Doors inside units, whether every room can be reached and where WC doors open: not in "
+        "the return contract (enforced by the generator and its tests, not by these checks).",
+        "Wet-area adjacency and stacking floor to floor: not in the return contract.",
         "Measurements are taken as reported by the generator; outlines are not re-measured.",
     ]
 

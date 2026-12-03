@@ -184,6 +184,9 @@ def _notes(program: DevelopmentProgram) -> list[str]:
         "Total Gross Floor Area uses one floor size for every above-ground level "
         "(the buildable footprint) and a rule-based parking area."
     )
+    for w in prov.warnings:
+        if w.startswith("Plan-adjusted:"):
+            notes.append(w)
     if any(l.commercial_gross_area_m2 is not None for l in program.levels):
         notes.append(
             "The commercial area is the whole ground floor, gross: it includes the "

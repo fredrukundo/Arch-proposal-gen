@@ -30,7 +30,12 @@ from .schemas import DataReadiness
 # 1.5 (2026-11-11): room-layout rules (hall, toilet, bathroom/kitchen widths,
 # studio main room, internal door width, window height).
 # 1.6 (2026-11-13): new rule daylight_openings.window_sill_height_m (3D model).
-DESIGN_BRIEF_SCHEMA_VERSION = "1.6"
+# 1.7 (2026-11-23): BriefSite.plate_* (the floor plate the design uses, incl. a
+# proposed shape for CES-governed footprints); new rules
+# unit_placement.ces_footprint_shape and circulation.max_units_per_landing;
+# corridor_typology / unit_access resolved per building.
+# 1.8 (2026-11-23): new rule daylight_openings.light_well_min_width_m.
+DESIGN_BRIEF_SCHEMA_VERSION = "1.9"
 
 RuleStatus = Literal["verified", "configured", "estimated", "requires_review"]
 RULE_STATUSES: tuple[str, ...] = ("verified", "configured", "estimated", "requires_review")
@@ -76,6 +81,9 @@ RULE_SPECS: dict[str, dict[str, RuleKind]] = {
         "corridor_typology": ("choice", ("point_access", "single_loaded", "double_loaded")),
         "corridor_min_clear_width_m": "positive_number",
         "max_travel_distance_m": "positive_number",
+        # More units than this on a residential floor -> the brief resolves
+        # corridor_typology to double_loaded and unit_access to from_corridor.
+        "max_units_per_landing": "positive_int",
     },
     "entrances": {
         "primary_entrance_side": ("choice", ("front", "side", "rear")),
@@ -86,6 +94,9 @@ RULE_SPECS: dict[str, dict[str, RuleKind]] = {
         "permissible_rotations_deg": "angle_list",
         "unit_min_depth_m": "positive_number",
         "unit_max_depth_m": "positive_number",
+        # How a CES-governed footprint (an area without a shape) is turned
+        # into a floor plate. One option for now.
+        "ces_footprint_shape": ("choice", ("full_frontage_reduced_depth",)),
     },
     "room_rules": {
         "bedroom_min_area_m2": "positive_number",
@@ -104,6 +115,11 @@ RULE_SPECS: dict[str, dict[str, RuleKind]] = {
         "main_room_min_width_m": "positive_number",
         "hall_min_width_m": "positive_number",
         "internal_door_width_m": "positive_number",
+        # Added 2026-11-23 (Bucket 16) from Casablanca's Arrete Municipal
+        # Permanent, art. 63 / 73.
+        "studio_kitchen_min_area_m2": "positive_number",
+        "habitable_room_max_depth_ratio": "positive_number",
+        "toilet_door_forbidden_into": "string_list",
     },
     "wet_areas": {
         "stack_wet_areas_vertically": "boolean",
@@ -116,6 +132,15 @@ RULE_SPECS: dict[str, dict[str, RuleKind]] = {
         "window_height_m": "positive_number",
         # Height of the window sill above the floor, for the 3D model.
         "window_sill_height_m": "positive_number",
+        # Smallest clear dimension of a light well (open to the sky) that
+        # kitchens / bathrooms / WCs may take a window onto.
+        "light_well_min_width_m": "positive_number",
+        # Added 2026-11-23 (Bucket 16), Arrete Municipal Permanent arts. 31-33, 63.
+        "kitchen_min_window_area_m2": "positive_number",
+        "court_min_width_m": "positive_number",
+        "ventilation_shaft_min_width_m": "positive_number",
+        "ventilation_shaft_min_depth_m": "positive_number",
+        "wet_rooms_require_ventilation": "boolean",
     },
     "accessibility": {
         "accessible_common_areas": "boolean",
@@ -222,6 +247,15 @@ class BriefSite:
     front_to_back_m: float = 0.0                # = width_m
     buildable_street_frontage_m: float = 0.0    # = buildable_depth_m
     buildable_front_to_back_m: float = 0.0      # = buildable_width_m
+    # THE FLOOR PLATE THE DESIGN USES (schema 1.7). For a setback-governed
+    # footprint it IS the buildable rectangle. For a CES-governed footprint
+    # (an area smaller than the rectangle, no shape) it is a PROPOSED shape
+    # from rules.unit_placement.ces_footprint_shape: the full buildable street
+    # frontage, depth reduced so frontage x depth = footprint_area_m2. A
+    # design assumption (estimated), not a zoning fact.
+    plate_street_frontage_m: float = 0.0
+    plate_front_to_back_m: float = 0.0
+    plate_source: str = ""      # "setback_rectangle" or "ces_full_frontage_reduced_depth"
 
 
 @dataclass(frozen=True)

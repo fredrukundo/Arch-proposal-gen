@@ -20,8 +20,8 @@ rules) or from the generated floor layout (window positions):
     modelled (the program has its area, not its depth); there is no roof
     design, balcony, facade treatment or material.
 
-A plot whose footprint is CES-governed has an area but no shape, so it has
-no floor plate to stack: the model is reported as not built, with the reason.
+The plate is the brief's (site.plate_*): for a CES-governed footprint, the
+proposed shape (full frontage, reduced depth -- Bucket 15).
 A plot whose floor plan could not be generated still gets its volumes, all
 plain.
 
@@ -87,6 +87,9 @@ class BuildingModel:
     levels: list[ModelLevel] = field(default_factory=list)
     reasons: list[str] = field(default_factory=list)     # why it was not built
     notes: list[str] = field(default_factory=list)
+    # light wells (x0, y0, x1, y1, z0): open to the sky from z0 (the floor of
+    # the lowest level with the generated plan) up through the roof
+    light_wells: list[tuple] = field(default_factory=list)
 
     @property
     def height_m(self) -> float:
@@ -102,16 +105,16 @@ def build_building_model(brief: DesignBrief, layout: FloorLayout) -> BuildingMod
     """Stack the brief's above-ground levels; add the generated plan's windows
     to every level whose unit program equals the generated level's."""
     site = brief.site
-    if site.footprint_source != "setback":
+    width = site.plate_street_frontage_m or site.buildable_street_frontage_m
+    depth = site.plate_front_to_back_m or site.buildable_front_to_back_m
+    if width <= 0 or depth <= 0:
         return BuildingModel(brief.brief_id, built=False, reasons=[
-            f"the footprint is governed by '{site.footprint_source}', which fixes its area "
-            f"({site.footprint_area_m2:g} m²) but not its shape -- there is no floor plate to stack"
+            "the brief has no floor plate to stack"
         ])
 
     storey = brief.building.floor_to_floor_m
     sill = brief.rules["daylight_openings"]["window_sill_height_m"].value
     win_h = brief.rules["daylight_openings"]["window_height_m"].value
-    width, depth = site.buildable_street_frontage_m, site.buildable_front_to_back_m
     above = sorted((l for l in brief.levels if l.level_role != "underground"), key=lambda l: l.level)
 
     notes: list[str] = []
@@ -122,7 +125,7 @@ def build_building_model(brief: DesignBrief, layout: FloorLayout) -> BuildingMod
         designed_signature = _program_signature(generated)
         for unit_rooms in layout.rooms.values():
             for room in unit_rooms.rooms:
-                if room.window is not None:
+                if room.window is not None and not getattr(room, "window_through", None):
                     (x0, y), (x1, _) = room.window
                     plan_windows.append(("street" if y < depth / 2 else "rear", x0, x1))
         if sill is None or win_h is None or sill + win_h > storey:
@@ -149,9 +152,24 @@ def build_building_model(brief: DesignBrief, layout: FloorLayout) -> BuildingMod
                      "front or building entrance is shown.")
     if layout.placed and any(l.kind == "plain" for l in levels):
         notes.append("Levels whose unit program differs from the generated floor are plain volumes.")
+    if site.plate_source == "ces_full_frontage_reduced_depth":
+        notes.append(f"The building's depth ({depth:g} m) is a proposed shape: zoning fixes the "
+                     f"footprint area, not its shape (an estimated Dar.AI assumption).")
     notes.append("Massing model only: no balconies, facade design, materials or roof design. Side "
                  "walls are blank party walls; the underground level is not modelled.")
-    return BuildingModel(brief.brief_id, True, width, depth, levels, notes=notes)
+    wells = []
+    designed = [l for l in levels if l.kind == "designed"]
+    if layout.placed and layout.light_wells and designed:
+        z0 = min(l.z0 for l in designed)
+        if all(l.kind == "designed" for l in levels if l.z0 >= z0):
+            wells = [(w.x0, w.y0, w.x1, w.y1, z0) for w in layout.light_wells]
+            notes.append(f"{len(wells)} light well(s) open to the sky are cut through the "
+                         f"levels with the generated plan.")
+        else:
+            notes.append("The plan's light wells are not shown: levels above have a different "
+                         "layout.")
+    return BuildingModel(brief.brief_id, True, width, depth, levels, notes=notes,
+                         light_wells=wells)
 
 
 # --- isometric drawing (Python) ------------------------------------------------------
@@ -167,8 +185,8 @@ def _project(model: BuildingModel, x: float, y: float, z: float) -> tuple[float,
 
 def _site_corners(brief: DesignBrief, model: BuildingModel) -> list[tuple[float, float, float]]:
     s = brief.site
-    x0, x1 = -s.side_setback_m, model.width_m + s.side_setback_m
-    y0, y1 = -s.front_setback_m, model.depth_m + s.rear_setback_m
+    x0, x1 = -s.side_setback_m, s.street_frontage_m - s.side_setback_m
+    y0, y1 = -s.front_setback_m, s.front_to_back_m - s.front_setback_m
     return [(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0)]
 
 
@@ -224,6 +242,9 @@ def isometric_svg_elements(model: BuildingModel, brief: DesignBrief, x: float, y
         lx, ly = P(W, D, (lvl.z0 + lvl.z1) / 2)
         out.append(label(lx + 7, ly + 3, f"Level {lvl.level} · {_KIND_LABEL[lvl.kind]}"))
     out.append(poly([P(0, 0, H), P(W, 0, H), P(W, D, H), P(0, D, H)], "#eef3ef"))   # roof
+    for x0, y0, x1, y1, _ in model.light_wells:                                     # openings in it
+        out.append(poly([P(x0, y0, H), P(x1, y0, H), P(x1, y1, H), P(x0, y1, H)], "#9fb6c6",
+                        "#55635b", 0.6))
 
     # dimensions: height on the left edge, width and depth under the two ground edges
     ax, ay = P(0, 0, 0)
@@ -411,6 +432,8 @@ def build_rhino_model_job(model: BuildingModel, brief: DesignBrief) -> dict:
         "levels": levels,
         "windows": windows,          # recesses, one exterior wall thick
         "site": [[r(c) for c in p] for p in _site_corners(brief, model)],
+        "light_wells": [{"min": [r(x0), r(y0), r(z0)], "max": [r(x1), r(y1), r(model.height_m)]}
+                        for x0, y0, x1, y1, z0 in model.light_wells],
         "centre": [r(W / 2), r(D / 2), r(model.height_m / 2)],
         # from the street side, from the right, above (same view as the Python drawing)
         "camera_direction": [1.0, -1.0, 0.8],

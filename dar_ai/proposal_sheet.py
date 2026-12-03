@@ -85,6 +85,24 @@ def r_plus_label(levels_incl_ground: int) -> str:
     return f"R+{levels_incl_ground - 1}"
 
 
+def option_facts(layout: FloorLayout) -> list[tuple[str, str]]:
+    """Key-figure line for extra-flat options still not added (empty when none)."""
+    if not layout.placed or not layout.options:
+        return []
+    parts = [f"+{o.floors} {o.label} ({o.area_m2:.2f} m² each)" for o in layout.options]
+    return [("Possible extra", ", ".join(parts) + " — option, not counted")]
+
+
+def added_facts(program: DevelopmentProgram) -> list[tuple[str, str]]:
+    """Key-figure line when the floor plan added flats to the numbers."""
+    for w in program.provenance.warnings:
+        if w.startswith("Plan-adjusted:"):
+            calc = w.split("the unit calculation alone gives ")[1].split(" units")[0]
+            what = w.split("Plan-adjusted: ")[1].split(" added by")[0]
+            return [("Added by the plan", f"{what}; the calculation alone gives {calc}")]
+    return []
+
+
 def sheet_facts(program: DevelopmentProgram, brief: DesignBrief) -> list[tuple[str, str]]:
     """The Key Figures panel: (label, value) pairs, all read from the program/brief."""
     site, env, b = brief.site, program.envelope, program.building
@@ -137,14 +155,54 @@ def status_lines(program: DevelopmentProgram, layout: FloorLayout, qc: QCReport,
                 f"{unassigned:.2f} m² of the {plate:.2f} m² floor ({100 * unassigned / plate:.0f}%) "
                 f"is used by no home, stair or landing; its use is for the architect to decide."
             )
-        if any("no window" in w for w in layout.warnings):
-            lines.append("Some kitchens, bathrooms or WCs have no window: a ventilation "
-                         "shaft or mechanical ventilation is needed.")
+        if any(ur.rooms for ur in layout.rooms.values()):
+            shafts = sum(1 for ur in layout.rooms.values() for r in ur.rooms
+                         if r.room_type == "shaft")
+            lines.append(
+                "Light and air: every kitchen, living room and bedroom has a facade window; "
+                "every bathroom and WC has a window or a ventilation shaft"
+                + (f" ({shafts} shaft(s) of at least 0.80 x 1.00 m, stacked floor to floor)"
+                   if shafts else "")
+                + " — Casablanca Arrêté Municipal Permanent arts. 32 and 63.")
+        deep = [f for f in qc.findings if f.check == "room.depth_to_window"]
+        if deep:
+            lines.append(
+                f"{len(deep)} living room(s), bedroom(s) or main room(s) are deeper than twice "
+                f"the height to the top of their window (art. 63); the layouts are not yet "
+                f"designed for this rule — taller windows or shallower rooms are needed.")
         not_drawn = [w for w in layout.warnings if "rooms not drawn" in w]
         if not_drawn:
             lines.append(f"Rooms could not be drawn for {len(not_drawn)} home(s); they are shown "
                          f"as blocks.")
     lines.extend(levels.notes)
+    if any("Proposed floor plate" in w for w in layout.warnings):
+        lines.append("The building's shape is proposed: zoning fixes the footprint area (CES), "
+                     "not its shape; the plan keeps the full street frontage and reduces the depth.")
+    if layout.placed and layout.circulation_kind != "point_access":
+        lines.append("The flats open onto an internal corridor with no window: it needs "
+                     "artificial light and ventilation.")
+    uses = [label for _, label, _ in layout.leftover_uses] if layout.placed else []
+    if uses:
+        counts = {u: uses.count(u) for u in dict.fromkeys(uses)}
+        lines.append("Leftover spaces: " + ", ".join(f"{n} {u.lower()}" for u, n in counts.items())
+                     + " (storage and technical rooms open off the circulation; shafts and "
+                       "enclosed pieces are not reachable).")
+    for o in (layout.options if layout.placed else []):
+        total = o.floors
+        lines.append(
+            f"OPTION: one more {o.label} ({o.area_m2:.2f} m²) fits in the unassigned area of "
+            f"each floor with this plan -- {total} more flat{'s' if total != 1 else ''} in the "
+            f"building. Not included in the unit counts or the Levels Details table; for the "
+            f"architect to confirm."
+        )
+    if layout.placed and layout.light_wells:
+        lines.append(f"{len(layout.light_wells)} light well(s) open to the sky "
+                     f"({sum(w.area for w in layout.light_wells):.2f} m²) give windows to the "
+                     f"kitchens and bathrooms facing them; their minimum width is an estimate "
+                     f"and local rules on light wells must be checked.")
+    if layout.extra_cores:
+        lines.append("Two stairs are drawn, one more than required, to keep every door within "
+                     "the 15 m travel distance.")
     if model is not None and model.built:
         lines.append("The isometric view and the elevations are a massing model: volumes and "
                      "window positions only, no facade design; floors without a layout are plain.")
@@ -155,16 +213,20 @@ def status_lines(program: DevelopmentProgram, layout: FloorLayout, qc: QCReport,
 
 
 def room_schedule(layout: FloorLayout) -> list[tuple[str, list[tuple[str, str]]]]:
-    """One entry per unit TYPE on the floor: (caption, [(room, area text)])."""
+    """One entry per unit type AND size on the floor: (caption, [(room, area text)])."""
     if not layout.placed:
         return []
-    seen: set[str] = set()
+
+    def type_and_size(unit):
+        return unit.typology_id, round(unit.rect.area, 2)
+
+    seen: set = set()
     schedule = []
     for u in layout.units:
-        if u.typology_id in seen:
+        if type_and_size(u) in seen:
             continue
-        seen.add(u.typology_id)
-        count = sum(1 for other in layout.units if other.typology_id == u.typology_id)
+        seen.add(type_and_size(u))
+        count = sum(1 for other in layout.units if type_and_size(other) == type_and_size(u))
         caption = f"{u.label} — {u.rect.area:.2f} m²" + (f"  (× {count})" if count > 1 else "")
         rows: list[tuple[str, str]] = []
         unit_rooms = layout.rooms.get(u.unit_id)
@@ -216,7 +278,21 @@ def _site_plan(brief: DesignBrief, x, y, w, h) -> list[str]:
     bw, bh = site.buildable_street_frontage_m * scale, site.buildable_front_to_back_m * scale
     bx = px + site.side_setback_m * scale
     by = street_y - site.front_setback_m * scale - bh
-    if site.footprint_source == "setback":
+    if site.plate_source == "ces_full_frontage_reduced_depth":
+        # the setback limit dashed, the proposed plate solid against the street
+        out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" fill="none" '
+                   f'stroke="{GREEN}" stroke-width="0.8" stroke-dasharray="5 4"/>')
+        ph_ = site.plate_front_to_back_m * scale
+        py_ = street_y - site.front_setback_m * scale - ph_
+        out.append(f'<rect x="{bx:.1f}" y="{py_:.1f}" width="{bw:.1f}" height="{ph_:.1f}" '
+                   f'fill="{SAGE}" stroke="{GREEN}" stroke-width="0.8"/>')
+        out.append(_text(bx + bw / 2, py_ + ph_ / 2 - 9, "Proposed plate", 10.5, GREEN, "middle", "bold"))
+        out.append(_text(bx + bw / 2, py_ + ph_ / 2 + 4,
+                         f"{site.plate_street_frontage_m:g} × {site.plate_front_to_back_m:g} m"
+                         f" = {_m2(site.footprint_area_m2)}", 10, GREEN, "middle"))
+        out.append(_text(bx + bw / 2, py_ + ph_ / 2 + 16, "(CES area; shape assumed)", 8.5,
+                         GREEN, "middle"))
+    elif site.footprint_source == "setback":
         out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" '
                    f'fill="{SAGE}" stroke="{GREEN}" stroke-width="0.8"/>')
         out.append(_text(bx + bw / 2, by + bh / 2 - 3, "Buildable footprint", 10.5, GREEN, "middle", "bold"))
@@ -242,10 +318,13 @@ def _site_plan(brief: DesignBrief, x, y, w, h) -> list[str]:
     return out
 
 
-def _key_figures(program: DevelopmentProgram, brief: DesignBrief, x, y, w, h) -> list[str]:
+def _key_figures(program: DevelopmentProgram, brief: DesignBrief, x, y, w, h,
+                 layout: FloorLayout | None = None) -> list[str]:
     out = _panel(x, y, w, h, "Key Figures")
     cy = y + 20
-    for label, value in sheet_facts(program, brief):
+    facts = (sheet_facts(program, brief) + added_facts(program)
+             + (option_facts(layout) if layout is not None else []))
+    for label, value in facts:
         out.append(_text(x + 8, cy, label, 9.5, MUTED))
         parts = textwrap.wrap(value, 34) or [""]
         for i, part in enumerate(parts):
@@ -260,7 +339,7 @@ def _section(program: DevelopmentProgram, brief: DesignBrief, x, y, w, h) -> lis
     storey = b.floor_to_floor_m
     above = [l for l in program.levels if l.level_role != "underground"]
     below = [l for l in program.levels if l.level_role == "underground"]
-    depth_m = brief.site.buildable_front_to_back_m
+    depth_m = brief.site.plate_front_to_back_m or brief.site.buildable_front_to_back_m
     storeys = len(above) + len(below)
     top_pad, bottom_pad = 20, 58
     # Heights are to scale; the width is a fixed, schematic 135 px (a deep
@@ -458,7 +537,7 @@ def render_proposal_sheet_svg(
     # top row: site plan, key figures, section
     row_h = 272
     out += _site_plan(brief, left_x, top, 232, row_h)
-    out += _key_figures(program, brief, left_x + 242, top, 306, row_h)
+    out += _key_figures(program, brief, left_x + 242, top, 306, row_h, layout)
     out += _section(program, brief, left_x + 558, top, 262, row_h)
     # elevations: street above rear, in one panel
     ex, ew = left_x + 830, left_w - 830
