@@ -46,14 +46,16 @@ OUTPUT_DIR = ROOT / "output"
 RHINO_SCRIPT = ROOT / "rhino" / "draw_plan.py"
 
 
-def build_brief(plot_id: str):
+def build_run(plot_id: str):
+    """The plan-adjusted design run (dar_ai/plan_adjustment.py) for one plot."""
+    from dar_ai.plan_adjustment import run_design
     spec = importlib.util.spec_from_file_location(
         "generate_plot_report", ROOT / "scripts" / "generate_plot_report.py"
     )
     report_mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(report_mod)
     _, program = report_mod.build_report(plot_id)
-    return build_design_brief(program, load_arch_rules(ARCH_RULES_PATH))
+    return run_design(program, load_arch_rules(ARCH_RULES_PATH))
 
 
 def status_lines(brief, layout, qc) -> list[str]:
@@ -78,8 +80,11 @@ def main() -> int:
         return 1
     plot_id = args[0]
 
-    brief = build_brief(plot_id)
-    result, layouts = generate_geometry_result(brief)
+    run = build_run(plot_id)
+    brief, result, layouts = run.brief, run.result, run.layouts
+    if run.added:
+        print(f"Added by the plan: {run.added_units} flat(s) -- the unit calculation gives "
+              f"{run.calculated_program.total_units}, the plan {run.program.total_units}.")
     OUTPUT_DIR.mkdir(exist_ok=True)
     geometry_path = OUTPUT_DIR / f"{plot_id}.geometry.json"
     geometry_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")

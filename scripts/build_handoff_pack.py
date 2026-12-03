@@ -104,8 +104,12 @@ SAMPLE_PLACEHOLDER_TRAVEL_DISTANCE_M = 5.0
 SAMPLE_PLACEHOLDER_UNIT_DEPTH_M = 7.0
 # Which rooms each unit contains is copied from the brief's room lists
 # (unit_modules[].room_program); each room is given the brief's MINIMUM size
-# for its kind. An open kitchen zone ("kitchen_open") has no minimum in the
-# rule library, so it borrows the separate-kitchen minimums as a placeholder.
+# for its kind. An open kitchen zone ("kitchen_open") takes the studio
+# kitchen's minimum area and the kitchen's minimum width. Since schema 1.1:
+# kitchens and habitable rooms open onto the facade, bathrooms and WCs onto
+# one ventilation shaft per unit of the minimum section; a room's depth from
+# its window is a placeholder.
+SAMPLE_PLACEHOLDER_ROOM_DEPTH_M = 4.0
 
 
 def build_sample_result(plot_id: str) -> dict:
@@ -128,16 +132,30 @@ def build_sample_result(plot_id: str) -> dict:
             names.extend([name] * entry["count"])
         return names
 
+    lit = set(rules["daylight_openings"]["rooms_requiring_facade_opening"]) | {"kitchen_open"}
+    kitchen_window = rules["daylight_openings"]["kitchen_min_window_area_m2"]
+
     def room(room_type: str) -> dict:
-        rule_name = "kitchen" if room_type == "kitchen_open" else room_type
-        area = room_rules[f"{rule_name}_min_area_m2"]
-        width = room_rules[f"{rule_name}_min_width_m"]
-        facade = room_type in ("bedroom", "living", "main_room")
+        if room_type == "kitchen_open":
+            area = room_rules["studio_kitchen_min_area_m2"]
+            width = room_rules["kitchen_min_width_m"]
+        else:
+            area = room_rules[f"{room_type}_min_area_m2"]
+            width = room_rules[f"{room_type}_min_width_m"]
+        facade = room_type in lit
+        window = round(area * window_ratio, 2) if facade else 0
+        if room_type in ("kitchen", "kitchen_open"):
+            window = max(window, kitchen_window)
         return {
             "room_type": room_type, "area_m2": area, "min_width_m": width,
             "has_facade_opening": facade,
-            "window_area_m2": round(area * window_ratio, 2) if facade else 0,
+            "window_area_m2": window,
+            "opens_onto": "facade" if facade else "shaft",
+            "depth_from_window_m": SAMPLE_PLACEHOLDER_ROOM_DEPTH_M if facade else None,
         }
+
+    shaft = {"width_m": rules["daylight_openings"]["ventilation_shaft_min_width_m"],
+             "depth_m": rules["daylight_openings"]["ventilation_shaft_min_depth_m"]}
 
     level = next(l for l in brief["levels"] if l["level_role"] == "typical_floor")
     units = []
@@ -151,6 +169,8 @@ def build_sample_result(plot_id: str) -> dict:
                 "travel_distance_to_stair_m": SAMPLE_PLACEHOLDER_TRAVEL_DISTANCE_M,
                 "depth_from_facade_m": SAMPLE_PLACEHOLDER_UNIT_DEPTH_M,
                 "rooms": [room(t) for t in rooms_of(req["typology_id"])],
+                "has_entrance_door": True,
+                "ventilation_shafts": [shaft],
             })
 
     site = brief["site"]
@@ -167,14 +187,16 @@ def build_sample_result(plot_id: str) -> dict:
             "Which rooms each unit contains is copied from the brief's room lists "
             "(unit_modules[].room_program).",
             "PLACEHOLDERS with no design meaning: travel_distance_to_stair_m, "
-            "depth_from_facade_m, the size of the open kitchen zone (no rule exists for it), "
-            "and the single example outline.",
+            "depth_from_facade_m, depth_from_window_m, and the single example outline.",
+            "Schema 1.1: every kitchen, living room, bedroom and main room opens onto the "
+            "facade; bathrooms and WCs onto one ventilation shaft per unit of the brief's "
+            "minimum section; every unit has an entrance door.",
             "Room areas therefore do NOT add up to the unit net area. A real result must "
             "report what was actually drawn.",
             "Outlines are optional; only the footprint outline is shown, as a format example "
             "(x along the street, y front to back). The coordinate origin is not fixed yet.",
         ],
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "brief_id": brief["brief_id"],
         "brief_schema_version": brief["schema_version"],
         "is_illustrative_sample": True,

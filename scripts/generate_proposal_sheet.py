@@ -59,10 +59,11 @@ def build_sheet(plot_id: str, title: str | None = None):
     )
     report_mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(report_mod)
-    _, program = report_mod.build_report(plot_id)
-    brief = build_design_brief(program, load_arch_rules(ARCH_RULES_PATH))
+    _, calculated = report_mod.build_report(plot_id)
+    from dar_ai.plan_adjustment import run_design
+    run = run_design(calculated, load_arch_rules(ARCH_RULES_PATH))
+    program, brief, result, layouts = run.program, run.brief, run.result, run.layouts
     levels = build_levels_details(program)
-    result, layouts = generate_geometry_result(brief)
     qc = run_floorplan_qc(parse_geometry_result(result, brief), brief)
     model = build_building_model(brief, layouts[0])
     svg = render_proposal_sheet_svg(program, brief, levels, layouts[0], qc, title, model)

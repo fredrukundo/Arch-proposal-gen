@@ -54,9 +54,9 @@ def build_model(plot_id: str):
     report_mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(report_mod)
     _, program = report_mod.build_report(plot_id)
-    brief = build_design_brief(program, load_arch_rules(ARCH_RULES_PATH))
-    _, layouts = generate_geometry_result(brief)
-    return build_building_model(brief, layouts[0]), brief, layouts[0]
+    from dar_ai.plan_adjustment import run_design
+    run = run_design(program, load_arch_rules(ARCH_RULES_PATH))
+    return build_building_model(run.brief, run.layouts[0]), run.brief, run.layouts[0]
 
 
 def main() -> int:

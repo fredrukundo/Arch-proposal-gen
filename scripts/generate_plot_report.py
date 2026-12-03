@@ -279,8 +279,24 @@ def main():
         sys.exit(1)
 
     plot_id = sys.argv[1]
-    report, program = build_report(plot_id)
-    brief = build_design_brief(program, load_arch_rules(ARCH_RULES_PATH))
+    report, calculated = build_report(plot_id)
+    # the floor plan may add flats in leftover area (dar_ai/plan_adjustment.py):
+    # the program, brief and Levels Details written below are the PLAN-ADJUSTED
+    # ones; the report keeps the calculation's own count beside them
+    from dar_ai.plan_adjustment import run_design
+    run = run_design(calculated, load_arch_rules(ARCH_RULES_PATH))
+    program, brief = run.program, run.brief
+    report["plan_adjustment"] = {
+        "calculated_total_units": calculated.total_units,
+        "plan_total_units": program.total_units,
+        "added_by_the_plan": [
+            {"typology_id": t, "label": label, "flats": n, "net_area_m2_each": area}
+            for t, label, n, area in run.added
+        ],
+        "explanation": ("Flats the drawn floor plan fits in floor area the unit calculation left "
+                        "over (dar_ai/plan_adjustment.py). Estimated; for the architect to confirm."
+                        if run.added else "The floor plan adds no flat."),
+    }
     qc_errors = validate_design_brief(brief, program)
     if qc_errors:
         print("Design Brief failed QC Layer 1:\n  " + "\n  ".join(qc_errors))
