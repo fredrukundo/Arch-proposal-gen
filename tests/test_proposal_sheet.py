@@ -115,6 +115,13 @@ def test_key_figures_are_the_programs_own_numbers():
     assert facts["Commercial (gross)"].startswith("336.00 m²"), facts
     assert facts["Parking"].startswith("117.65 m²"), facts
     assert "benchmark" in facts["Legal envelope"], facts["Legal envelope"]
+    # the extra-flat option is shown as such, never added to the homes count
+    from dar_ai.proposal_sheet import option_facts
+    svg, _, _, _, layout, _ = _sheet("CASA-MAA-002")
+    extra = dict(option_facts(layout))
+    assert extra["Possible extra"].startswith("+2 Studio") and "not counted" in extra["Possible extra"]
+    assert facts["Homes"].startswith("8 ("), facts["Homes"]
+    assert "OPTION — not in the program" in _texts(svg)
     _pass("test_key_figures_are_the_programs_own_numbers")
 
 
@@ -141,6 +148,8 @@ def test_plan_and_room_schedule_match_the_generated_layout():
         assert u.unit_id in texts, u.unit_id
         assert f"{u.label} — {u.rect.area:.2f} m²" in texts, u.unit_id
         for room in layout.rooms[u.unit_id].rooms:
+            if room.room_type == "shaft":           # drawn crossed, without a label
+                continue
             assert f"{room.rect.area:.2f} m²" in texts, (u.unit_id, room.label)
     schedule = room_schedule(layout)
     assert [caption.split(" — ")[0] for caption, _ in schedule] == [
@@ -166,9 +175,10 @@ def test_status_panel_states_checks_uncertainty_and_what_is_missing():
     svg, program, brief, levels, layout, qc = _sheet("CASA-MAA-002")
     lines = status_lines(program, layout, qc, levels, build_building_model(brief, layout))
     assert lines[0] == "Floor-plan checks: PASSED (0 fail, 0 warning).", lines[0]
+    assert not any("are deeper" in l for l in lines), lines
     assert lines[1].startswith("PRELIMINARY.") and "not for permit" in lines[1], lines[1]
     assert any("51.31 m² of the 336.00 m² floor (15%)" in l for l in lines), lines
-    assert any("no window" in l for l in lines), lines
+    assert any(l.startswith("Light and air: every kitchen") and "4 shaft(s)" in l for l in lines), lines
     assert lines[-1] == "Not yet included on this sheet: " + ", ".join(MISSING_PANELS) + ".", lines[-1]
     assert "isometric view" not in lines[-1] and any("massing model" in l for l in lines), lines
     # without a 3D model, the isometric view is named as missing
@@ -183,9 +193,9 @@ def test_status_panel_states_checks_uncertainty_and_what_is_missing():
 
 
 def test_plot_without_a_floor_plan_gets_a_sheet_that_says_so():
-    """CASA-MAA-003 cannot be laid out. Its sheet must still be produced, with
+    """CASA-MAA-007 cannot be laid out. Its sheet must still be produced, with
     the numbers, and must say plainly that there is no floor plan."""
-    svg, program, brief, levels, layout, qc = _sheet("CASA-MAA-003")
+    svg, program, brief, levels, layout, qc = _sheet("CASA-MAA-007")
     ET.fromstring(svg)
     assert not layout.placed and not qc.passed
     texts = _texts(svg)
@@ -194,14 +204,31 @@ def test_plot_without_a_floor_plan_gets_a_sheet_that_says_so():
     lines = status_lines(program, layout, qc, levels)
     assert lines[0].startswith("Floor-plan checks: FAILED"), lines[0]
     assert any(l.startswith("The floor plan could NOT be generated") for l in lines), lines
-    assert "(960.00)x2" in texts and "LEVELS DETAILS" in texts   # the table is still there
+    assert "LEVELS DETAILS" in texts and any(r.level_label in texts for r in levels.rows)
     assert "L1-U01" not in texts, "no unit may be drawn when nothing was placed"
-    # CES-governed footprint: no floor plate, so no 3D model either -- and the sheet says so
+    # the 3D model is still built, as plain volumes without openings
     model = build_building_model(brief, layout)
-    assert not model.built and "3D model not built for this plot" in texts
-    assert "isometric view, elevations" in status_lines(program, layout, qc, levels, model)[-1]
-    assert any("not drawn (no 3D model)" in t for t in texts)
+    assert model.built and all(not l.windows for l in model.levels)
+    assert "Isometric View (massing model)" in texts
     _pass("test_plot_without_a_floor_plan_gets_a_sheet_that_says_so")
+
+
+def test_corridor_plot_sheet_states_the_proposed_shape_and_corridor():
+    """CASA-MAA-008: CES plate, double-loaded corridor. The sheet must say the
+    shape is proposed and the corridor is unlit. (CASA-MAA-003, the earlier
+    example, has no plan since Bucket 16; its sheet says why.)"""
+    svg, program, brief, levels, layout, qc = _sheet("CASA-MAA-008")
+    ET.fromstring(svg)
+    texts = _texts(svg)
+    assert "Proposed plate" in texts
+    lines = status_lines(program, layout, qc, levels, build_building_model(brief, layout))
+    joined = " ".join(lines)
+    assert "shape is proposed" in joined and "internal corridor" in joined
+    assert qc.fail_count == 0, [(f.check, f.message) for f in qc.findings]
+    svg3, program3, brief3, levels3, layout3, qc3 = _sheet("CASA-MAA-003")
+    assert "Floor plan not generated for this plot" in _texts(svg3)
+    assert any("could NOT be generated" in l for l in status_lines(program3, layout3, qc3, levels3))
+    _pass("test_corridor_plot_sheet_states_the_proposed_shape_and_corridor")
 
 
 def test_open_envelope_question_is_stated_on_the_sheet():
@@ -223,6 +250,7 @@ if __name__ == "__main__":
         test_plan_and_room_schedule_match_the_generated_layout,
         test_status_panel_states_checks_uncertainty_and_what_is_missing,
         test_plot_without_a_floor_plan_gets_a_sheet_that_says_so,
+        test_corridor_plot_sheet_states_the_proposed_shape_and_corridor,
         test_open_envelope_question_is_stated_on_the_sheet,
     ]
 

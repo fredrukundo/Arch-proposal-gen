@@ -60,7 +60,9 @@ def _fail(name: str, error: Exception) -> None:
 
 def _brief(plot_id: str):
     _, program = _report_mod.build_report(plot_id)
-    return build_design_brief(program, load_arch_rules(ARCH_RULES_PATH))
+    # the brief every command now writes (plan-adjusted, dar_ai/plan_adjustment.py)
+    from dar_ai.plan_adjustment import run_design
+    return run_design(program, load_arch_rules(ARCH_RULES_PATH)).brief
 
 
 BRIEF_002 = _brief("CASA-MAA-002")
@@ -91,7 +93,7 @@ def test_sample_loads_against_its_brief():
     assert len(result.levels) == 1
     level = result.levels[0]
     assert (level.level, level.level_role) == (1, "typical_floor")
-    assert len(level.units) == 4
+    assert len(level.units) == 5  # 4 calculated + 1 studio added by the plan
     assert all(u.rooms for u in level.units)
     assert level.footprint.outline is not None and len(level.footprint.outline) == 4
     assert level.units[0].outline is None  # outlines are optional
@@ -192,7 +194,7 @@ def test_structural_loader_does_not_judge_the_design():
         lvl["warnings"].append("one unit could not be placed")
     result = parse_geometry_result(_damaged(spoil), BRIEF_002)
     level = result.levels[0]
-    assert len(level.units) == 3 and level.unplaced_units[0].count == 1
+    assert len(level.units) == 4 and level.unplaced_units[0].count == 1
     _pass("test_structural_loader_does_not_judge_the_design")
 
 

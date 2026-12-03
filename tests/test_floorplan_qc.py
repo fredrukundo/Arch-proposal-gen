@@ -72,7 +72,17 @@ def _brief(plot_id: str, rule_overrides: dict | None = None):
         path = Path(tmp.name)
     try:
         _, program = _report_mod.build_report(plot_id)
-        return build_design_brief(program, load_arch_rules(path))
+        # The brief every command now writes is plan-adjusted
+        # (dar_ai/plan_adjustment.py: CASA-MAA-002 gets a 5th flat). Overridden
+        # rules are swapped into that SAME brief, so the fixture keeps the
+        # sample's unit count whatever the overridden rules would draw.
+        import dataclasses
+        from dar_ai.plan_adjustment import run_design
+        adjusted = run_design(program, load_arch_rules(ARCH_RULES_PATH)).brief
+        if not rule_overrides:
+            return adjusted
+        overridden = build_design_brief(program, load_arch_rules(path))
+        return dataclasses.replace(adjusted, rules=overridden.rules)
     finally:
         if rule_overrides:
             path.unlink()
@@ -116,7 +126,7 @@ def test_sample_passes_every_check_and_is_flagged_illustrative():
     assert any("ILLUSTRATIVE SAMPLE" in r for r in report.review_reasons)
     # what this version cannot check is stated, never silently skipped
     joined = " | ".join(report.not_checked)
-    assert "Doors and wet-area" in joined and "Doors inside units" in joined, joined
+    assert "Wet-area adjacency" in joined and "Doors inside units" in joined, joined
     assert "[-1, 0, 2]" in joined, joined
     json.dumps(qc_report_to_dict(report))  # report is serialisable
     _pass("test_sample_passes_every_check_and_is_flagged_illustrative",
@@ -172,7 +182,7 @@ def test_program_mismatches_fail():
     """Dropping a unit, reporting it unplaced, or drawing a typology the brief
     does not define are all contradictions of the Development Program."""
     f = _only(_qc(lambda d: _lvl(d)["units"].pop()), "program.unit_count", "fail")
-    assert f.required == {"apartment_1BR": 1, "apartment_2BR": 1, "studio": 2}, f.required
+    assert f.required == {"apartment_1BR": 1, "apartment_2BR": 1, "studio": 3}, f.required
 
     def dropped_and_reported(d):
         gone = _lvl(d)["units"].pop()
@@ -235,7 +245,11 @@ def test_circulation_checks_fail():
     f = _only(_qc(lambda d: _lvl(d)["circulation"].update(min_clear_width_m=0.9)),
               "circulation.min_width", "fail")
     assert (f.measured, f.required, f.rule_status) == (0.9, 1.4, "configured")
+    # another permitted typology is a deviation from the brief -> warning;
+    # a typology outside the rule's options is a breach -> by the rule's status
     _only(_qc(lambda d: _lvl(d)["circulation"].update(corridor_typology="double_loaded")),
+          "circulation.typology", "warning")
+    _only(_qc(lambda d: _lvl(d)["circulation"].update(corridor_typology="gallery")),
           "circulation.typology", "fail")
     _pass("test_circulation_checks_fail", f.message)
 
@@ -269,9 +283,47 @@ def test_room_checks():
     w = _only(_qc(lambda d: _room(d, 0, "living").update(window_area_m2=1.0)),
               "room.window_ratio", "warning")
     assert w.rule_status == "estimated"
-    # a kitchen needs no facade opening under the brief's rule
-    assert _qc(lambda d: _room(d, 0, "kitchen").update(has_facade_opening=False)).findings == []
+    # since Bucket 16 a kitchen needs a facade window too (verified, art. 63)
+    k = _only(_qc(lambda d: _room(d, 0, "kitchen").update(has_facade_opening=False)),
+              "room.facade_opening", "fail")
+    assert k.rule_status == "verified"
     _pass("test_room_checks", w.message)
+
+
+def test_light_air_entrance_and_depth_checks():
+    """Bucket 16 checks, all against `verified` rules (Casablanca's Arrete
+    Municipal Permanent) -> fail: kitchen window >= 1 m2, every bathroom/WC
+    ventilated, shaft of the minimum section, an entrance door, and a
+    habitable room no deeper than 2 x the height to the top of its window."""
+    def small_kitchen_window(d):      # a studio's 4 m2 kitchen zone: 0.9 m2 meets 1/6, not 1 m2
+        unit = next(i for i, u in enumerate(_lvl(d)["units"]) if u["typology_id"] == "studio")
+        _room(d, unit, "kitchen_open").update(window_area_m2=0.9)
+    _only(_qc(small_kitchen_window), "room.kitchen_window", "fail")
+    v = _only(_qc(lambda d: _room(d, 0, "bathroom").update(opens_onto="none")),
+              "room.ventilation", "fail")
+    assert v.rule == "daylight_openings.wet_rooms_require_ventilation"
+    no_shaft = _qc(lambda d: _lvl(d)["units"][0].update(ventilation_shafts=[]))
+    assert [(f.check, f.severity, f.subject) for f in no_shaft.findings] == [
+        ("room.ventilation", "fail", "L1-U01/bathroom#1"),
+        ("room.ventilation", "fail", "L1-U01/toilet#1")], no_shaft.findings
+    s = _only(_qc(lambda d: _lvl(d)["units"][0]["ventilation_shafts"][0].update(width_m=0.6)),
+              "unit.shaft_size", "fail")
+    assert s.required == 0.8
+    _only(_qc(lambda d: _lvl(d)["units"][0].update(has_entrance_door=False)),
+          "unit.entrance_door", "fail")
+    deep = _only(_qc(lambda d: _room(d, 0, "living").update(depth_from_window_m=6.0)),
+                 "room.depth_to_window", "fail")
+    assert deep.required == 2.0 and deep.measured == 6.0
+    # 4.6 m (2 x (0.90 sill + 1.40 window)) is allowed
+    assert _qc(lambda d: _room(d, 0, "living").update(depth_from_window_m=4.6)).findings == []
+    # a result that does not report ventilation (schema 1.0 style) says so
+    def silent(d):
+        for room in _lvl(d)["units"][0]["rooms"]:
+            room.pop("opens_onto", None)
+    report = _qc(silent)
+    assert report.findings == [] and any("do not report how they are ventilated" in n
+                                         for n in report.not_checked), report.not_checked
+    _pass("test_light_air_entrance_and_depth_checks")
 
 
 def test_overlap_and_area_budget_fail():
@@ -311,7 +363,9 @@ def test_generator_warnings_and_missing_rooms_are_surfaced():
         _lvl(d)["warnings"].append("corner unit has an irregular shape")
         _lvl(d)["units"][3]["rooms"] = []
     report = _qc(edit)
-    assert report.findings == [] and report.passed
+    # a unit without rooms misses its room list (estimated -> warning)
+    f = _only(report, "unit.required_rooms", "warning")
+    assert "no rooms drawn" in f.message and report.passed
     assert report.generator_warnings == ["Level 1: corner unit has an irregular shape"]
     assert any("generator reported 1 warning" in r for r in report.review_reasons)
     assert any("1 unit(s) reported no rooms" in n for n in report.not_checked), report.not_checked
@@ -330,6 +384,7 @@ if __name__ == "__main__":
         test_circulation_checks_fail,
         test_unit_checks,
         test_room_checks,
+        test_light_air_entrance_and_depth_checks,
         test_overlap_and_area_budget_fail,
         test_severity_follows_rule_status,
         test_rule_without_value_is_not_checked_and_says_so,

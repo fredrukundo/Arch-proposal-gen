@@ -529,10 +529,17 @@ def test_room_list_open_points_route_the_brief_to_review():
 
 
 def test_typology_without_room_list_is_flagged():
-    """Sale's typology ids (apartment_A, ...) have no room list in this rule
-    set: the module carries room_program=None and the brief says so."""
-    _, brief = _program_and_brief("SALE-BAB-002")
+    """A typology with no room list in the rule set (fixture: Sale's
+    apartment_A list removed -- it has one since Bucket 16) carries
+    room_program=None and the brief says so."""
+    program, _ = _program_and_brief("SALE-BAB-002")
+    path = _write_rules(lambda raw: raw["unit_room_programs"].pop("apartment_A"))
+    try:
+        brief = build_design_brief(program, load_arch_rules(path))
+    finally:
+        path.unlink()
     missing = [m.typology_id for m in brief.unit_modules if m.room_program is None]
+    assert missing == ["apartment_A"], missing
     assert missing, [m.typology_id for m in brief.unit_modules]
     for typology_id in missing:
         assert any(f"No room list for typology_id '{typology_id}'" in r for r in brief.review.reasons), (

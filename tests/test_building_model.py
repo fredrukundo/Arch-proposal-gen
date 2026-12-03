@@ -111,7 +111,7 @@ def test_windows_come_only_from_the_generated_plan():
          round(room.window[0][0], 6), round(room.window[1][0], 6))
         for rooms in layout.rooms.values() for room in rooms.rooms if room.window
     )
-    assert len(plan) == 7, len(plan)
+    assert len(plan) == 11, len(plan)          # since Bucket 16 kitchens are on the facades
     kinds = {l.level: l.kind for l in model.levels}
     assert kinds == {0: "commercial", 1: "designed", 2: "designed"}, kinds
     for lvl in model.levels:
@@ -123,8 +123,8 @@ def test_windows_come_only_from_the_generated_plan():
         for w in lvl.windows:
             assert abs(w.z0 - (lvl.z0 + sill)) < TOL and abs(w.z1 - (lvl.z0 + sill + height)) < TOL
             assert lvl.z0 < w.z0 < w.z1 < lvl.z1 and 0 <= w.x0 < w.x1 <= model.width_m
-    # 5 windows on the street, 2 on the rear, per designed level
-    assert sum(1 for w in model.levels[1].windows if w.facade == "street") == 5
+    # 7 windows on the street, 4 on the rear, per designed level
+    assert sum(1 for w in model.levels[1].windows if w.facade == "street") == 7
     _pass("test_windows_come_only_from_the_generated_plan")
 
 
@@ -144,18 +144,32 @@ def test_level_with_a_different_program_is_a_plain_volume():
     _pass("test_level_with_a_different_program_is_a_plain_volume")
 
 
+def _no_plate(brief):
+    import dataclasses
+    site = dataclasses.replace(brief.site, plate_street_frontage_m=0.0, plate_front_to_back_m=0.0,
+                               buildable_street_frontage_m=0.0, buildable_front_to_back_m=0.0)
+    return dataclasses.replace(brief, site=site)
+
+
 def test_plot_without_a_floor_plate_or_plan_is_reported():
-    # CES-governed footprint: an area without a shape -> nothing to stack
-    model, brief, _, _ = _model("CASA-MAA-003")
+    # no floor plate at all -> nothing to stack
+    _, brief, layout, _ = _model("CASA-MAA-002")
+    brief = _no_plate(brief)
+    model = build_building_model(brief, layout)
     assert not model.built and model.levels == [] and model.height_m == 0
-    assert "not its shape" in model.reasons[0], model.reasons
+    assert "no floor plate" in model.reasons[0], model.reasons
     assert build_rhino_model_job(model, brief) == {"built": False, "reasons": model.reasons}
     svg = render_isometric_svg(model, brief, "t")
     ET.fromstring(svg)
     assert "3D model not built for this plot" in svg
 
+    # a CES-governed footprint is stacked on its proposed plate, and says so
+    ces, _, _, _ = _model("CASA-MAA-003")
+    assert ces.built and (ces.width_m, ces.depth_m) == (40.0, 24.0)
+    assert any("proposed shape" in n for n in ces.notes), ces.notes
+
     # a setback plate whose floor plan could not be generated -> plain volumes, said so
-    model, _, layout, _ = _model("CASA-MAA-005")
+    model, _, layout, _ = _model("CASA-MAA-007")
     assert not layout.placed and model.built
     assert all(l.windows == [] and l.kind != "designed" for l in model.levels)
     assert any("No floor plan was generated" in n for n in model.notes), model.notes
@@ -165,32 +179,36 @@ def test_plot_without_a_floor_plate_or_plan_is_reported():
 def test_small_plot_all_levels_designed_with_windows_on_both_facades():
     """CASA-MAA-001: residential ground floor with the typical-floor mix, so
     every level carries the plan's windows. Its street-to-rear studios have
-    their main room at the rear and their kitchen zone on the street; since
-    2026-11-13 a kitchen zone on an outside wall gets a window, so the street
-    facade is no longer blank."""
+    their main room and kitchen zone on the rear and the bathroom on the
+    street; since Bucket 16 a bathroom on an outside wall gets a window (by
+    the 1/6 ratio -- an estimated choice) and needs no shaft."""
     model, _, layout, program = _model("CASA-MAA-001")
     assert model.built and len(model.levels) == program.building.above_ground_levels == 4
     assert {l.kind for l in model.levels} == {"designed"}, [l.kind for l in model.levels]
     for lvl in model.levels:
         facades = sorted(w.facade for w in lvl.windows)
-        assert facades == ["rear", "rear", "street", "street"], (lvl.level, facades)
+        assert facades == ["rear", "rear", "rear", "rear", "street", "street"], (lvl.level, facades)
     for unit_rooms in layout.rooms.values():
         by_type = {room.room_type: room for room in unit_rooms.rooms}
-        assert by_type["kitchen_open"].window is not None, unit_rooms.unit_id
-        assert by_type["main_room"].window is not None, unit_rooms.unit_id
-        assert by_type["bathroom"].window is None, "no size rule exists for a bathroom window"
+        assert by_type["kitchen_open"].vent == "facade", unit_rooms.unit_id
+        assert by_type["main_room"].vent == "facade", unit_rooms.unit_id
+        assert by_type["bathroom"].vent == "facade" and "shaft" not in by_type, unit_rooms.unit_id
     _pass("test_small_plot_all_levels_designed_with_windows_on_both_facades")
 
 
 def test_kitchen_gets_a_window_only_on_an_outside_wall():
-    """CASA-MAA-002: the studios' kitchen zones and the apartments' kitchens
-    sit inside the plan, so they get no window (and the warning stays)."""
+    """CASA-MAA-002 (Bucket 16): every kitchen and kitchen zone sits on a
+    facade and has a window there; the bathrooms and WCs, inside the plan,
+    have none -- they are ventilated by a shaft, which the warnings name."""
     _, _, layout, _ = _model("CASA-MAA-002")
     for unit_rooms in layout.rooms.values():
         for room in unit_rooms.rooms:
-            if room.room_type in ("kitchen", "kitchen_open", "bathroom", "toilet"):
-                assert room.window is None, (unit_rooms.unit_id, room.label)
-    assert any("no window in Kitchen" in w for w in layout.warnings), layout.warnings
+            if room.room_type in ("kitchen", "kitchen_open"):
+                assert room.window is not None and room.vent == "facade", (unit_rooms.unit_id, room.label)
+            if room.room_type in ("bathroom", "toilet"):
+                assert room.window is None and room.vent == "shaft", (unit_rooms.unit_id, room.label)
+    assert any("ventilated by a shaft" in w for w in layout.warnings), layout.warnings
+    assert not any("no window in" in w for w in layout.warnings), layout.warnings
     _pass("test_kitchen_gets_a_window_only_on_an_outside_wall")
 
 
@@ -198,7 +216,7 @@ def test_elevations_show_the_models_windows_rear_mirrored():
     model, brief, _, _ = _model("CASA-MAA-002")
     street = elevation_windows(model, "street")
     rear = elevation_windows(model, "rear")
-    assert len(street) == 10 and len(rear) == 4, (len(street), len(rear))
+    assert len(street) == 14 and len(rear) == 8, (len(street), len(rear))
     by_level = {l.level: l for l in model.levels}
     for level, left, right, sill, head in street:          # the street view is not mirrored
         assert any(w.facade == "street" and abs(w.x0 - left) < TOL and abs(w.x1 - right) < TOL
@@ -223,8 +241,9 @@ def test_elevations_show_the_models_windows_rear_mirrored():
     assert [v["name"] for v in job["elevation_views"]] == ["street", "rear"], job["elevation_views"]
 
     # a plot without a 3D model gets elevations that say so
-    none, brief3, _, _ = _model("CASA-MAA-003")
-    assert "not drawn (no 3D model)" in render_elevations_svg(none, brief3, "t")
+    _, brief2, layout2, _ = _model("CASA-MAA-002")
+    none = build_building_model(_no_plate(brief2), layout2)
+    assert "not drawn (no 3D model)" in render_elevations_svg(none, _no_plate(brief2), "t")
     _pass("test_elevations_show_the_models_windows_rear_mirrored")
 
 
@@ -256,7 +275,7 @@ def test_drawing_and_rhino_job_come_from_the_same_model():
         assert box["min"] == [0.0, 0.0, round(lvl.z0, 3)], box
         assert box["max"] == [24.0, 14.0, round(lvl.z1, 3)], box
         assert box["kind"] == lvl.kind
-    assert len(job["windows"]) == sum(len(l.windows) for l in model.levels) == 14
+    assert len(job["windows"]) == sum(len(l.windows) for l in model.levels) == 22
     wall = _rule(brief, "walls", "exterior_wall_thickness_m")
     for win in job["windows"]:                         # a recess one outer wall deep
         assert abs((win["max"][1] - win["min"][1]) - wall) < 1e-6, win
