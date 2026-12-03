@@ -163,6 +163,45 @@ If no arrangement respects the rules, the code stops and reports
 **"not placed"** with the reasons. It never squeezes or stretches a flat to
 make things fit, because that would change the unit program.
 
+**Bigger or shallower floors (added 2026-11-23,
+`dar_ai/corridor_layout.py`).** The steps above are the "landing" layout,
+for up to 4 flats. When it does not fit, two corridor layouts are tried:
+
+- **Double-loaded corridor:** a row of flats on the street, a row at the
+  rear, a corridor between them. Used for more than 4 flats per floor.
+- **Single-loaded corridor:** all flats in one row along the street, a
+  corridor behind them. Used for shallow floors.
+
+The same arithmetic applies: each row's depth is solved so its flats fill
+the floor's width, within 5 to 9 m. The stair is tried in every possible
+place. If no single stair keeps every door within 15 m, a second stair is
+added and reported as a warning (the rules require only one).
+
+**Light wells (added the same day).** When the corridor zone of a
+double-loaded floor is wider than needed, the corridor is narrowed to its
+1.40 m minimum and the spare strip becomes light wells, open to the sky.
+Each flat on that side crosses the strip by a short entry passage. Kitchens,
+bathrooms and WCs facing a well get a window onto it. Every stair and every
+spare area reached from the corridor also gets a door.
+
+**Flats added by the plan.** The unit calculation deducts about a third of
+each floor for walls, stair and corridors; a drawn plan often needs less,
+which leaves an "unassigned" area. After the plan is drawn, the generator
+checks whether that area can hold one more flat of the mix (size, windows,
+depth, door, distance to the stair, rooms). If it can, the flat is added to
+the plan and to the building's numbers, and parking is re-sized with the same
+rule as before. The calculation's own count stays visible beside it ("the
+unit calculation alone gives 8, the plan 10"). Every remaining leftover gets
+a use: storage or a technical cupboard if a door from the landing reaches
+it, otherwise a shaft or an enclosed space for the architect to decide.
+`dar_ai/plan_adjustment.py` does this, and every command goes through it.
+
+**Footprints with an area but no shape.** On some plots (CASA-MAA-003),
+zoning fixes how much ground the building may cover (960 m²) but not its
+shape. The brief then proposes one: the full street front, with the depth
+reduced so the area matches (40 × 24 m). This is a design assumption,
+marked estimated, and the plan says so.
+
 The result is a list of rectangles with coordinates in metres. Position
 (0, 0) is the street corner of the floor; x runs along the street, y runs
 from the street to the rear.
@@ -175,42 +214,66 @@ from the street to the rear.
 **Reads:** each flat's rectangle, plus the room list and room rules from the
 brief. **Produces:** one rectangle for each room, plus doors and windows.
 
-Again by rule. There are two patterns ("templates"):
+Again by rule, following Casablanca's building regulation (the *Arrêté
+Municipal Permanent*): every kitchen, living room and bedroom has a window
+on the facade; every bathroom and WC has a window or a ventilation shaft
+(at least 0.80 × 1.00 m); no WC door opens into a kitchen or a living room
+or bedroom. The usual Moroccan arrangement does this: the "day" rooms and
+the kitchen along the facade, the bathroom and WC grouped at the back
+around a shaft. There are four patterns ("templates"):
 
 **An apartment** (living room and bedrooms), entered from the landing:
 
 - the living room takes one end, from the window wall to the back;
-- beside it, three strips parallel to the window wall:
-  bedrooms on the window wall, then a 1.00 m hall, then a 1.80 m strip with
-  kitchen, bathroom and WC;
+- beside it, three strips parallel to the window wall: the kitchen and the
+  bedrooms on the window wall, then a 1.00 m hall, then a 1.50 m strip with
+  bathroom | shaft | WC (and a storage cupboard with any spare length);
 - each room starts at its minimum size; spare width is shared out.
 
-For the 2-bedroom flat (6.02 m deep), the bedroom strip is
-6.02 − 1.80 − 1.00 − 0.20 (two inner walls) = 3.02 m deep.
+**A deep apartment:** the same three strips across the whole flat (living
+room, kitchen and bedrooms on the facade), and an entry passage at the back.
 
-**A studio:** the main room on the window wall; the bathroom and an open
-kitchen and entry zone at the entrance end.
+**A flat with two facades** (from the street to the rear), entered from the
+side: living room and kitchen on one facade, a hall across the middle,
+bedrooms, bathroom and WC on the other facade (they get windows, so no
+shaft is needed).
+
+**A studio:** the main room and an open kitchen zone side by side on the
+window wall; at the entrance end the entry, the bathroom and its shaft.
 
 Then:
 
-- **Windows:** each living room, bedroom and main room gets one, on its
-  outside wall, sized to 1/6 of the room's area.
+- **Windows:** each room on an outside wall gets one, sized to 1/6 of the
+  room's area (a kitchen: at least 1 m²), 1.50 m tall with its top at
+  2.40 m.
+- **Room depth:** the regulation allows a living room, bedroom or main room
+  to be at most twice as deep as the height to the top of its window:
+  4.80 m. In a deeper flat the living room stops at 4.80 m and an entrance
+  hall fills the space behind it; behind the bedrooms the bathroom strip
+  and storage get deeper.
 - **Doors:** one entrance per flat on the landing; one door per room onto
   the hall.
 - **A safety check:** the code walks from the landing through the doors and
   confirms every room can be reached.
 
-If a flat cannot be divided without breaking a minimum, it is left as a
-plain block with a warning. No room is ever drawn below its minimum.
+If a flat cannot be divided this way, the code tries the entrance door at
+other places along the landing wall and the other arrangements of the
+floor. If no arrangement gives every flat its rooms, door, light and air,
+**the floor is not drawn** and the sheet says why. A flat without a door or
+a dark kitchen is never drawn, and no room is drawn below its minimum.
 
 **Everything from steps 4 to 6 is saved in `<plot>.geometry.json`.** This is
 one bedroom from that file:
 
 ```json
-{"room_type": "bedroom", "area_m2": 13.05, "min_width_m": 3.021,
- "has_facade_opening": true, "window_area_m2": 2.18,
- "outline": [[0.25, 0.25], [4.57, 0.25], [4.57, 3.271], [0.25, 3.271]]}
+{"room_type": "bedroom", "area_m2": 11.34, "min_width_m": 3.32,
+ "has_facade_opening": true, "window_area_m2": 1.89,
+ "opens_onto": "facade", "depth_from_window_m": 3.32,
+ "outline": [[...], [...], [...], [...]]}
 ```
+
+`opens_onto` says how the room gets light or air: `facade`, `light_well` or
+`shaft`.
 
 The `outline` is the four corners of the room, in metres. This is the design.
 Everything after this point only checks it or draws it.
@@ -451,9 +514,10 @@ from the rules every time.
 
 ## 11. What this design method can and cannot do
 
-- **It knows two floor arrangements only:** up to four flats around one
-  stair landing, on a rectangular floor. Of the 20 test plots, 2 get a full
-  plan today. Others are reported as "not placed", with the reason.
+- **It knows three floor arrangements:** up to four flats around one
+  stair landing, a single-loaded corridor and a double-loaded corridor, on a
+  rectangular floor. Of the 20 test plots, 16 get a plan; 3 are reported as
+  "not placed" with the reason, and 1 cannot hold any flat at all.
 - **Rooms are plain rectangles in rows.** Correct and measured, but an
   architect would arrange them with more skill.
 - **Many rule values are estimates** waiting for an architect to confirm.

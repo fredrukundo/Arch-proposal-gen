@@ -86,6 +86,12 @@ not assumptions.
    - **8 are labelled working assumptions**: for example the size of the
      stair/lift core, unit depths and wall thicknesses. They should be
      confirmed by the architects over time.
+   - **Update, November 23, 2026:** the library now has 52 rules. Room
+     sizes, windows, ventilation and WC doors come from Casablanca's
+     municipal building regulation (*Arrêté Municipal Permanent*): living
+     room 14 m², kitchen 6 m² with a window on the facade, bathrooms and
+     WCs with a window or a ventilation shaft. The architect should confirm
+     that this text is still in force.
 
    Briefs are still flagged for architect review because the apartment
    mix itself is an estimate, which is the right caution for now.
@@ -226,7 +232,9 @@ investigate, not something to quietly force into agreement.
 | `scripts/build_dar_sala_reference_table.py` | Builds the table for the real Dar Sala building size and lists every cell that differs from the architect's table. |
 | `tests/test_levels_details.py` | Automated checks that the table matches the page-3 layout and the program's numbers. |
 | `dar_ai/floorplan_generator.py` | Places the stair, the landing and one measured block per apartment on a floor, by fixed rules from the design brief. It never changes the apartment program; if it cannot place it, it says so. |
-| `dar_ai/room_layout.py` | Divides each apartment block into its rooms (living room, bedrooms, hall, kitchen, bathroom, WC) with internal walls and windows, following the room lists. If an apartment cannot be divided properly it is left undivided with a warning. |
+| `dar_ai/corridor_layout.py` | For bigger or shallower floors: lays flats out along a corridor (one row, or two rows facing each other), with a second stair only when needed for the 15 m rule. |
+| `dar_ai/extra_unit_options.py`, `dar_ai/plan_adjustment.py` | After a plan is drawn, checks whether a leftover area can hold one more flat; if so, the flat is added to the plan and to the building's numbers, with the calculation's own count shown beside it. Other leftovers are labelled storage, technical, shaft or enclosed. |
+| `dar_ai/room_layout.py` | Divides each apartment block into its rooms (living room, bedrooms, hall, kitchen, bathroom, WC) with internal walls, doors and windows, following the room lists and Casablanca's building regulation: every kitchen, living room and bedroom on the facade with a window, every bathroom and WC with a window or a ventilation shaft. A floor where some flat cannot get its rooms, a door, light and air is not drawn; the sheet says why. |
 | `dar_ai/floorplan_drawing.py`, `rhino/draw_plan.py` | Draw that plan: once as a picture made by the program itself, once by Rhino (PDF, DXF and Rhino file). |
 | `scripts/generate_floorplan.py` | One command: generate the floor plan of a plot, check it, and draw it. |
 | `output/<plot>.plan.svg` / `.plan.pdf` | The generated floor plan of a plot. |

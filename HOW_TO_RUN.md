@@ -287,20 +287,35 @@ python scripts/generate_building_model.py CASA-MAA-002 --rhino
 
 Just run the commands of section 2 with another id.
 
-### What to expect today (tested on all 20 plots, 2026-11-11)
+### What to expect today (tested on all 20 plots, 2026-11-23)
 
 The calculation (Step 1) works for 19 of the 20 plots. The floor plan
-(Step 2) is at an early stage:
+(Step 2) places 13 of them. Since 2026-11-23 a plan is drawn ONLY if every
+flat gets its rooms, an entrance door, a facade window for each kitchen,
+living room and bedroom, and a window or ventilation shaft for each
+bathroom and WC; otherwise the floor is refused and the reason is given.
 
-| Result of Step 2 | Plots | Why |
+| Result of Step 2 | Plots | Layout |
 |---|---|---|
-| **Full plan: units, rooms, doors, windows** | `CASA-MAA-001`, `CASA-MAA-002` | These fit the layout the generator knows |
-| Units placed, some rooms not drawn | `CASA-MAA-009`, `CASA-MAA-010`, `SALE-BAB-002`, `SALE-LAA-001` | The floor is too shallow for the apartment room layout, or (Salé) the unit type has no room list |
-| **Not placed**, checks fail | `CASA-MAA-003` to `008`, most Salé plots | More than 4 units per floor, a footprint with an area but no defined shape, or a floor too shallow for stair + landing |
+| **Full plan: every flat with rooms, doors, light and air** | `CASA-MAA-001`, `002`, `004`, `006`, `008`, `009`, `SALE-BAB-002`, `SALE-BET-002`, `SALE-LAA-001`, `SALE-MED-001`, `SALE-MED-002`, `SALE-TAB-001`, `SALE-TAB-002` | Landing, or a corridor |
+| **Not placed**, checks fail | `CASA-MAA-003`, `005`, `010` | The flats need more facade than the plot has once every kitchen is on a facade (003: 12 flats on 2 x 40 m; 005: the 2-bedroom flat needs 10.1 m, gets 9.2; 010: a 36 m² studio 4.27 m wide needs 4.90) |
+| **Not placed**, checks fail | `CASA-MAA-007`, `SALE-BET-001`, `SALE-HSS-001` | No arrangement respects the rules (007 misses by a few centimetres; the two Salé plots are 5 m deep, less than the stair) |
+
+All 13 placed plans pass every check. That includes the room-depth rule
+of Casablanca's regulation (art. 63): a living room, bedroom or main room
+is at most twice as deep as the height to the top of its window, 4.80 m
+here. Deeper flats get an entrance hall and storage behind those rooms.
 | Stops with an error | `SALE-BAB-001` | The plot is too small for any unit; the calculation itself says so |
 
+Three floor arrangements exist: flats around one **landing** (up to 4
+flats), a **single-loaded corridor** (all flats along the street, for
+shallow floors) and a **double-loaded corridor** (flats on both sides, for
+more than 4 flats). The generator picks the one that fits. When zoning
+fixes only the footprint's area (CES), it proposes a shape: the full street
+frontage with a reduced depth.
+
 "Not placed" is the honest answer, not a bug: the generator refuses to draw
-a plan it cannot do properly. Widening what it can lay out is future work.
+a plan it cannot do properly.
 
 ### Adding your own plot
 
@@ -395,7 +410,7 @@ mixes in `data/unit_mix/morocco/<city>.json`; zoning in
 
 ### Run all the tests
 
-Nine commands. Each should end with `All N tests passed`.
+Ten commands. Each should end with `All N tests passed`.
 
 ```bash
 python tests/test_envelope.py
@@ -433,7 +448,15 @@ python tests/test_proposal_sheet.py
 python tests/test_building_model.py
 ```
 
-Expected today: 5, 14, 25, 10, 14, 9, 18, 7 and 9 tests — 111 in total.
+```bash
+python tests/test_plan_adjustment.py
+```
+
+Expected today: 5, 14, 25, 10, 15, 9, 28, 8, 9 and 6 tests — 129 in total.
+
+**Note on unit counts.** When the drawn plan fits an extra flat in leftover
+floor area, every command reports the plan's count (for example 10 flats on
+CASA-MAA-002) and states the unit calculation's own count beside it (8).
 
 ---
 

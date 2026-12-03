@@ -69,6 +69,7 @@ python3 tests/test_levels_details.py
 python3 tests/test_floorplan_generator.py
 python3 tests/test_proposal_sheet.py
 python3 tests/test_building_model.py
+python3 tests/test_plan_adjustment.py
 ```
 Phase C2 hand-off (for the Grasshopper designer): `handoff/c2_grasshopper/`
 holds sample briefs, a field guide and the proposed return contract
@@ -140,6 +141,24 @@ the file that does each step, including exactly how Rhino is started and
 what is passed to it. `--keep-job` on `generate_floorplan.py` /
 `generate_building_model.py` keeps the job file handed to Rhino
 (`output/<plot>.plan.rhino_job.json` / `.model.rhino_job.json`).
+
+Corridor layouts (`dar_ai/corridor_layout.py`, since 2026-11-23): when
+the landing layout does not fit (more than four units per floor, or a
+shallow floor), the generator tries a double-loaded corridor (street and
+rear rows) and a single-loaded corridor (one street row), adding a second
+stair only if one stair cannot keep every door within 15 m. A CES-governed
+footprint gets a proposed plate (full frontage, reduced depth;
+`unit_placement.ces_footprint_shape`). 16 of the 20 test plots are placed.
+
+Plan-adjusted numbers (`dar_ai/extra_unit_options.py`,
+`dar_ai/plan_adjustment.py`, since 2026-11-23): after a floor is laid out,
+each leftover area is checked for one more flat of the floor's mix (walls,
+area range, facade, depth, door, travel distance, rooms). A flat that fits is
+ADDED to the plan and to the building's numbers (program, brief, Levels
+Details, checks; parking re-sized), with the unit calculation's own count kept
+beside it. Every remaining leftover gets a use: storage, technical cupboard,
+shaft or enclosed. `run_design(program, rules)` is the one entry point all
+commands use.
 
 Direction since 2026-11-11: no Grasshopper designer is hired. The floor-plan
 layout logic will be written in Python here and Rhino called automatically
@@ -314,6 +333,30 @@ identical to the program.
 - [x] `DesignBrief` schema v1.0 + `output/<plot_id>.brief.json`
 - [x] Rule library structure with provenance per value
 - [x] QC Layer 1 (`tests/test_design_brief.py`)
+- [x] Rule library v0.12 (2026-11-23): window 1.50 m high (top at 2.40 m),
+      studio main room >= 14 m2 (both `estimated`). Every living room,
+      bedroom and main room is at most 4.80 m deep (art. 63); an entrance
+      hall, the back band or storage take the rest of a deep flat. All
+      placed plans pass every check.
+- [x] Rule library v0.11 (2026-11-23): 52 rules — light, air and doors
+      from Casablanca's Arrêté Municipal Permanent (arts. 31-33, 63, 73,
+      `verified`): kitchens >= 6 m2 with a >= 1 m2 facade window, living
+      rooms >= 14 m2, wet rooms ventilated by a window or a 0.80 x 1.00 m
+      shaft, no WC door into a kitchen or habitable room, room depth <= 2 x
+      the height to the top of the window (checked only). Salé room lists.
+      Brief schema 1.9; Geometry Result schema 1.1. Every drawn flat has
+      its rooms, an entrance door, light and air; a floor that cannot give
+      that is refused.
+- [x] Rule library v0.10 (2026-11-23): 44 rules — adds
+      `daylight_openings.light_well_min_width_m` 1.5 m (`estimated`). Wide
+      double-loaded corridors are narrowed to 1.4 m and the spare strip
+      becomes light wells that kitchens and bathrooms take windows onto;
+      stair cores and spare areas get doors. Brief schema 1.8.
+- [x] Rule library v0.9 (2026-11-23): 43 rules — adds
+      `unit_placement.ces_footprint_shape` and
+      `circulation.max_units_per_landing` (both `estimated`); the brief
+      resolves `corridor_typology` / `unit_access` per building and carries
+      the floor plate (brief schema 1.7).
 - [x] Rule library v0.8 (2026-11-13): 41 rules — adds
       `daylight_openings.window_sill_height_m` 0.90 m (`estimated`; a Dar.AI
       assumption for the 3D model, architect to confirm). Brief schema 1.6.

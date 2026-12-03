@@ -225,6 +225,9 @@ The user makes all git commits themselves — do not commit or push.
 | 12 | Architectural Proposal sheet (page 3 of the deck): `dar_ai/proposal_sheet.py` (`render_proposal_sheet_svg`, presentation only), `scripts/generate_proposal_sheet.py <plot> [--title ...]` → `output/<plot>.proposal.svg` / `.pdf` / `.png`, `tests/test_proposal_sheet.py` | BUILT 2026-11-11 |
 | 13 | 3D massing model + isometric view: `dar_ai/building_model.py` (`build_building_model`, `render_isometric_svg`, `build_rhino_model_job`), `rhino/build_model.py`, `scripts/generate_building_model.py <plot> [--rhino]` → `output/<plot>.model.svg` / `.model.json` (+ `.model.3dm` / `.model.png` from Rhino); "Isometric View" panel on the proposal sheet; `tests/test_building_model.py` | BUILT 2026-11-13 |
 | 14 | Street and rear elevations: `elevation_svg_elements` / `render_elevations_svg` in `dar_ai/building_model.py`, `output/<plot>.elevations.svg` (+ Rhino `.model.street.png` / `.model.rear.png`), "Elevations" panel on the proposal sheet; kitchens on an outside wall get a window (`dar_ai/room_layout.py`) | BUILT 2026-11-13 |
+| 15 | More plots get a plan: proposed plate for CES footprints (`BriefSite.plate_*`, brief schema 1.7), corridor switch in the brief, single- and double-loaded corridor layouts (`dar_ai/corridor_layout.py`), a second stair when the travel distance needs it, a "deep" apartment room template | BUILT 2026-11-23 — 16 of 20 plots placed (was 6) |
+| 16 | Every flat has a door, every room light or air: regulation rules from Casablanca's Arrêté Municipal Permanent (rule library v0.11, 52 rules, brief schema 1.9), Salé room lists, room templates re-designed (kitchens on the facade, wet rooms on a ventilation shaft, "apartment_through"), floors refused rather than drawn with a roomless flat, Geometry Result schema 1.1, new QC checks | BUILT 2026-11-23 — 13 of 20 plots placed, every drawn flat complete |
+| 17 | Rooms designed for the room-depth rule (art. 63): window 1.50 m (top at 2.40 m -> rooms <= 4.80 m deep), studio main room minimum 14 m² (rule library v0.12), living room capped with an entrance hall behind it, facade bands capped with the extra depth to the back band / hall / storage | BUILT 2026-11-23 — 13 plots placed, all pass every check |
 
 Bucket 7 notes: the table reproduces the deck's layout (identical consecutive
 levels merged as "(Level 1)x4", units "1x4", gross "(440.50)x4"; no total
@@ -280,8 +283,9 @@ Bucket 9 notes (room lists, user decisions 2026-11-11, all `estimated`):
   an open kitchen counter have no minimum in `room_rules`; do not invent one.
 - The plan has no room names: the reading comes from furniture symbols and is
   documented, with crops, in `docs/room_lists/README.md`.
-- Typologies without a room list (Sale's `apartment_A`/`apartment_B`/
-  `penthouse`) get `room_program: null` and a review reason.
+- Typologies without a room list get `room_program: null` and a review
+  reason. Since Bucket 16 only Salé's `penthouse` has none (`apartment_A` /
+  `apartment_B` were given the Dar Sala Type A / Type B lists).
 - The loader rejects a rule file without `unit_room_programs`, an empty room
   list, a missing source, an unknown room kind or a bad count.
 
@@ -466,6 +470,212 @@ Bucket 14 notes (elevations, 2026-11-13):
   "concept text"; "isometric view, elevations" are added when no model exists.
 - Rhino adds two straight-on shaded pictures of the 3D model.
 
+Bucket 15 notes (more plots, 2026-11-23) — design decisions delegated to
+Dar.AI and approved in the plan; all `estimated`, none architect-confirmed:
+- **Rule library v0.9, 43 rules, brief schema 1.7.** New
+  `unit_placement.ces_footprint_shape` ("full_frontage_reduced_depth") and
+  `circulation.max_units_per_landing` (4). The brief carries the plate the
+  design uses (`site.plate_street_frontage_m` / `plate_front_to_back_m` /
+  `plate_source`): the buildable rectangle, or for a CES footprint the full
+  frontage x (footprint / frontage). The CES review reason stays and now
+  names the proposed plate. Generator, 3D model and sheet use the plate.
+- **Corridor switch** (`_resolve_circulation`): when a residential floor has
+  more units than `max_units_per_landing`, `corridor_typology` resolves to
+  `double_loaded` and `unit_access` to `from_corridor`, taking that rule's
+  status (estimated). Daba.Dar's own note on corridor_typology anticipates
+  this; the user approved changing their configured preference this way.
+- **QC**: a corridor typology that differs from the brief but is one of the
+  rule's permitted options is a WARNING (deviation), not a fail. Single-
+  loaded plots therefore show a `circulation.typology` warning.
+- **Layouts** (`dar_ai/corridor_layout.py`, module docstring): single-loaded
+  (one street row, corridor behind) and double-loaded (street + rear rows,
+  corridor between; needs a rear facade). Rows fill the plate width; row
+  depth within 5-9 m and never shallower than `apartment_min_depth`
+  (bedroom + hall + service band, derived from rules) when the row holds an
+  apartment -- the landing template's street row got the same floor. Stair
+  core tried in the corridor band (strips beside it are circulation) or in a
+  row slot. Fewest stairs first; a SECOND stair only when no single-stair
+  arrangement meets the 15 m travel distance (CASA-MAA-003), QC warning.
+  Doors go at the end of the unit's corridor wall nearer the stair.
+- **Room template "apartment_deep"** (`room_layout.py`): facade band
+  (living + bedrooms) / hall / service band with an entry passage; tried
+  when "apartment" does not fit. Leftover service-band width goes to the
+  kitchen or the side's largest room.
+- `FloorLayout` gained `circulation_kind`, `circulation_extra`,
+  `extra_cores`, `extra_stair_doors`; `PlacedUnit.access`.
+- Results: placed 16/20 (CASA 001-006, 008-010; Salé BAB-002, TAB-001/002,
+  BET-002, LAA-001, MED-001/002), all with 0 QC fails. Refused: CASA-MAA-007
+  (misses by ~3 cm), SALE-BET-001 / HSS-001 (5 m deep, lift core deeper),
+  SALE-BAB-001 (calculation infeasible). CASA-MAA-003: 40 x 24 plate, 12
+  flats, two stairs, corridor band 5.67 m (circulation 199 m2 = 21% of the
+  floor, reported), 10/12 flats with rooms (two 1BRs too narrow), two living
+  rooms slightly under the 1/6 window ratio (warnings). CASA-MAA-002 is
+  unchanged.
+- Not done: courtyard/L plates, lift layout detail, ground floor, room lists
+  for Salé typologies, stair flights.
+
+Bucket 15b notes (user request 2026-11-23: narrow CASA-MAA-003's wide
+corridor into light wells; check doors everywhere):
+- The spare strip was 1.77 m (corridor 3.17 m incl. nothing else; the
+  "3.7 m" in Dar.AI's earlier option text was a mistake, told to the user).
+- **Light wells** (`corridor_layout.py`): in a double-loaded floor whose band
+  is wider than corridor + well + wall, the corridor is narrowed to
+  `corridor_min_clear_width_m` on the side its core opens onto; the strip on
+  the other side becomes wells open to the sky, crossed by a 1.4 m ENTRY LINK
+  at each flat's door (links are circulation). Pieces narrower than
+  `daylight_openings.light_well_min_width_m` (NEW rule, 1.5 m, estimated;
+  rule library v0.10, 44 rules, brief schema 1.8) are unassigned. Applies
+  to every double-loaded plot (003, 004, 006, 008, SALE-TAB-002), which
+  changed their layouts.
+- **Windows onto wells** (`room_layout._with_well_window`): kitchens, open
+  kitchen zones, bathrooms and WCs on a back wall facing a well get a window,
+  sized by the 1/6 ratio (an estimated choice: no wet-room window rule
+  exists). `PlacedRoom.window_through` = the wall it crosses; such windows are
+  NOT facade windows (3D model / elevations ignore them). The flats on the
+  corridor's other side still have no window in their wet rooms (reported).
+- **Doors audit**: every stair core now has a real door from the
+  circulation, swinging into the stair (`FloorLayout.common_doors`, kind
+  "stair"); every unassigned area touching the circulation gets a door (kind
+  "common"); an unassigned area touching no circulation is REPORTED as
+  unreachable, never given a door through a flat. The hall and the living
+  room are separated by a door in both apartment templates. Remaining
+  openings without a door by design: a studio's open kitchen zone and the
+  deep layout's entry passage (part of the hall).
+- 3D model: wells are cut through the levels with the generated plan
+  (`BuildingModel.light_wells`) and show as openings in the roof.
+- CASA-MAA-003 now: corridor 1.40 m, 5 wells (45.63 m2 total), 15 wet-room
+  windows onto them, circulation 143.9 m2 (was 198.9), QC 0 fail / 3 warning.
+
+Extra-flat OPTIONS (user decision 2026-11-23, `dar_ai/extra_unit_options.py`):
+the user asked why CASA-MAA-002 has 51 m2 unassigned. Cause: Phase B's
+efficiency x circulation allowance deducts ~32% of the floor; the drawn plan
+needs ~17%. The user chose "per plot: after the plan is drawn, check whether
+a leftover area can hold one more flat of the mix, and report it as an
+option, so the calculation stays as it is" (NOT changing Phase B).
+- **SUPERSEDED the same day**: the user then asked to "check carefully if the
+  leftover can be used for something else, if studio can fit and add it" and
+  chose "Add it to the numbers". `dar_ai/plan_adjustment.run_design(program,
+  rules)` is now the ONE entry point of every command (report, floor plan,
+  3D model, sheet): it builds the brief, generates the plan, and PROMOTES each
+  fitting option into the plan and into the program/brief of every level
+  sharing that plan (counts, averages, Levels Details, Geometry Result, QC).
+  The Phase B calculation is NOT changed: `DesignRun.calculated_program`
+  keeps it; the adjusted program's provenance says "Plan-adjusted: +N ...
+  the unit calculation alone gives M", the report JSON has a
+  `plan_adjustment` block with both counts, the sheet a Key Figures line
+  "Added by the plan". Parking is re-sized for the new count with the
+  calculation's own rule (`massing._compute_underground_level`).
+  The adjusted brief KEEPS the calculated brief's circulation rules: a flat
+  added on a landing may make it serve 5 units -- accepted because
+  `max_units_per_landing` only chooses the layout and the flat meets every
+  rule (travel distance 2 m). Told to the user.
+- The plan is never regenerated from the adjusted brief (a different layout
+  could result); the option is promoted into the same plan.
+- **Leftover uses** (`floorplan_generator._leftover_uses`, labels only):
+  reached by a door from the circulation -> "Storage" (>= 4 m2) or
+  "Technical"; not reachable -> "Shaft" (narrow or < 4 m2) or "Enclosed"
+  with a hint (could join a neighbouring flat -- not done, it would change
+  that flat). Never a door from a stair enclosure into such a space. The
+  area schedule line is "Other spaces (storage, shafts, unassigned)".
+- `layout.options` stays empty after `run_design` (promoted); only code that
+  calls `generate_geometry_result` directly still sees options.
+- Checks: separating walls added all round; area within the typology's range
+  (cut to its max if larger); touches a daylit facade, depth within 5-9 m,
+  facade long enough; >= 1 m of wall on the circulation opposite the facade;
+  travel within 15 m; the room templates can divide it. Largest typology of
+  the floor's mix first. Repeats on every level with the same plan.
+- Result: only CASA-MAA-002 gets one: +1 studio of 46.30 m2 per floor, 10
+  flats instead of 8, parking 117.65 -> 147.06 m2, QC 0 fail / 0 warning,
+  leftover 2.20 m2 (a shaft). All other leftover areas are too small.
+
+Bucket 16 notes (user request 2026-11-23: "avoid having a studio or apartment
+without a door, access to lights kitchen, WC ... re-design"; plan approved
+with Dar.AI's three recommendations):
+- **Source: Casablanca's Arrêté Municipal Permanent** (règlement général de
+  voirie et de construction; undated copy published by the Ordre des
+  Architectes, read 2026-11-23). Rules taken from it are `verified` (a broken
+  one FAILS), applied to every city until local rules are digitized (user
+  decision), and their sources say the architect must confirm the text is
+  still in force alongside the national building regulation.
+- **Rule library v0.11, 52 rules, brief schema 1.9.** Changed:
+  `kitchen_min_area_m2` 4.5 -> 6.0, `living_min_area_m2` 12 -> 14,
+  `bedroom_min_area_m2` 9 (now sourced), `rooms_requiring_facade_opening`
+  + kitchen + main_room (art. 63). New: `room_rules.studio_kitchen_min_area_m2`
+  4.0, `habitable_room_max_depth_ratio` 2.0, `toilet_door_forbidden_into`
+  (art. 73); `daylight_openings.kitchen_min_window_area_m2` 1.0,
+  `court_min_width_m` 4.0 (art. 31), `ventilation_shaft_min_width_m` 0.80 /
+  `_depth_m` 1.00 (art. 32), `wet_rooms_require_ventilation` true.
+  The courtyard-area table of art. 31 is an image not in the copy read: no
+  court is used, and the 1.5 m light wells serve bathrooms/WCs only.
+- **Salé room lists** (`estimated`, user approved the recommendation):
+  `apartment_A` = Dar Sala Type A (as `apartment_1BR`); `apartment_B` = Type B
+  (living, 2 bedrooms, 2 bathrooms, 1 WC, closed kitchen). `penthouse`: none.
+- **Room templates re-designed** (`dar_ai/room_layout.py` docstring; Dar.AI
+  design assumptions, estimated): kitchen + living + bedrooms (or main room +
+  kitchen zone) on the facade; hall; back band of wet rooms paired on a
+  ventilation shaft (bathroom | shaft | WC), spare length >= 0.90 m becomes a
+  storage cupboard. New "apartment_through" (two facades, side-wall entrance:
+  living + kitchen / hall / bedrooms + wet rooms with windows). Shafts are
+  left out when the wet rooms get windows (facade or light well). A shaft is
+  room type `shaft` inside the flat (counted like partitions, reported, never
+  a room in the Geometry Result). Bathrooms/WCs on an outside wall now get a
+  window (1/6 ratio, estimated choice). Kitchens no longer take windows onto
+  light wells (art. 31).
+- **Acceptance**: a unit layout is accepted only if every kitchen / living /
+  bedroom / main room has a facade window, every bathroom/WC a window or a
+  shaft, every room is reachable and no WC door opens into a kitchen or a
+  habitable room. Otherwise the unit gets no rooms, and the GENERATOR tries
+  other door positions along the unit's wall on the circulation, both
+  orientations of a through unit, the other landing candidates and every
+  corridor arrangement (`corridor_plans`, best first). A floor where no
+  arrangement gives every flat its rooms is REFUSED with the reasons; a
+  roomless (doorless, dark) flat is never drawn. A moved door adds the
+  distance moved to the travel distance (upper bound).
+- **Geometry Result schema 1.1**: rooms gain `opens_onto` ("facade" /
+  "light_well" / "shaft" / "none") and `depth_from_window_m`;
+  `has_facade_opening` now means a FACADE window only; units gain
+  `has_entrance_door` and `ventilation_shafts`. All optional in the loader.
+- **QC**: new `unit.entrance_door`, `room.ventilation`, `unit.shaft_size`,
+  `room.kitchen_window`, `room.depth_to_window`; kitchens checked for a facade
+  opening; a unit with no rooms now gives `unit.required_rooms` (severity =
+  the room list's status). Door/reachability/WC-door rules stay generator +
+  test checks (not in the contract).
+- **Room depth (art. 63)** was only checked in Bucket 16 (every plan failed
+  it); designed for in Bucket 17 (see below).
+- Results: placed 13/20 (CASA 001, 002, 004, 006, 008, 009; Salé BAB-002,
+  BET-002, LAA-001, MED-001/002, TAB-001/002), every drawn flat with rooms,
+  an entrance door, facade-lit kitchens and ventilated wet rooms. No longer
+  placed: CASA-MAA-003 (12 flats need more facade than 2 x 40 m), 005 (2BR
+  needs 10.1 m of facade, gets 9.2), 010 (a 36 m2 studio is 4.27 m wide; it
+  needs 4.90). CASA-MAA-002 keeps its added studio (10 flats). Rhino files
+  of CASA-MAA-003 in `output/` are from the earlier design (not redrawn).
+
+Bucket 17 notes (room depth, user approval 2026-11-23 of Dar.AI's plan with
+its two recommendations; all `estimated`, none architect-confirmed):
+- **Rule library v0.12** (52 rules, brief schema unchanged 1.9):
+  `daylight_openings.window_height_m` 1.40 -> 1.50 (top of window at 2.40 m
+  with the 0.90 m sill, so rooms may be 2 x 2.40 = 4.80 m deep);
+  `room_rules.main_room_min_area_m2` 21 -> 14 (Dar.AI reading of art. 63: a
+  studio's single room is the flat's "salle commune", >= 14 m2).
+- `room_layout._rules` derives `maxd` = habitable_room_max_depth_ratio x
+  (sill + window height). Every living room, bedroom and main room is at
+  most `maxd` deep. "apartment": living room capped, an ENTRANCE HALL
+  (hall#2) behind it takes the rest of the day column; the front door opens
+  into it, a door leads to the living room, and it opens onto the night hall
+  where they meet (else the living room keeps its door to the night hall).
+  Facade bands deeper than `maxd` give the extra to the back band (deeper
+  wet rooms / storage). "apartment_deep": same. "apartment_through": both
+  facade bands capped, the middle hall takes the rest. "studio": main room
+  and kitchen zone capped, the entrance end (entry, bathroom, shaft,
+  storage) takes the rest. Kitchens are not limited (not a habitable room in
+  art. 63) but follow their band.
+- Results: same 13 plots placed, every one PASSES all checks (0 fail);
+  habitable rooms <= 4.80 m everywhere (was up to 8.1 m). CASA-MAA-002:
+  living rooms 4.80 m deep (18.05 / 18.96 m2) with a 1.12 m entrance hall
+  behind; studio main rooms 20.27 m2. CASA-MAA-003, 005, 010 still refused
+  (facade length, unchanged by this bucket). Deep flats carry larger halls
+  and storage -- reported in the room schedule, not hidden.
+
 User-facing explanations (keep them in step with the code when it changes):
 `HOW_TO_RUN.md` (which command, what output, where) and `HOW_IT_WORKS.md`
 (the chain step by step in plain words, how Rhino is started, what is passed
@@ -493,10 +703,11 @@ never treat it as evidence about a design.
 **Still open (do not resolve by guessing; listed in
 `handoff/c2_grasshopper/README.md`):**
 
-1. (Settled 2026-11-11, Buckets 9 and 11) Room lists exist for `studio`,
-   `apartment_1BR`, `apartment_2BR`, with no open points. Still open: room
-   lists for Sale's typologies, and architect confirmation of every
-   `estimated` list, room minimum and layout assumption.
+1. (Settled 2026-11-11, Buckets 9 and 11; Salé added in Bucket 16) Room
+   lists exist for `studio`, `apartment_1BR`, `apartment_2BR`,
+   `apartment_A`, `apartment_B`. Still open: Salé's `penthouse` (no
+   drawing), and architect confirmation of every `estimated` list, room
+   minimum and layout assumption.
 2. (Settled 2026-11-10) Commercial area on larger plots: whole ground floor.
    Still undefined: how much of that floor the residential entrance/core
    takes, and any parking rule for the commercial space.
@@ -511,7 +722,9 @@ never treat it as evidence about a design.
    `config_loader.py`.
 5. The stair flight length inside the 5.0 m no-lift core depth, and the
    other `estimated` rules, await architect confirmation.
-6. CES-governed footprints (e.g. CASA-MAA-003): area fixed, shape undefined.
+6. CES-governed footprints (e.g. CASA-MAA-003): area fixed, shape undefined
+   by zoning. Since Bucket 15 a shape is PROPOSED (full frontage, reduced
+   depth, estimated); other shapes are not explored.
 
 ## Things that look like bugs but are NOT to be "fixed" by guessing
 
@@ -588,7 +801,8 @@ never treat it as evidence about a design.
   `python3 tests/test_levels_details.py`,
   `python3 tests/test_floorplan_generator.py`,
   `python3 tests/test_proposal_sheet.py`,
-  `python3 tests/test_building_model.py`.
+  `python3 tests/test_building_model.py`,
+  `python3 tests/test_plan_adjustment.py`.
 - `handoff/c2_grasshopper/briefs/` and `program_summary.md` are generated
   by `scripts/build_handoff_pack.py` — never hand-edit them. Bump
   `GEOMETRY_RESULT_SCHEMA_VERSION` on any breaking return-contract change.
