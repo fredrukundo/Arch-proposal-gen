@@ -64,3 +64,57 @@ python3 tests/test_proposal_sheet.py
 python3 tests/test_building_model.py
 python3 tests/test_plan_adjustment.py
 ```
+
+## 2. Quick start: the whole process for one plot
+
+Four commands. Replace `CASA-MAA-002` with your plot id.
+
+If you only want the finished page, Step 3 alone is enough: it reruns the
+calculation and the floor plan itself.
+
+**Step 1 — calculate what can be built, the units, and the Levels Details table:**
+
+```bash
+python scripts/generate_plot_report.py CASA-MAA-002
+```
+
+**Step 2 — generate, check and draw the floor plan:**
+
+```bash
+python scripts/generate_floorplan.py CASA-MAA-002 --rhino
+```
+
+Add `--keep-job` to keep a copy of the file that is handed to Rhino
+(`output/<plot>.plan.rhino_job.json`), if you want to read exactly what
+Rhino was told to draw.
+
+Leave out `--rhino` to skip the Rhino drawing (faster, no Rhino window):
+
+```bash
+python scripts/generate_floorplan.py CASA-MAA-002
+```
+
+**Step 3 — put everything on one page (the "Architectural Proposal" sheet):**
+
+```bash
+python scripts/generate_proposal_sheet.py CASA-MAA-002
+```
+
+**Step 4 — the 3D model, to open and rotate in Rhino (optional):**
+
+```bash
+python scripts/generate_building_model.py CASA-MAA-002 --rhino
+```
+
+The sheet of Step 3 already contains the isometric view and the elevations;
+Step 4 is only needed for the separate drawings and the 3D file.
+
+To give the sheet a project name instead of the plot id:
+
+```bash
+python scripts/generate_proposal_sheet.py CASA-MAA-002 --title "Residence Maarif"
+```
+
+That is all. Then open the files listed in section 3.
+
+---
