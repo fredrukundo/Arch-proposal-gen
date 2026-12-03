@@ -30,12 +30,16 @@ LAYER_COLOURS = {
     "unit": (12, 74, 44),
     "unit_frame": (12, 74, 44),
     "room": (70, 110, 85),
+    "shaft": (120, 120, 120),
     "windows": (47, 134, 208),
     "door_swings": (12, 74, 44),
     "dimensions": (85, 99, 91),
     "core": (90, 110, 98),
     "landing": (90, 110, 98),
     "unassigned": (190, 150, 40),
+    "light_well": (47, 134, 208),
+    "option": (140, 160, 60),
+    "option_room": (140, 160, 60),
     "doors": (192, 57, 43),
     "text": (30, 42, 36),
 }
@@ -77,7 +81,7 @@ def main():
             counts[shape["layer"]] = counts.get(shape["layer"], 0) + 1
             lines = shape["label_lines"]
             height = 0.32 if shape["layer"] == "unit" else 0.22
-            if shape["layer"] == "room":
+            if shape["layer"] in ("room", "option_room"):
                 room_width = abs(shape["outline"][1][0] - shape["outline"][0][0])
                 height = 0.14 if room_width < 1.5 else 0.2
             cx, cy = shape["label_point"]

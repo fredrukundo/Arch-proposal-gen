@@ -97,6 +97,14 @@ def main():
                 glass = rs.AddSrfPt([(lo[0], glass_y, lo[2]), (hi[0], glass_y, lo[2]),
                                      (hi[0], glass_y, hi[2]), (lo[0], glass_y, hi[2])])
                 rs.ObjectLayer(glass, "glass")
+            for well in job.get("light_wells", []):          # open to the sky
+                if well["max"][2] <= level["min"][2] or well["min"][2] >= level["max"][2]:
+                    continue
+                lo = [well["min"][0], well["min"][1], max(well["min"][2], level["min"][2]) - 0.01]
+                hi = [well["max"][0], well["max"][1], min(well["max"][2], level["max"][2]) + 0.01]
+                result = rs.BooleanDifference([solid], [_box(lo, hi)], True)
+                if result:
+                    solid = result[0]
             rs.ObjectLayer(solid, level["kind"])
             rs.ObjectName(solid, level["name"])
         return {"levels": len(job["levels"]), "windows_cut": cut, "windows_on_face": on_face,
