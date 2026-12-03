@@ -1,3 +1,25 @@
+CLAUDE.md
+HOW_IT_WORKS.md
+HOW_TO_RUN.md
+What_We_Are_Building.md
+MVP/
+
+# Private: crops of the Dar Sala floor plan (client material)
+docs/room_lists/*.png
+
+# Generated output (rebuilt by the scripts in scripts/)
+output/
+handoff/
+*.3dmbak
+*.dxfbak
+rhino_job.json
+*.print.html
+
+# Local tool settings and secrets
+.claude/
+.env
+.env.*
+
 # Virtual environment
 .venv/
 venv/
