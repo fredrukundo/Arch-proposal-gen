@@ -4,13 +4,14 @@
     "It only shows the shape of the file the definition must return for one level.",
     "Copied from the brief (CASA-MAA-002, level 1): footprint size, unit count/types and target net areas, stair count, elevator flag, core size, corridor typology and minimum width, room areas/widths (set to the brief's rule MINIMUMS where a rule exists) and window areas (room area x the brief's window ratio).",
     "Which rooms each unit contains is copied from the brief's room lists (unit_modules[].room_program).",
-    "PLACEHOLDERS with no design meaning: travel_distance_to_stair_m, depth_from_facade_m, the size of the open kitchen zone (no rule exists for it), and the single example outline.",
+    "PLACEHOLDERS with no design meaning: travel_distance_to_stair_m, depth_from_facade_m, depth_from_window_m, and the single example outline.",
+    "Schema 1.1: every kitchen, living room, bedroom and main room opens onto the facade; bathrooms and WCs onto one ventilation shaft per unit of the brief's minimum section; every unit has an entrance door.",
     "Room areas therefore do NOT add up to the unit net area. A real result must report what was actually drawn.",
     "Outlines are optional; only the footprint outline is shown, as a format example (x along the street, y front to back). The coordinate origin is not fixed yet."
   ],
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "brief_id": "CASA-MAA-002",
-  "brief_schema_version": "1.6",
+  "brief_schema_version": "1.9",
   "is_illustrative_sample": true,
   "generator": {
     "name": "illustrative sample (no Grasshopper definition exists yet)",
@@ -66,38 +67,55 @@
           "rooms": [
             {
               "room_type": "living",
-              "area_m2": 12.0,
+              "area_m2": 14.0,
               "min_width_m": 3.0,
               "has_facade_opening": true,
-              "window_area_m2": 2.0
+              "window_area_m2": 2.33,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "bedroom",
               "area_m2": 9.0,
               "min_width_m": 2.5,
               "has_facade_opening": true,
-              "window_area_m2": 1.5
+              "window_area_m2": 1.5,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "kitchen",
-              "area_m2": 4.5,
+              "area_m2": 6.0,
               "min_width_m": 1.8,
-              "has_facade_opening": false,
-              "window_area_m2": 0
+              "has_facade_opening": true,
+              "window_area_m2": 1.0,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "bathroom",
               "area_m2": 3.2,
               "min_width_m": 1.5,
               "has_facade_opening": false,
-              "window_area_m2": 0
+              "window_area_m2": 0,
+              "opens_onto": "shaft",
+              "depth_from_window_m": null
             },
             {
               "room_type": "toilet",
               "area_m2": 1.26,
               "min_width_m": 0.9,
               "has_facade_opening": false,
-              "window_area_m2": 0
+              "window_area_m2": 0,
+              "opens_onto": "shaft",
+              "depth_from_window_m": null
+            }
+          ],
+          "has_entrance_door": true,
+          "ventilation_shafts": [
+            {
+              "width_m": 0.8,
+              "depth_m": 1.0
             }
           ]
         },
@@ -111,107 +129,196 @@
           "rooms": [
             {
               "room_type": "living",
-              "area_m2": 12.0,
+              "area_m2": 14.0,
               "min_width_m": 3.0,
               "has_facade_opening": true,
-              "window_area_m2": 2.0
+              "window_area_m2": 2.33,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "bedroom",
               "area_m2": 9.0,
               "min_width_m": 2.5,
               "has_facade_opening": true,
-              "window_area_m2": 1.5
+              "window_area_m2": 1.5,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "bedroom",
               "area_m2": 9.0,
               "min_width_m": 2.5,
               "has_facade_opening": true,
-              "window_area_m2": 1.5
+              "window_area_m2": 1.5,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "kitchen",
-              "area_m2": 4.5,
+              "area_m2": 6.0,
               "min_width_m": 1.8,
-              "has_facade_opening": false,
-              "window_area_m2": 0
+              "has_facade_opening": true,
+              "window_area_m2": 1.0,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "bathroom",
               "area_m2": 3.2,
               "min_width_m": 1.5,
               "has_facade_opening": false,
-              "window_area_m2": 0
+              "window_area_m2": 0,
+              "opens_onto": "shaft",
+              "depth_from_window_m": null
             },
             {
               "room_type": "toilet",
               "area_m2": 1.26,
               "min_width_m": 0.9,
               "has_facade_opening": false,
-              "window_area_m2": 0
+              "window_area_m2": 0,
+              "opens_onto": "shaft",
+              "depth_from_window_m": null
+            }
+          ],
+          "has_entrance_door": true,
+          "ventilation_shafts": [
+            {
+              "width_m": 0.8,
+              "depth_m": 1.0
             }
           ]
         },
         {
           "unit_id": "L1-U03",
           "typology_id": "studio",
-          "net_area_m2": 44.57,
+          "net_area_m2": 45.15,
           "connected_to_circulation": true,
           "travel_distance_to_stair_m": 5.0,
           "depth_from_facade_m": 7.0,
           "rooms": [
             {
               "room_type": "main_room",
-              "area_m2": 21.0,
+              "area_m2": 14.0,
               "min_width_m": 3.0,
               "has_facade_opening": true,
-              "window_area_m2": 3.5
+              "window_area_m2": 2.33,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "kitchen_open",
-              "area_m2": 4.5,
+              "area_m2": 4.0,
               "min_width_m": 1.8,
-              "has_facade_opening": false,
-              "window_area_m2": 0
+              "has_facade_opening": true,
+              "window_area_m2": 1.0,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "bathroom",
               "area_m2": 3.2,
               "min_width_m": 1.5,
               "has_facade_opening": false,
-              "window_area_m2": 0
+              "window_area_m2": 0,
+              "opens_onto": "shaft",
+              "depth_from_window_m": null
+            }
+          ],
+          "has_entrance_door": true,
+          "ventilation_shafts": [
+            {
+              "width_m": 0.8,
+              "depth_m": 1.0
             }
           ]
         },
         {
           "unit_id": "L1-U04",
           "typology_id": "studio",
-          "net_area_m2": 44.57,
+          "net_area_m2": 45.15,
           "connected_to_circulation": true,
           "travel_distance_to_stair_m": 5.0,
           "depth_from_facade_m": 7.0,
           "rooms": [
             {
               "room_type": "main_room",
-              "area_m2": 21.0,
+              "area_m2": 14.0,
               "min_width_m": 3.0,
               "has_facade_opening": true,
-              "window_area_m2": 3.5
+              "window_area_m2": 2.33,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "kitchen_open",
-              "area_m2": 4.5,
+              "area_m2": 4.0,
               "min_width_m": 1.8,
-              "has_facade_opening": false,
-              "window_area_m2": 0
+              "has_facade_opening": true,
+              "window_area_m2": 1.0,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
             },
             {
               "room_type": "bathroom",
               "area_m2": 3.2,
               "min_width_m": 1.5,
               "has_facade_opening": false,
-              "window_area_m2": 0
+              "window_area_m2": 0,
+              "opens_onto": "shaft",
+              "depth_from_window_m": null
+            }
+          ],
+          "has_entrance_door": true,
+          "ventilation_shafts": [
+            {
+              "width_m": 0.8,
+              "depth_m": 1.0
+            }
+          ]
+        },
+        {
+          "unit_id": "L1-U05",
+          "typology_id": "studio",
+          "net_area_m2": 45.15,
+          "connected_to_circulation": true,
+          "travel_distance_to_stair_m": 5.0,
+          "depth_from_facade_m": 7.0,
+          "rooms": [
+            {
+              "room_type": "main_room",
+              "area_m2": 14.0,
+              "min_width_m": 3.0,
+              "has_facade_opening": true,
+              "window_area_m2": 2.33,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
+            },
+            {
+              "room_type": "kitchen_open",
+              "area_m2": 4.0,
+              "min_width_m": 1.8,
+              "has_facade_opening": true,
+              "window_area_m2": 1.0,
+              "opens_onto": "facade",
+              "depth_from_window_m": 4.0
+            },
+            {
+              "room_type": "bathroom",
+              "area_m2": 3.2,
+              "min_width_m": 1.5,
+              "has_facade_opening": false,
+              "window_area_m2": 0,
+              "opens_onto": "shaft",
+              "depth_from_window_m": null
+            }
+          ],
+          "has_entrance_door": true,
+          "ventilation_shafts": [
+            {
+              "width_m": 0.8,
+              "depth_m": 1.0
             }
           ]
         }

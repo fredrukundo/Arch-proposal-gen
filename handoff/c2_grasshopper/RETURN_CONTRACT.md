@@ -1,4 +1,9 @@
-# Return contract — what Grasshopper sends back (Geometry Result, schema 1.0)
+# Return contract — what Grasshopper sends back (Geometry Result, schema 1.1)
+
+Schema 1.1 (2026-11-23) adds, all optional: per unit `has_entrance_door`
+and `ventilation_shafts[]`; per room `opens_onto` and
+`depth_from_window_m`. `has_facade_opening` now means a window on a FACADE
+only (a light-well window is reported as `opens_onto: "light_well"`).
 
 After generating a floor from a Design Brief, the definition writes **one JSON
 file**. Python loads it, checks it is well-formed for that brief, and (next
@@ -33,7 +38,7 @@ bucket) runs the floor-plan QC from the master spec §10 Layer 2 on it.
 
 | Field | Req | Meaning |
 |---|---|---|
-| `schema_version` | yes | `"1.0"` |
+| `schema_version` | yes | `"1.1"` |
 | `brief_id` | yes | Copied from the brief. Must match the brief the result is checked against. |
 | `brief_schema_version` | yes | The brief's `schema_version` that was read. |
 | `generator.name`, `generator.version` | yes | The definition's file name and your own version label. |
@@ -69,6 +74,8 @@ bucket) runs the floor-plan QC from the master spec §10 Layer 2 on it.
 | `travel_distance_to_stair_m` | yes | m | Unit entry door to nearest stair door, along the travel path. | `rules.circulation.max_travel_distance_m` |
 | `depth_from_facade_m` | yes | m | Deepest point of the unit from its daylit façade. | `rules.unit_placement.unit_min/max_depth_m` |
 | `rooms[]` | yes | – | One entry per room (may be empty until group 07 exists). | "Required rooms exist" |
+| `has_entrance_door` | no (1.1) | bool | The unit has an entrance door from the corridor/landing. | `unit.entrance_door` |
+| `ventilation_shafts[]` → `width_m`, `depth_m` | no (1.1) | m | Ventilation shafts inside the unit. | `daylight_openings.ventilation_shaft_min_*` |
 
 ### Per room (`units[].rooms[]`)
 
@@ -77,8 +84,10 @@ bucket) runs the floor-plan QC from the master spec §10 Layer 2 on it.
 | `room_type` | yes | – | `bedroom`, `living`, `kitchen`, `bathroom` (names used by the brief's rules); other names allowed. | Required rooms exist |
 | `area_m2` | yes | m² | Clear area, excluding walls. | `rules.room_rules.*_min_area_m2` |
 | `min_width_m` | yes | m | Smallest clear dimension. | `rules.room_rules.*_min_width_m` |
-| `has_facade_opening` | yes | bool | Room has an opening to the exterior or a lightwell. | `rules.daylight_openings.rooms_requiring_facade_opening` |
-| `window_area_m2` | yes | m² | `0` when there is no opening. | `min_window_to_floor_area_ratio` |
+| `has_facade_opening` | yes | bool | Room has a window on a facade (not a light well). | `rules.daylight_openings.rooms_requiring_facade_opening` |
+| `window_area_m2` | yes | m² | Area of its window (facade or light well); `0` when there is none. | `min_window_to_floor_area_ratio`, `kitchen_min_window_area_m2` |
+| `opens_onto` | no (1.1) | – | `facade`, `light_well`, `shaft` or `none`: how the room gets light/air. | `wet_rooms_require_ventilation` |
+| `depth_from_window_m` | no (1.1) | m | For a room with a facade window: its depth from that wall. | `room_rules.habitable_room_max_depth_ratio` |
 
 ### Optional outlines
 
@@ -91,12 +100,9 @@ the street and y from front to back (matching the brief's
 
 ## Not covered yet (known gaps)
 
-- **Doors and wet-area adjacency/stacking** (spec §10: "doors connect to
-  usable circulation/rooms", "wet areas respect adjacency/stacking"). Version
-  1.0 only has `connected_to_circulation` per unit. Add fields when group 08
-  and stacked floors exist.
-- **Room list per unit type** is not prescribed (still open, see
-  `README.md`), so the contract carries whatever rooms are reported.
+- **Doors inside units and wet-area stacking** (spec §10). Schema 1.1 has
+  the unit's entrance door only; internal doors, reachability and where WC
+  doors open are enforced by the Python generator and its tests.
 - **3D, section and elevation outputs** (C3/D1/D2) are out of scope.
 
 ## Questions for the designer

@@ -31,17 +31,18 @@ Net m2 = gross x efficiency ratio x (1 - circulation allowance) (Phase B). Units
 - Footprint: 336 m2, governed by `setback`
 - Above-ground levels (incl. ground): 3, floor-to-floor 3.6 m, underground: True
 - Core rules resolved for this height: stairs = 1, elevator required = False, core 2.5 x 5 m (estimated)
-- Total units: 8 (2 x apartment_1BR, 2 x apartment_2BR, 4 x studio)
+- Total units: 10 (2 x apartment_1BR, 2 x apartment_2BR, 6 x studio)
 - Phase A validation: `validated_benchmark`; unit-mix readiness: `estimated`
 - Architect-review reasons:
   - Development Program carries 1 warning(s) (see provenance.program_warnings).
+  - Plan-adjusted: +2 Studio (46.30 m² each) added by the floor plan in floor area the unit calculation left over; the unit calculation alone gives 8 units, the plan 10. Parking re-sized with the calculation's own rule for 10 units: 117.65 -> 147.06 m². Estimated; for the architect to confirm.
 
 | Level | Role | Gross m2 | Net m2 | Units | Allocated m2 | Unallocated m2 | Unallocated % of net |
 |---|---|---|---|---|---|---|---|
-| -1 | underground | 117.65 | - | - | - | - | - |
+| -1 | underground | 147.06 | - | - | - | - | - |
 | 0 | ground_floor | 336 | - | none: fully commercial, 336 m2 gross (incl. stair core and entrance) | - | - | - |
-| 1 | typical_floor | 336 | 229.46 | 1 x apartment_1BR (61 m2), 1 x apartment_2BR (79.29 m2), 2 x studio (44.57 m2) | 229.43 | 0.03 | 0% |
-| 2 | top_floor | 336 | 229.46 | 1 x apartment_1BR (61 m2), 1 x apartment_2BR (79.29 m2), 2 x studio (44.57 m2) | 229.43 | 0.03 | 0% |
+| 1 | typical_floor | 336 | 229.46 | 1 x apartment_1BR (61 m2), 1 x apartment_2BR (79.29 m2), 3 x studio (45.15 m2) | 275.73 | 0.03 | 0% |
+| 2 | top_floor | 336 | 229.46 | 1 x apartment_1BR (61 m2), 1 x apartment_2BR (79.29 m2), 3 x studio (45.15 m2) | 275.73 | 0.03 | 0% |
 
 ## CASA-MAA-003
 
@@ -53,7 +54,8 @@ Net m2 = gross x efficiency ratio x (1 - circulation allowance) (Phase B). Units
 - Total units: 24 (8 x apartment_1BR, 6 x apartment_2BR, 10 x studio)
 - Phase A validation: `validated_benchmark`; unit-mix readiness: `estimated`
 - Architect-review reasons:
-  - Footprint is CES-governed: 960 m² inside a 26 x 40 m setback rectangle (1040 m²). Phase A fixes the area, not the shape -- the footprint outline must be chosen by the designer.
+  - Footprint is CES-governed: 960 m² inside a 26 x 40 m setback rectangle (1040 m²). Phase A fixes the area, not the shape -- the footprint outline must be chosen by the designer. Proposed plate (unit_placement.ces_footprint_shape, estimated): 40 m along the street x 24 m deep.
+  - Circulation switched to a double-loaded corridor: 12 units on a floor, more than 4 per landing (corridor_typology was 'point_access').
   - Development Program carries 1 warning(s) (see provenance.program_warnings).
 
 | Level | Role | Gross m2 | Net m2 | Units | Allocated m2 | Unallocated m2 | Unallocated % of net |

@@ -43,7 +43,7 @@ working assumption).
 
 | GH group | Brief fields it reads |
 |---|---|
-| 01 INPUTS | Whole file. Check `schema_version == "1.6"`. |
+| 01 INPUTS | Whole file. Check `schema_version == "1.8"`. |
 | 02 ENVELOPE | `site.street_frontage_m`, `site.front_to_back_m`, `site.front_setback_m`, `site.rear_setback_m`, `site.side_setback_m`, `site.buildable_street_frontage_m`, `site.buildable_front_to_back_m`, `site.footprint_area_m2`, `site.footprint_source` (ignore the older `width_m`/`depth_m` names — see "Orientation" below) |
 | 03 CORE | `rules.core.stair_count`, `stair_type`, `elevator_required`, `core_width_m`, `core_depth_m` (already the right size for this building — stair-only when there is no lift; ignore `core_*_no_elevator_m`) |
 | 04 CIRCULATION | `rules.circulation.corridor_typology`, `corridor_min_clear_width_m`, `max_travel_distance_m`; `rules.entrances.primary_entrance_side`, `unit_access` |
