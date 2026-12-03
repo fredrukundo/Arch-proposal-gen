@@ -115,6 +115,6 @@ To give the sheet a project name instead of the plot id:
 python scripts/generate_proposal_sheet.py CASA-MAA-002 --title "Residence Maarif"
 ```
 
-That is all. Then open the files listed in section 3.
+That is all.
 
 ---
